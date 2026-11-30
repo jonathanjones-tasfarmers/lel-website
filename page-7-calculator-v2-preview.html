@@ -1997,6 +1997,176 @@
       .tf-action:hover {
         background: var(--tf-mint-100);
       }
+      .tf-action,
+      .tf-btn-report,
+      .tf-btn-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .tf-action svg,
+      .tf-btn-report svg,
+      .tf-btn-link svg {
+        flex: none;
+      }
+      /* the report is the main call to action */
+      .tf-btn-report {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 700;
+        padding: 12px 16px;
+        min-height: 48px;
+        border-radius: 10px;
+        border: none;
+        background: var(--tf-mint-400);
+        color: var(--tf-navy-900);
+        cursor: pointer;
+        box-shadow: 0 2px 0 rgba(4, 18, 33, 0.18);
+        transition: transform 0.12s ease, background 0.12s ease;
+      }
+      .tf-btn-report:hover {
+        background: var(--tf-mint-500);
+        transform: translateY(-1px);
+      }
+      .tf-btn-link {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        padding: 12px 14px;
+        min-height: 48px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        background: transparent;
+        color: var(--tf-white);
+        cursor: pointer;
+      }
+      .tf-btn-link:hover {
+        border-color: var(--tf-white);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .tf-vactions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .tf-share-msg.tf-share-msg-dark {
+        color: var(--tf-mint-400);
+        margin: 8px 0 0;
+        min-height: 0;
+      }
+      .tf-share-msg.tf-share-msg-dark:empty {
+        display: none;
+      }
+      .tf-verdict.stuck .tf-vactions {
+        margin-top: 12px;
+      }
+      .tf-report-card {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 20px;
+        align-items: center;
+        background: linear-gradient(135deg, #e9f8f2 0%, #f3fbf8 100%);
+        border: 1.5px solid var(--tf-mint-500);
+        border-radius: 14px;
+        padding: 20px 22px;
+        margin: 4px 0 10px;
+      }
+      .tf-report-kicker {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #1f7a5c;
+        margin: 0 0 4px;
+      }
+      .tf-report-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+        margin: 0 0 6px;
+      }
+      .tf-report-text {
+        font-size: 14.5px;
+        line-height: 1.5;
+        color: var(--text-body);
+        margin: 0 0 14px;
+      }
+      .tf-report-card .tf-actions button {
+        white-space: nowrap;
+      }
+      .tf-report-card .tf-actions {
+        grid-template-columns: auto auto;
+        justify-content: start;
+        margin: 0;
+      }
+      .tf-report-card .tf-share-msg {
+        margin: 8px 0 0;
+      }
+      .tf-report-card .tf-share-msg:empty {
+        display: none;
+      }
+      /* little picture of the one-page report */
+      .tf-report-thumb {
+        width: 112px;
+        height: 150px;
+        background: #fff;
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(4, 18, 33, 0.18), 0 0 0 1px rgba(4, 18, 33, 0.08);
+        padding: 8px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transform: rotate(-3deg);
+      }
+      .tf-report-thumb span {
+        display: block;
+        border-radius: 3px;
+      }
+      .tf-report-thumb .t-hero {
+        height: 30px;
+        background: linear-gradient(180deg, #2b3a2f, #6b5a45);
+      }
+      .tf-report-thumb .t-big {
+        height: 22px;
+        border: 1px solid var(--border-default);
+        border-top: 3px solid #e0a64a;
+        background: linear-gradient(90deg, #1f7a5c 0 28%, transparent 28% 40%, #1f7a5c 40% 62%, transparent 62%) 6px 7px / 70% 7px no-repeat;
+      }
+      .tf-report-thumb .t-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+      }
+      .tf-report-thumb .t-row i {
+        height: 18px;
+        border: 1px solid var(--border-default);
+        border-top: 2px solid var(--tf-mint-500);
+        border-radius: 3px;
+      }
+      .tf-report-thumb .t-line {
+        height: 5px;
+        background: var(--border-default);
+      }
+      .tf-report-thumb .t-line.short {
+        width: 60%;
+      }
+      @media (max-width: 720px) {
+        .tf-report-card {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
+        .tf-report-thumb {
+          display: none;
+        }
+        .tf-report-card .tf-actions {
+          grid-template-columns: 1fr;
+        }
+      }
       .tf-share-msg {
         font-size: 13px;
         color: var(--good);
@@ -3134,6 +3304,11 @@
                 </div>
                 <p class="tf-proj-note" id="proj-note"></p>
               </div>
+              <div class="tf-vactions">
+                <button type="button" class="tf-btn-report js-report"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>Get your SeaFeed report</span></button>
+                <button type="button" class="tf-btn-link js-share"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>
+              </div>
+              <p class="tf-share-msg tf-share-msg-dark" role="status"></p>
             </div>
 
             <div class="tf-card tf-card-tight" id="cases-card">
@@ -3168,12 +3343,22 @@
               </div>
             </div>
 
-            <div class="tf-actions">
-              <button type="button" class="tf-action" id="print-btn">Your SeaFeed report (print or PDF)</button>
-              <button type="button" class="tf-action" id="share-btn">Copy link to this result</button>
+            <div class="tf-report-card">
+              <div class="tf-report-thumb" aria-hidden="true">
+                <span class="t-hero"></span><span class="t-big"></span><span class="t-row"><i></i><i></i><i></i></span><span class="t-line"></span><span class="t-line short"></span>
+              </div>
+              <div class="tf-report-body">
+                <p class="tf-report-kicker">Take your result home</p>
+                <p class="tf-report-title">Your SeaFeed report</p>
+                <p class="tf-report-text">One page with your result, how it adds up and what the Project is finding. Print it, save it as a PDF, or share it with your adviser, bank or business partner.</p>
+                <div class="tf-actions">
+                  <button type="button" class="tf-btn-report js-report" id="print-btn"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span>Get your SeaFeed report</span></button>
+                  <button type="button" class="tf-action js-share" id="share-btn"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Copy link</span></button>
+                </div>
+                <p class="tf-share-msg" id="share-msg" role="status"></p>
+              </div>
             </div>
             <p class="tf-start-again"><button type="button" class="tf-linkbtn" id="start-again">Start again with the starting figures</button></p>
-            <p class="tf-share-msg" id="share-msg" role="status"></p>
 
             <div class="tf-card tf-card-tight tf-details">
             <p class="tf-basis" id="basis-line"></p>
@@ -4322,14 +4507,20 @@
           if (costsTouched) { q.set("seafeedCost", el("seafeedCost").value); q.set("standardCost", el("standardCost").value); }
           return location.origin + location.pathname + "?" + q.toString();
         }
-        el("share-btn").addEventListener("click", function () {
-          var url = shareUrl();
-          var done = function () { el("share-msg").textContent = "Link copied. Anyone who opens it sees these figures."; };
-          var fail = function () { el("share-msg").textContent = "Copy this link: " + url; };
-          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fail);
-          else fail();
+        Array.prototype.forEach.call(document.querySelectorAll(".js-share"), function (btn) {
+          btn.addEventListener("click", function () {
+            var url = shareUrl();
+            var msg = btn.closest(".tf-verdict, .tf-report-card").querySelector(".tf-share-msg");
+            Array.prototype.forEach.call(document.querySelectorAll(".tf-share-msg"), function (m) { m.textContent = ""; });
+            var done = function () { msg.textContent = "Link copied. Anyone who opens it sees these figures."; };
+            var fail = function () { msg.textContent = "Copy this link: " + url; };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fail);
+            else fail();
+          });
         });
-        el("print-btn").addEventListener("click", function () { buildReport(); window.print(); });
+        Array.prototype.forEach.call(document.querySelectorAll(".js-report"), function (btn) {
+          btn.addEventListener("click", function () { buildReport(); window.print(); });
+        });
         window.addEventListener("beforeprint", buildReport);
 
         // Phone: keep a slim result bar on screen while the full result is out of view.
