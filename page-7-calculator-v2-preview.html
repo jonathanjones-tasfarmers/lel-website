@@ -2230,6 +2230,96 @@
         color: var(--text-muted);
         font-size: 14px;
       }
+
+      /* white page, one consistent card style (30 Nov 2026) */
+      body {
+        background: var(--tf-white);
+      }
+      .tf-card,
+      .tf-results .tf-hero-card,
+      .tf-results .tf-hero-card.negative,
+      .tf-warn-box {
+        background: var(--tf-white);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 1px 3px rgba(4, 18, 33, 0.06);
+        margin-bottom: 14px;
+      }
+      .tf-card-quiet {
+        padding: 14px 22px;
+      }
+      .tf-results .tf-verdict {
+        border: 1px solid var(--tf-navy-900);
+        border-top: 6px solid var(--tf-mint-500);
+        border-radius: var(--radius-lg);
+        margin-bottom: 14px;
+      }
+      .tf-results .tf-verdict.maybe,
+      .tf-results .tf-verdict.early-yes,
+      .tf-results .tf-verdict.early-no {
+        border-top-color: #e0a64a;
+      }
+      .tf-results .tf-verdict.unlikely,
+      .tf-results .tf-verdict.no {
+        border-top-color: #e2735f;
+      }
+      .tf-need,
+      .tf-case-track {
+        background: #f5f7f9;
+        border: 1px solid var(--border-subtle);
+      }
+      .tf-need {
+        border-radius: 8px;
+      }
+      .tf-results .tf-project-grid {
+        border: 1px solid var(--border-default);
+      }
+      .tf-details .tf-basis {
+        margin-top: 0;
+      }
+      .tf-details .tf-methane {
+        margin-top: 6px;
+        padding-top: 12px;
+      }
+      .tf-about {
+        border-top: 1px solid var(--border-subtle);
+      }
+      .tf-about .tf-step-card {
+        background: var(--tf-white);
+        border: 1px solid var(--border-default);
+      }
+      .tf-big-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 4px 0 10px;
+      }
+      .tf-big-cell + .tf-big-cell {
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        padding-left: 16px;
+      }
+      .tf-results .tf-big {
+        font-size: clamp(28px, 3.2vw, 40px);
+      }
+      .tf-big-cap {
+        font-size: 14px;
+        color: var(--tf-slate-200);
+        margin: 4px 0 0 0;
+      }
+      .tf-mobilebar-value {
+        font-size: 16px;
+      }
+      @media (max-width: 420px) {
+        .tf-big-row {
+          gap: 12px;
+        }
+        .tf-big-cell + .tf-big-cell {
+          padding-left: 12px;
+        }
+        .tf-results .tf-big {
+          font-size: 27px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2427,7 +2517,16 @@
             <div class="tf-verdict" id="verdict">
               <p class="tf-verdict-eyebrow" id="verdict-eyebrow">Your result</p>
               <p class="tf-verdict-title" id="verdict-title">—</p>
-              <p class="tf-big" id="big-number">—</p>
+              <div class="tf-big-row">
+                <div class="tf-big-cell">
+                  <p class="tf-big" id="big-number">—</p>
+                  <p class="tf-big-cap" id="big-cap-1">a head</p>
+                </div>
+                <div class="tf-big-cell">
+                  <p class="tf-big" id="big-herd">—</p>
+                  <p class="tf-big-cap" id="big-cap-2">across your herd</p>
+                </div>
+              </div>
               <p class="tf-big-sub" id="big-sub"></p>
               <p class="tf-verdict-text" id="verdict-text"></p>
             </div>
@@ -2470,6 +2569,7 @@
             </div>
             <p class="tf-share-msg" id="share-msg" role="status"></p>
 
+            <div class="tf-card tf-card-tight tf-details">
             <p class="tf-basis" id="basis-line"></p>
 
             <a href="#" class="tf-info-toggle" id="working-toggle">Show the working ▾</a>
@@ -2519,6 +2619,7 @@
             <div class="tf-methane" id="methane-box">
               <p class="tf-card-title">Methane, a co-benefit</p>
               <p class="tf-methane-text" id="methane-text"></p>
+            </div>
             </div>
           </div>
         </aside>
@@ -2993,29 +3094,36 @@
           var per = mid.netPerHead;
           var bigEl = el("big-number");
           bigEl.className = "tf-big" + (per < 0 ? " neg" : "");
-          tweenMoney(bigEl, per, per >= 0 ? "a head ahead" : "a head behind");
-          el("big-sub").textContent =
-            (low && high ? "Range " + money0(low.netPerHead) + " to " + (high.netPerHead > 0 ? "+" : "") + money0(high.netPerHead) + " a head · " : "") +
-            money0(mid.netHerd) + " across your " + inp.herd.toLocaleString("en-AU") + " head";
+          tweenMoney(bigEl, per, 2);
+          var herdEl = el("big-herd");
+          herdEl.className = "tf-big" + (mid.netHerd < 0 ? " neg" : "");
+          tweenMoney(herdEl, mid.netHerd, 0);
+          var word = per >= 0 ? "ahead" : "behind";
+          el("big-cap-1").textContent = "a head " + word;
+          el("big-cap-2").textContent = "across your " + inp.herd.toLocaleString("en-AU") + " head";
+          el("big-sub").textContent = low && high
+            ? "Range across cohorts: " + money0(low.netPerHead) + " to " + (high.netPerHead > 0 ? "+" : "") + money0(high.netPerHead) + " a head, or " +
+              money0(low.netHerd) + " to " + (high.netHerd > 0 ? "+" : "") + money0(high.netHerd) + " for your herd."
+            : "No low or high case yet.";
           el("verdict-eyebrow").textContent =
             "Your result · " + (inp.view === "duration" ? inp.days + " days on feed" : "selling at " + inp.target + " kg");
           var mb = el("mobilebar");
           mb.className = "tf-mobilebar" + (mb.classList.contains("hidden") ? " hidden" : "") +
             (v.key === "yes" || v.key === "early-yes" ? "" : v.key === "maybe" || v.key === "early-no" ? " amber" : " red");
           el("mb-title").textContent = v.title;
-          el("mb-value").textContent = money2(per).replace(/\.\d\d$/, "") + " /head";
+          el("mb-value").textContent = money2(per) + "/head · " + money0(mid.netHerd);
           el("mb-value").className = "tf-mobilebar-value" + (per < 0 ? " neg" : "");
         }
 
         // Animate only the headline figure when it changes (skipped if the viewer prefers less motion).
         var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        function tweenMoney(node, to, unit) {
+        function tweenMoney(node, to, dp) {
           var from = parseFloat(node.getAttribute("data-v"));
           node.setAttribute("data-v", to);
           var draw = function (v) {
-            node.innerHTML = money2(v) + '<span class="unit">' + unit + "</span>";
+            node.textContent = dp ? money2(v) : money0(v);
           };
-          if (reduceMotion || !isFinite(from) || Math.abs(from - to) < 0.005) return draw(to);
+          if (reduceMotion || !isFinite(from) || !isFinite(to) || Math.abs(from - to) < 0.005) return draw(to);
           var t0 = null;
           cancelAnimationFrame(node._raf);
           var step = function (t) {
@@ -3041,8 +3149,9 @@
             el("hero-value-1").innerHTML = (ds >= 0 ? ds : "−" + Math.abs(ds)) + '<span class="unit">days sooner</span>';
             el("hero-caption-1").textContent = isFinite(r.daysUsual) ? Math.round(r.daysUsual) + " days usually, " + Math.round(r.daysSeafeed) + " with SeaFeed" : "";
           }
-          el("hero-value-2").innerHTML = money0(r.netHerd) + '<span class="unit">' + (r.netHerd >= 0 ? "ahead" : "behind") + "</span>";
-          el("hero-caption-2").textContent = "net, across your " + inp.herd.toLocaleString("en-AU") + " head (" + money2(r.netPerHead) + " a head)";
+          el("hero-value-2").innerHTML = money2(r.costPerHead) + '<span class="unit">a head</span>';
+          el("hero-caption-2").textContent = "extra lick block cost over " + Math.round(inp.view === "duration" ? inp.days : r.daysSeafeed) + " days" +
+            (r.carbon > 0 && isFinite(r.carbonPerHead) ? ", less " + money2(r.carbonPerHead) + " carbon income" : "");
         }
 
         function renderBreakeven(inp, r, u) {
