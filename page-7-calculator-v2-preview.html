@@ -2616,14 +2616,14 @@
         margin-top: 6px;
       }
 
-      /* ===== Printed report ===== */
+      /* ===== Printed report (one page: headline figures and a short story) ===== */
       #print-report {
         display: none;
       }
       @media print {
         @page {
           size: A4;
-          margin: 14mm 14mm 12mm;
+          margin: 14mm 15mm 12mm;
         }
         body > header.tf-top,
         body > main,
@@ -2635,18 +2635,16 @@
           display: block !important;
           font-family: var(--font-body);
           color: var(--tf-navy-900);
-          font-size: 10pt;
-          line-height: 1.4;
+          font-size: 10.5pt;
+          line-height: 1.45;
         }
         #print-report * {
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
+          box-sizing: border-box;
         }
-        .pr-page {
-          break-after: page;
-        }
-        .pr-page:last-child {
-          break-after: auto;
+        #print-report p {
+          margin: 0;
         }
         .pr-head {
           display: flex;
@@ -2654,44 +2652,32 @@
           align-items: flex-end;
           border-bottom: 2.5pt solid var(--tf-mint-500);
           padding-bottom: 6pt;
-          margin-bottom: 10pt;
+          margin-bottom: 12pt;
         }
-        .pr-kicker {
+        #print-report .pr-kicker {
           font-size: 8.5pt;
           font-weight: 700;
           letter-spacing: 0.05em;
           text-transform: uppercase;
           color: #1f7a5c;
-          margin: 0 0 2pt;
+          margin-bottom: 2pt;
         }
         .pr-head h1 {
           font-family: var(--font-display);
-          font-size: 20pt;
+          font-size: 22pt;
           margin: 0;
         }
-        .pr-date {
+        #print-report .pr-date {
           font-size: 8.5pt;
           color: var(--text-muted);
           text-align: right;
-          margin: 0;
-        }
-        #print-report h2 {
-          font-family: var(--font-display);
-          font-size: 11.5pt;
-          margin: 10pt 0 4pt;
-        }
-        #print-report h2.pr-h2-first {
-          margin-top: 0;
-        }
-        #print-report p {
-          margin: 0 0 6pt;
         }
         .pr-verdict {
           background: var(--tf-navy-900);
           color: #fff;
           border-top: 5pt solid var(--tf-mint-500);
           border-radius: 8pt;
-          padding: 10pt 14pt;
+          padding: 14pt 18pt;
         }
         .pr-verdict.maybe,
         .pr-verdict.early-yes,
@@ -2705,163 +2691,164 @@
         #print-report .pr-vt {
           font-family: var(--font-display);
           font-weight: 700;
-          font-size: 14pt;
-          margin: 0 0 4pt;
+          font-size: 15pt;
+          margin-bottom: 6pt;
         }
         .pr-big {
           display: flex;
-          gap: 24pt;
+          gap: 30pt;
         }
         .pr-big b {
           display: block;
           font-family: var(--font-display);
-          font-size: 24pt;
+          font-size: 32pt;
           color: var(--tf-mint-400);
-          line-height: 1.1;
+          line-height: 1.05;
+        }
+        .pr-big b.neg {
+          color: #f19a8a;
         }
         .pr-big span {
-          font-size: 9pt;
+          font-size: 9.5pt;
           color: var(--tf-slate-200);
         }
         #print-report .pr-vtext {
-          font-size: 9.5pt;
+          font-size: 10pt;
           color: var(--tf-slate-200);
-          margin: 6pt 0 0;
+          margin-top: 8pt;
         }
-        .pr-two {
+        #print-report h2 {
+          font-family: var(--font-display);
+          font-size: 12.5pt;
+          margin: 16pt 0 7pt;
+        }
+        .pr-sum {
           display: grid;
-          grid-template-columns: 0.9fr 1.1fr;
-          gap: 16pt;
-        }
-        .pr-fig {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 9.5pt;
-        }
-        .pr-fig td {
-          padding: 3pt 4pt;
-          border-bottom: 0.5pt solid var(--border-default);
-          vertical-align: top;
-        }
-        .pr-fig td:first-child {
-          color: var(--text-muted);
-          width: 40%;
-        }
-        .pr-chart .tf-case {
-          grid-template-columns: 70pt minmax(0, 1fr) 52pt;
-          font-size: 9pt;
-        }
-        .pr-chart .tf-field-note {
-          font-size: 8.5pt;
-        }
-        #print-report .tf-gauge {
-          margin: 0 4pt;
-          transform: scale(0.95);
-          transform-origin: left top;
-        }
-        .pr-cases {
-          width: 100%;
-          border-collapse: collapse;
-          font-size: 9.5pt;
-          font-variant-numeric: tabular-nums;
-        }
-        .pr-cases th,
-        .pr-cases td {
-          padding: 3pt 6pt;
-          border-bottom: 0.5pt solid var(--border-default);
-          text-align: right;
-        }
-        .pr-cases tbody th {
-          text-align: left;
-          font-weight: 400;
-        }
-        .pr-cases thead th {
-          font-size: 8.5pt;
-          color: var(--text-muted);
-        }
-        .pr-cases .mid {
-          background: var(--tf-mint-100);
-          font-weight: 700;
-        }
-        .pr-cases tr.b th,
-        .pr-cases tr.b td {
-          font-weight: 700;
-        }
-        #print-report .tf-need-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
-        #print-report .tf-need {
-          padding: 6pt 8pt;
-        }
-        #print-report .tf-need-value {
-          font-size: 13pt;
-        }
-        .pr-list {
-          margin: 0 0 4pt;
-          padding-left: 16pt;
-        }
-        .pr-list li {
-          margin-bottom: 4pt;
-        }
-        .pr-checks {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-        .pr-checks li {
-          display: grid;
-          grid-template-columns: 16pt 1fr;
+          grid-template-columns: 1fr auto 1fr auto 1fr;
+          align-items: stretch;
           gap: 6pt;
-          align-items: start;
-          padding: 3pt 0;
-          border-bottom: 0.5pt solid var(--border-subtle);
         }
-        .pr-checks i {
-          font-style: normal;
-          font-weight: 700;
-          width: 14pt;
-          height: 14pt;
-          border-radius: 50%;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+        .pr-sum.carbon {
+          grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+        }
+        .pr-sum > div {
+          border: 1pt solid var(--border-default);
+          border-radius: 7pt;
+          padding: 8pt 10pt;
+        }
+        .pr-sum > div.res {
+          background: #e9f8f2;
+          border-color: var(--tf-mint-500);
+        }
+        .pr-sum > div.res.neg {
+          background: #fdecea;
+          border-color: #e2735f;
+        }
+        .pr-sum b {
+          display: block;
+          font-family: var(--font-display);
+          font-size: 18pt;
+          line-height: 1.15;
+        }
+        .pr-sum span {
           font-size: 9pt;
-          color: #fff;
-          background: #1f7a5c;
+          color: var(--text-muted);
         }
-        .pr-checks li.warn i {
-          background: #b7791f;
+        .pr-sum > i {
+          font-style: normal;
+          font-family: var(--font-display);
+          font-size: 18pt;
+          font-weight: 700;
+          align-self: center;
+          color: var(--text-muted);
         }
-        .pr-checks li.info i {
-          background: var(--tf-navy-700);
+        .pr-tiles {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8pt;
+        }
+        .pr-tile {
+          border: 1pt solid var(--border-default);
+          border-top: 3pt solid var(--tf-mint-500);
+          border-radius: 7pt;
+          padding: 9pt 11pt;
+        }
+        .pr-tile b {
+          display: block;
+          font-family: var(--font-display);
+          font-size: 20pt;
+          line-height: 1.1;
+        }
+        #print-report .pr-tile p {
+          font-size: 9pt;
+          color: var(--text-muted);
+          margin-top: 3pt;
+        }
+        #print-report .pr-story {
+          font-size: 10.5pt;
+        }
+        #print-report .pr-story + .pr-story {
+          margin-top: 6pt;
         }
         .pr-next {
           display: grid;
-          grid-template-columns: 1fr 86pt;
-          gap: 14pt;
-          align-items: start;
+          grid-template-columns: 1fr 84pt;
+          gap: 16pt;
+          align-items: center;
+        }
+        .pr-steps {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          counter-reset: s;
+        }
+        .pr-steps li {
+          counter-increment: s;
+          display: grid;
+          grid-template-columns: 18pt 1fr;
+          gap: 6pt;
+          padding: 4pt 0;
+        }
+        .pr-steps li::before {
+          content: counter(s);
+          width: 16pt;
+          height: 16pt;
+          border-radius: 50%;
+          background: var(--tf-navy-900);
+          color: #fff;
+          font-size: 9pt;
+          font-weight: 700;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
         .pr-qr svg {
           width: 80pt;
           height: 80pt;
           display: block;
         }
-        .pr-qr p {
+        #print-report .pr-qr p {
           font-size: 8pt;
           color: var(--text-muted);
           text-align: center;
-          margin-top: 3pt !important;
+          margin-top: 3pt;
+        }
+        #print-report .pr-basis {
+          font-size: 8.5pt;
+          color: var(--text-muted);
+          margin-top: 14pt;
         }
         .pr-foot {
-          margin-top: 10pt;
+          margin-top: 8pt;
           padding-top: 6pt;
           border-top: 0.5pt solid var(--border-default);
-          font-size: 8.5pt;
+          font-size: 8pt;
           color: var(--text-muted);
         }
         #print-report .pr-ack {
           font-weight: 700;
           color: var(--tf-navy-900);
+          margin-top: 3pt;
         }
       }
     </style>
@@ -4217,108 +4204,73 @@
           var today = new Date().toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
           var asAt = fmtDate(g.comparison_date);
           var days = inp.view === "duration" ? inp.days : mid.daysSeafeed;
-          var c = readCosts();
-          // methane and carbon for the herd
           var endW = inp.view === "duration" ? inp.weight + (inp.adg + mid.uplift) * inp.days : inp.target;
           var m = P.headline && isFinite(days) ? LELCalc.methane((inp.weight + endW) / 2, P.headline.intake_g_per_hd_day, days) : null;
+          var carbonOn = el("carbonInclude").checked;
           var carbonHead = L.carbonDay * (isFinite(days) ? days : 0);
           var be = mid.breakevenUplift;
+          var ahead = mid.netPerHead >= 0;
+          var sgn = function (x) { return (x >= 0 ? "+" : "−") + money2(Math.abs(x)).replace(/^[−-]/, ""); };
+          var price = "$" + (L.carbonPrice % 1 ? L.carbonPrice.toFixed(2) : L.carbonPrice);
 
-          // --- Is SeaFeed right for you? (from this producer's own figures)
-          var checks = [];
-          var ok = function (t) { checks.push(["ok", t]); };
-          var warn = function (t) { checks.push(["warn", t]); };
-          if (base === "standard") ok("You already feed standard lick blocks, so you only pay the difference for SeaFeed (" + money3(L.extra) + " a head a day, freight included).");
-          else warn("Your mob gets no lick blocks now, so you would pay the full SeaFeed cost (" + money3(L.extra) + " a head a day). The Project compares SeaFeed with standard blocks, so a standard block alone may explain some of the growth.");
-          if (be != null && isFinite(be)) {
-            if (u.mid > be) ok("The Project's average extra growth (" + gday(u.mid) + ") is above the " + Math.round(be * 1000) + " g/day your mob needs to break even.");
-            else warn("Your mob needs " + Math.round(be * 1000) + " g/day of extra growth to break even, more than the Project's average of " + gday(u.mid) + ".");
-          }
-          if (low && high) {
-            if (low.netPerHead > 0) ok("Even the weakest cohort so far would leave you ahead, so the result is fairly firm.");
-            else if (high.netPerHead > 0) warn("Results have varied between cohorts. The weakest so far would leave you " + money2(Math.abs(low.netPerHead)) + " a head behind, so the answer is not certain yet.");
-            else warn("No cohort so far has grown fast enough to cover the extra cost at your figures.");
-          } else warn("There are not yet two cohorts with six weeks of matched weights, so treat this as an early indication.");
-          if (inp.view === "duration" && u.mid > 0) {
-            var bp = (L.extra - L.counted) / u.mid;
-            if (inp.price > bp) ok("Your sale price of $" + inp.price.toFixed(2) + "/kg is $" + (inp.price - bp).toFixed(2) + " above the break-even price of $" + Math.max(0, bp).toFixed(2) + "/kg.");
-            else warn("Your sale price of $" + inp.price.toFixed(2) + "/kg is below the break-even price of $" + bp.toFixed(2) + "/kg.");
-          }
-          if (isFinite(days)) {
-            if (days >= 42) ok("About " + Math.round(days) + " days on feed gives SeaFeed time to show a growth response. The Project's range uses cohorts with six weeks or more of matched weights.");
-            else warn("About " + Math.round(days) + " days on feed is short. The Project's range only uses cohorts with six weeks or more of matched weights.");
-          }
-          if (carbonHead > 0) checks.push(["info", "Carbon credits through Sea Forest's Verra project could add about " + money2(carbonHead) + " a head at $" + (L.carbonPrice % 1 ? L.carbonPrice.toFixed(2) : L.carbonPrice) + " a tonne" + (el("carbonInclude").checked ? " (counted in your result)." : " (not counted in your result).")]);
+          // How it adds up: gain - extra cost (+ carbon) = net a head
+          var gain = inp.view === "duration"
+            ? [money2(mid.valuePerHead), "extra weight is worth"]
+            : [money2(mid.savedPerHead), "running cost saved by selling sooner"];
+          var sum = "<div class='pr-sum" + (carbonOn ? " carbon" : "") + "'>" +
+            "<div><b>" + gain[0] + "</b><span>" + gain[1] + "</span></div><i>−</i>" +
+            "<div><b>" + money2(mid.costPerHead) + "</b><span>extra block cost, freight included</span></div>" +
+            (carbonOn ? "<i>+</i><div><b>" + money2(mid.carbonPerHead) + "</b><span>carbon credits</span></div>" : "") +
+            "<i>=</i><div class='res" + (ahead ? "" : " neg") + "'><b>" + money2(mid.netPerHead) + "</b><span>a head " + (ahead ? "ahead" : "behind") + "</span></div></div>";
 
-          // --- your figures
-          var fig = [["How you sell", inp.view === "duration" ? "On a set date, " + inp.days + " days on feed" : "At a set weight, " + inp.target + " kg"],
-            ["Herd size", inp.herd.toLocaleString("en-AU") + " head"], ["Current weight", inp.weight + " kg"], ["Growth now", inp.adg.toFixed(2) + " kg a head a day"],
-            ["Sale price", "$" + inp.price.toFixed(2) + " a kg liveweight"], ["Lick blocks now", base === "standard" ? "Standard lick blocks" : "None"],
-            ["SeaFeed block cost", money3(c.seafeed) + " a head a day"], ["Freight", "$" + (num("freightCost") || 0) + " a tonne (" + money3(c.freight) + " a head a day)"]];
-          if (inp.view === "weight") fig.push(["Running cost", "$" + inp.carry.toFixed(2) + " a head a day"]);
+          // Three headline tiles
+          var t1 = inp.view === "duration"
+            ? ["+" + Math.max(0, mid.extraKgPerHead).toFixed(1) + " kg", "extra weight a head over " + inp.days + " days"]
+            : [Math.round(mid.daysSooner) + (Math.round(mid.daysSooner) === 1 ? " day" : " days"), "sooner to reach " + inp.target + " kg"];
+          var tiles = "<div class='pr-tiles'>" +
+            "<div class='pr-tile'><b>" + gday(u.mid) + "</b><p>extra daily growth in Project mobs on SeaFeed</p></div>" +
+            "<div class='pr-tile'><b>" + t1[0] + "</b><p>" + t1[1] + " for your mob</p></div>" +
+            (m ? "<div class='pr-tile'><b>" + ((m.co2eKgPerHead * inp.herd) / 1000).toFixed(1) + " t</b><p>less CO2-e from your herd, about " + m.ratePct.toFixed(0) + "% less methane" +
+              (carbonHead > 0 ? ", worth about " + money0(carbonHead * inp.herd) + " in carbon credits" : "") + "</p></div>" : "") +
+            "</div>";
 
-          // --- cases table
-          var caseRow = function (lab, f, strong) {
-            return "<tr" + (strong ? ' class="b"' : "") + "><th>" + lab + "</th>" + [low, mid, high].map(function (r, j) { return "<td" + (j === 1 ? ' class="mid"' : "") + ">" + (r ? f(r) : "—") + "</td>"; }).join("") + "</tr>";
-          };
-          var cases = "<table class='pr-cases'><thead><tr><th></th><th>Low case</th><th class='mid'>Project result</th><th>High case</th></tr></thead><tbody>" +
-            caseRow("Extra growth", function (r) { return gday(r.uplift); }) +
-            (inp.view === "duration"
-              ? caseRow("Extra weight a head", function (r) { return (r.extraKgPerHead >= 0 ? "+" : "−") + Math.abs(r.extraKgPerHead).toFixed(1) + " kg"; }) + caseRow("Value of extra weight", function (r) { return money2(r.valuePerHead); })
-              : caseRow("Days sooner", function (r) { if (!isFinite(r.daysSooner)) return "—"; var n = Math.round(r.daysSooner); return n + (Math.abs(n) === 1 ? " day" : " days"); }) + caseRow("Running cost saved", function (r) { return isFinite(r.savedPerHead) ? money2(r.savedPerHead) : "—"; })) +
-            caseRow("Extra block cost a head", function (r) { return money2(r.costPerHead); }) +
-            (el("carbonInclude").checked ? caseRow("Carbon income a head", function (r) { return money2(r.carbonPerHead); }) : "") +
-            caseRow("Net a head", function (r) { return money2(r.netPerHead); }, true) +
-            caseRow("Net for your herd", function (r) { return money0(r.netHerd); }, true) + "</tbody></table>";
+          // The story, in plain words
+          var beG = be != null && isFinite(be) ? Math.round(be * 1000) : null;
+          var story1 = "Across " + g.farms_included + " cohorts, cattle on SeaFeed lick blocks grew " + Math.round(u.mid * 1000) +
+            " g a day " + (u.mid >= 0 ? "more" : "less") + " than matched cattle on standard blocks. " +
+            (beG != null ? "Your mob needs " + beG + " g a day extra to cover the cost of SeaFeed, so on the Project's results you would be " + (ahead ? "ahead." : "behind.") : "");
+          var story2 = (low && high)
+            ? "Results vary between cohorts, from " + sgn(low.netPerHead) + " to " + sgn(high.netPerHead) + " a head at your figures. " +
+              (low.netPerHead > 0 ? "Even the weakest cohort would leave you ahead." : "The answer will firm up as more cohorts finish.")
+            : "These are early results, and the answer will firm up as more cohorts finish.";
+          if (base !== "standard") story2 += " Your mob gets no blocks now, so you would pay the full SeaFeed cost.";
 
-          // --- QR back to this calculation
-          var link = shareUrl(), qr = "";
-          try { var q = qrcode(0, "M"); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { qr = ""; }
+          // QR back to this calculation
+          var qr = "";
+          try { var q = qrcode(0, "M"); q.addData(shareUrl()); q.make(); qr = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch (e) { qr = ""; }
 
-          var finding =
-            "<p>The Project compares mobs on SeaFeed lick blocks with matched mobs on standard lick blocks, on the same farms and over the same dates. " +
-            "Across " + g.farms_included + " cohorts" + (g.animal_days ? " and " + g.animal_days.toLocaleString("en-AU") + " animal-days" : "") + " to " + asAt +
-            ", SeaFeed mobs grew " + gday(g.diff_g / 1000) + " more on average (" + Math.round(g.seafeed_adg).toLocaleString("en-AU") + " versus " + Math.round(g.control_adg).toLocaleString("en-AU") + " g a day).</p>" +
-            (u.low != null ? "<p>Results have varied between cohorts, from " + gday(u.low) + " to " + gday(u.high) + ", so the Project shows a low and high case as well as its pooled result. The range will narrow as more cohorts finish.</p>" : "<p>There are not yet two cohorts with six weeks of matched weights, so these are early results.</p>") +
-            "<p>SeaFeed blocks have cost " + money3(P.costs.seafeed.cost_per_head_day_aud) + " a head a day, against " + money3(P.costs.control.cost_per_head_day_aud) + " for standard blocks" +
-            (P.headline ? ", with cattle eating about " + Math.round(P.headline.intake_g_per_hd_day) + " g of block a head a day. At that intake the Project's model estimates methane is cut by about " + P.headline.abatement_rate_pct.toFixed(1) + "%" : "") + ".</p>";
-
-          var mean = "<ul class='pr-list'>" +
-            (inp.view === "duration"
-              ? "<li><b>More weight to sell.</b> At the Project result, about " + (mid.extraKgPerHead >= 0 ? "+" : "−") + Math.abs(mid.extraKgPerHead).toFixed(1) + " kg a head over " + inp.days + " days, worth " + money2(mid.valuePerHead) + " a head at your price.</li>"
-              : "<li><b>Reach sale weight sooner.</b> At the Project result, about " + Math.round(mid.daysSooner) + " days sooner, saving " + money2(mid.savedPerHead) + " a head in running costs.</li>") +
-            (m ? "<li><b>Lower methane.</b> About " + m.ratePct.toFixed(1) + "% less methane for cattle your size, or " + ((m.co2eKgPerHead * inp.herd) / 1000).toFixed(1) + " t CO2-e for your herd over " + Math.round(days) + " days (modelled, not measured).</li>" : "") +
-            (carbonHead > 0 ? "<li><b>Carbon credits.</b> Farms feeding SeaFeed can join Sea Forest's carbon project, registered with Verra (VCS Project 5030). The farm keeps 80% of the credits. At $" + (L.carbonPrice % 1 ? L.carbonPrice.toFixed(2) : L.carbonPrice) + " a tonne that is about " + money0(carbonHead * inp.herd) + " for your herd. Joining needs a participant deed and three years of herd and feed records.</li>" : "") +
-            "<li><b>A lower-emissions story for your beef.</b> Measured results from your own mob can support conversations with buyers and processors about lower-emissions production.</li></ul>";
-
-          var next = "<ol class='pr-list'>" +
-            "<li><b>Start with one mob.</b> Feed SeaFeed blocks to one mob and keep a similar mob on standard blocks, and weigh both over the same dates, so you can see the response on your own farm.</li>" +
-            "<li><b>Talk to TasFarmers</b> about the Low Emissions Livestock Project, block supply and joining Sea Forest's carbon project (tasfarmers.com.au).</li>" +
-            "<li><b>Check back as results grow.</b> The calculator updates daily as more cohorts finish. Scan the code to reopen it with your figures.</li></ol>";
+          var basis = "Your figures: " + inp.herd.toLocaleString("en-AU") + " head at " + inp.weight + " kg, growing " + inp.adg.toFixed(2) + " kg a day, " +
+            (inp.view === "duration" ? inp.days + " days on feed, sold at $" + inp.price.toFixed(2) + "/kg" : "sold at " + inp.target + " kg, running cost $" + inp.carry.toFixed(2) + " a day") +
+            ", " + (base === "standard" ? "standard blocks now" : "no blocks now") + ", freight $" + (num("freightCost") || 0) + "/t" +
+            (carbonOn ? ", carbon at " + price + "/t" : "") + ". Project results to " + asAt + ".";
 
           box.innerHTML =
-            "<section class='pr-page'>" +
-              "<header class='pr-head'><div><p class='pr-kicker'>Low Emissions Livestock Project · Economic feasibility calculator</p><h1>SeaFeed report for your mob</h1></div>" +
-              "<p class='pr-date'>Prepared " + today + "<br>Project results to " + asAt + "</p></header>" +
-              "<div class='pr-verdict " + L.v.key + "'><p class='pr-vt'>" + esc(L.v.title) + "</p>" +
-                "<div class='pr-big'><div><b>" + money2(mid.netPerHead) + "</b><span>a head " + (mid.netPerHead >= 0 ? "ahead" : "behind") + "</span></div>" +
-                "<div><b>" + money0(mid.netHerd) + "</b><span>across your " + inp.herd.toLocaleString("en-AU") + " head</span></div></div>" +
-                "<p class='pr-vtext'>" + esc(el("verdict-text").textContent) + "</p></div>" +
-              "<div class='pr-two'><div><h2>Your figures</h2><table class='pr-fig'>" + fig.map(function (f) { return "<tr><td>" + f[0] + "</td><td>" + esc(f[1]) + "</td></tr>"; }).join("") + "</table></div>" +
-                "<div><h2>The range</h2><div class='pr-chart'>" + el("case-chart").innerHTML + "</div>" +
-                "<h2>Extra growth: needed versus measured</h2><div class='tf-gauge'>" + el("be-bar").innerHTML + "</div></div></div>" +
-              "<h2>How the numbers work out</h2>" + cases +
-              "<h2>What would it take to break even?</h2><div class='tf-need-grid'>" + el("need-grid").innerHTML + "</div>" +
-            "</section>" +
-            "<section class='pr-page'>" +
-              "<h2 class='pr-h2-first'>What the Project is finding</h2>" + finding +
-              "<h2>What SeaFeed could mean for your business</h2>" + mean +
-              "<h2>Is SeaFeed right for you?</h2><ul class='pr-checks'>" + checks.map(function (k) { return "<li class='" + k[0] + "'><i>" + (k[0] === "ok" ? "✓" : k[0] === "warn" ? "!" : "i") + "</i>" + esc(k[1]) + "</li>"; }).join("") + "</ul>" +
-              "<h2>What you could do next</h2><div class='pr-next'>" + next + (qr ? "<div class='pr-qr'>" + qr + "<p>Reopen with your figures</p></div>" : "") + "</div>" +
-              "<footer class='pr-foot'><p>This report is an estimate based on the Project's results to date, not a guarantee or financial advice. Results on your farm can fall outside the Project's range. " +
-              "For a full assessment, talk to your accountant or farm business adviser. Calculator version " + VERSION + ".</p>" +
-              "<p class='pr-ack'>The Low Emissions Livestock Project is delivered by TasFarmers with Sea Forest and is supported by the Tasmanian Government.</p></footer>" +
-            "</section>";
+            "<header class='pr-head'><div><p class='pr-kicker'>Low Emissions Livestock Project</p><h1>SeaFeed report for your mob</h1></div>" +
+            "<p class='pr-date'>" + today + "</p></header>" +
+            "<div class='pr-verdict " + L.v.key + "'><p class='pr-vt'>" + esc(L.v.title) + "</p>" +
+              "<div class='pr-big'><div><b" + (ahead ? "" : " class='neg'") + ">" + money2(mid.netPerHead) + "</b><span>a head " + (ahead ? "ahead" : "behind") + "</span></div>" +
+              "<div><b" + (ahead ? "" : " class='neg'") + ">" + money0(mid.netHerd) + "</b><span>across your " + inp.herd.toLocaleString("en-AU") + " head</span></div></div></div>" +
+            "<h2>How it adds up, a head</h2>" + sum +
+            "<h2>What SeaFeed does</h2>" + tiles +
+            "<h2>The story so far</h2><p class='pr-story'>" + esc(story1) + "</p><p class='pr-story'>" + esc(story2) + "</p>" +
+            "<h2>What to do next</h2><div class='pr-next'><ol class='pr-steps'>" +
+              "<li><span><b>Start with one mob</b> beside a similar mob on standard blocks, and weigh both.</span></li>" +
+              "<li><span><b>Talk to TasFarmers</b> about the Project and block supply: tasfarmers.com.au</span></li>" +
+              "<li><span><b>Check back.</b> Results update daily. Scan the code to reopen your figures.</span></li></ol>" +
+              (qr ? "<div class='pr-qr'>" + qr + "<p>Your figures</p></div>" : "") + "</div>" +
+            "<p class='pr-basis'>" + esc(basis) + "</p>" +
+            "<footer class='pr-foot'><p>An estimate from the Project's results to date, not a guarantee or financial advice. Calculator version " + VERSION + ".</p>" +
+            "<p class='pr-ack'>The Low Emissions Livestock Project is delivered by TasFarmers with Sea Forest and is supported by the Tasmanian Government.</p></footer>";
         }
 
         // Copy a link that reopens the calculator with this producer's figures.
