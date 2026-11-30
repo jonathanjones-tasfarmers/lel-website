@@ -2320,6 +2320,52 @@
           font-size: 27px;
         }
       }
+
+      /* Scrolling: both columns move with the page; the headline card pins to the top of
+         the results column so the answer is always in view (laptop). Phones use the
+         result bar at the bottom instead. */
+      .tf-layout {
+        align-items: stretch;
+      }
+      .tf-results {
+        position: static;
+        max-height: none;
+        overflow: visible;
+      }
+      .tf-stick-sentinel {
+        height: 1px;
+        margin-bottom: -1px;
+      }
+      @media (min-width: 901px) {
+        .tf-results .tf-verdict {
+          position: sticky;
+          top: 12px;
+          z-index: 5;
+          transition: padding 0.2s, box-shadow 0.2s;
+        }
+        .tf-results .tf-verdict.stuck {
+          padding: 14px 22px;
+          box-shadow: 0 10px 24px rgba(4, 18, 33, 0.28);
+        }
+        .tf-results .tf-verdict.stuck .tf-verdict-text {
+          display: none;
+        }
+        .tf-results .tf-verdict.stuck .tf-verdict-title {
+          font-size: 18px;
+          margin-bottom: 4px;
+        }
+        .tf-results .tf-verdict.stuck .tf-big {
+          font-size: 30px;
+        }
+        .tf-results .tf-verdict.stuck .tf-big-row {
+          margin-bottom: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tf-results .tf-verdict {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2331,7 +2377,6 @@
         <p class="tf-top-lede">
           Enter your mob's figures and the answer updates as you type, using the
           Project's own measured results.
-          <a href="#about" class="tf-top-link">How it works</a>
         </p>
       </div>
     </header>
@@ -2514,6 +2559,7 @@
         <aside class="tf-results" id="results-col" aria-live="polite" aria-label="Your result">
           <div id="results-empty" class="tf-card tf-results-empty">Your result will appear here once the Project's results have loaded.</div>
           <div id="results-panel" style="display: none">
+            <div class="tf-stick-sentinel" id="stick-sentinel" aria-hidden="true"></div>
             <div class="tf-verdict" id="verdict">
               <p class="tf-verdict-eyebrow" id="verdict-eyebrow">Your result</p>
               <p class="tf-verdict-title" id="verdict-title">—</p>
@@ -3078,7 +3124,7 @@
 
         function renderVerdict(inp, v, low, mid, high) {
           var box = el("verdict");
-          box.className = "tf-verdict " + v.key;
+          box.className = "tf-verdict " + v.key + (box.classList.contains("stuck") ? " stuck" : "");
           el("verdict-title").textContent = v.title;
           var text;
           if (v.key === "yes") text = "On the Project's results so far, you would be ahead with SeaFeed, even in the low case. Check the range below to see how firm this is.";
@@ -3515,6 +3561,15 @@
           new IntersectionObserver(function (entries) {
             entries.forEach(function (e) { el("mobilebar").classList.toggle("hidden", e.isIntersecting); });
           }, { threshold: 0.05 }).observe(el("results-col"));
+        }
+
+        // Laptop: shrink the pinned headline card once it sticks, so it covers less.
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              el("verdict").classList.toggle("stuck", !e.isIntersecting && e.boundingClientRect.top < 0);
+            });
+          }, { threshold: 0 }).observe(el("stick-sentinel"));
         }
 
         // Reopen a shared link's figures (on top of the portal pre-fill).
