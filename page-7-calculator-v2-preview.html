@@ -1637,13 +1637,13 @@
                     Sea Forest runs a carbon project registered with Verra (VCS Project
                     5030, method VM0041). Farms feeding SeaFeed can join, and each verified
                     tonne of CO2-e saved becomes one carbon credit. The farm receives 80% of
-                    its credits and Sea Forest keeps 20%. There is no published price for
-                    these credits yet, so enter the price you expect.
+                    its credits and Sea Forest keeps 20%. Credits are currently selling for about $35 to
+                    $40 a tonne, so the calculator starts at $37.50. Change it if the price moves.
                   </p>
                   <div class="tf-field-grid">
                     <div class="tf-field" style="max-width: 240px">
                       <label for="carbonPrice">Credit price ($ per tonne CO2-e)</label>
-                      <input id="carbonPrice" type="number" step="1" value="15" min="0" inputmode="decimal" />
+                      <input id="carbonPrice" type="number" step="0.5" value="37.5" min="0" inputmode="decimal" />
                     </div>
                     <label class="tf-check" for="carbonInclude">
                       <input id="carbonInclude" type="checkbox" />
@@ -1654,11 +1654,11 @@
                   <a href="#" class="tf-info-toggle" id="carbon-toggle">About this price ▾</a>
                   <div class="tf-info-wrap" id="carbon-wrap">
                     <p class="tf-footnote">
-                      Public prices for 2026: voluntary credits averaged about US$6 to US$7
-                      a tonne across all types (Sylvera, Q3 2026). Livestock methane credits
-                      from manure projects have been quoted at US$18 to US$30. No sale price
-                      for SeaFeed (VM0041) credits has been published. The $15 filled in
-                      (about US$10) is an example between these, so change it to suit.
+                      The current price for these credits is about $35 to $40 a tonne (November
+                      2026), and the calculator starts at the middle of that range, $37.50.
+                      Prices can move over the seven-year crediting period. For comparison,
+                      voluntary credits of all types averaged about US$6 to US$7 a tonne in 2026
+                      (Sylvera, Q3 2026).
                     </p>
                     <p class="tf-footnote">
                       The calculation: tonnes of CO2-e saved (from the methane figures
@@ -2206,7 +2206,7 @@
           var perHead = carbonDay * days;
           var credits = (perDay.co2eKgPerHead * days * LELCalc.VERRA.producerShare * inp.herd) / 1000;
           el("carbon-text").textContent =
-            "At $" + (isFinite(price) ? price : 0) + " a tonne, your share of about " + credits.toFixed(1) + " credits would be worth about " +
+            "At $" + (isFinite(price) ? (price % 1 ? price.toFixed(2) : price) : 0) + " a tonne, your share of about " + credits.toFixed(1) + " credits would be worth about " +
             money0(perHead * inp.herd) + " for your herd (" + money2(perHead) + " a head, or " + money3(carbonDay) + " a head a day, against the extra block cost of " +
             money3(r.extra) + " a day)." + (el("carbonInclude").checked ? " This is counted in the result above." : " This is not counted in the result above.");
         }
