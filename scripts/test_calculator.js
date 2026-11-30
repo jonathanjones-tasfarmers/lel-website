@@ -91,3 +91,27 @@ t("input checks", () => {
   assert(LELCalc.checkInputs({ ...dur, herd: 0 }));
 });
 console.log(`\n${n} tests passed`);
+
+// ---- Carbon credits (Sea Forest Verra project), v2.1 ----
+t("carbon: 80% share less fees, per head per day", () => {
+  near(LELCalc.carbonPerHeadPerDay(450, 15), 0.45 * 0.8 * (15 - 0.4));
+  assert.equal(LELCalc.carbonPerHeadPerDay(450, 0.2), 0, "price below fees gives zero");
+  assert.equal(LELCalc.carbonPerHeadPerDay(0, 15), 0);
+});
+t("carbon: same days adds income per day and lowers break-even", () => {
+  const c = 0.005;
+  const a = LELCalc.scenario(dur, 0.0493, 0.0846), b = LELCalc.scenario(dur, 0.0493, 0.0846, c);
+  near(b.netPerHead - a.netPerHead, c * 100);
+  near(b.carbonPerHead, c * 100);
+  near(b.costPerHead, a.costPerHead, 1e-9, "block cost shown gross");
+  near(b.breakevenUplift, (0.0846 - c) / 4.85);
+  near(LELCalc.scenario(dur, b.breakevenUplift, 0.0846, c).netPerHead, 0, 1e-9);
+});
+t("carbon: same target adds income over SeaFeed days and lowers break-even", () => {
+  const c = 0.005;
+  const a = LELCalc.scenario(wt, 0.0493, 0.0846), b = LELCalc.scenario(wt, 0.0493, 0.0846, c);
+  near(b.netPerHead - a.netPerHead, c * b.daysSeafeed);
+  near(b.breakevenUplift, 0.9 * (0.0846 - c) / 1.5);
+  near(LELCalc.scenario(wt, b.breakevenUplift, 0.0846, c).netPerHead, 0, 1e-9);
+});
+console.log(`\n${n} tests passed (incl. carbon)`);

@@ -1247,6 +1247,32 @@
         margin-top: 16px;
         padding-top: 12px;
       }
+      .tf-carbon {
+        margin-top: 12px;
+      }
+      .tf-carbon .tf-field-note {
+        margin: 4px 0 12px 0;
+      }
+      .tf-carbon .tf-footnote {
+        text-align: left;
+      }
+      .tf-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-body);
+        align-self: end;
+        padding-bottom: 10px;
+        cursor: pointer;
+      }
+      .tf-check input {
+        width: 18px;
+        height: 18px;
+      }
+      #carbon-text {
+        margin: 10px 0 6px 0;
+      }
       .tf-methane-text {
         font-size: 13px;
         line-height: 1.55;
@@ -1605,6 +1631,46 @@
               <div class="tf-methane" id="methane-box">
                 <p class="tf-panel-title">Methane, a co-benefit</p>
                 <p class="tf-methane-text" id="methane-text"></p>
+                <div class="tf-carbon">
+                  <p class="tf-panel-subtitle">Carbon credits through Sea Forest's Verra project</p>
+                  <p class="tf-field-note">
+                    Sea Forest runs a carbon project registered with Verra (VCS Project
+                    5030, method VM0041). Farms feeding SeaFeed can join, and each verified
+                    tonne of CO2-e saved becomes one carbon credit. The farm receives 80% of
+                    its credits and Sea Forest keeps 20%. There is no published price for
+                    these credits yet, so enter the price you expect.
+                  </p>
+                  <div class="tf-field-grid">
+                    <div class="tf-field" style="max-width: 240px">
+                      <label for="carbonPrice">Credit price ($ per tonne CO2-e)</label>
+                      <input id="carbonPrice" type="number" step="1" value="15" min="0" inputmode="decimal" />
+                    </div>
+                    <label class="tf-check" for="carbonInclude">
+                      <input id="carbonInclude" type="checkbox" />
+                      Count carbon income in the result above
+                    </label>
+                  </div>
+                  <p class="tf-methane-text" id="carbon-text"></p>
+                  <a href="#" class="tf-info-toggle" id="carbon-toggle">About this price ▾</a>
+                  <div class="tf-info-wrap" id="carbon-wrap">
+                    <p class="tf-footnote">
+                      Public prices for 2026: voluntary credits averaged about US$6 to US$7
+                      a tonne across all types (Sylvera, Q3 2026). Livestock methane credits
+                      from manure projects have been quoted at US$18 to US$30. No sale price
+                      for SeaFeed (VM0041) credits has been published. The $15 filled in
+                      (about US$10) is an example between these, so change it to suit.
+                    </p>
+                    <p class="tf-footnote">
+                      The calculation: tonnes of CO2-e saved (from the methane figures
+                      above) x 80% farm share x (price - about $0.40 Verra fees per credit).
+                      Credits are issued only on abatement that an independent auditor
+                      verifies under VM0041, which may differ from the Project's model. Joining
+                      needs a participant deed with Sea Forest, three years of herd and feed
+                      records and ongoing records of block use. Any audit or verification
+                      costs passed on to the farm are not included.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1724,16 +1790,35 @@
           return base === "standard" ? sf - costs.standard : sf;
         }
 
+        // Sea Forest's Verra project (VCS Project ID 5030, methodology VM0041). Under the
+        // Carbon Project Participant Deed, clause 4.1, the producer receives 80% of the
+        // credits (VCUs) issued for their farm; Sea Forest keeps 20%. One credit = 1 t CO2-e.
+        // Verra charges about US$0.25 a credit to issue and transfer (issuance US$0.23 +
+        // transfer US$0.02, Verra fee schedule from Dec 2024), about A$0.40.
+        var VERRA = { producerShare: 0.8, feePerCreditAud: 0.4 };
+
+        // Producer's carbon credit income per head per day, $ (never negative).
+        function carbonPerHeadPerDay(co2eKgPerHeadPerDay, priceAud) {
+          if (!(co2eKgPerHeadPerDay > 0) || !(priceAud > 0)) return 0;
+          return (co2eKgPerHeadPerDay / 1000) * VERRA.producerShare * Math.max(0, priceAud - VERRA.feePerCreditAud);
+        }
+
         // One scenario. inp: {view, herd, weight, days, target, adg, carry, price}
         // uplift: kg/head/day SeaFeed minus standard. extra: $/head/day.
-        function scenario(inp, uplift, extra) {
-          var r = { uplift: uplift, extra: extra };
+        // carbon (optional): carbon credit income, $/head/day while on SeaFeed. It works as
+        // a reduction in the extra cost, so net and break-even both allow for it.
+        function scenario(inp, uplift, extra, carbon) {
+          carbon = carbon || 0;
+          var gross = extra;
+          extra = gross - carbon;
+          var r = { uplift: uplift, extra: gross, carbon: carbon };
           if (inp.view === "duration") {
             var d = inp.days;
             r.extraKgPerHead = uplift * d;
             r.valuePerHead = r.extraKgPerHead * inp.price;
-            r.costPerHead = extra * d;
-            r.netPerHead = r.valuePerHead - r.costPerHead;
+            r.costPerHead = gross * d;
+            r.carbonPerHead = carbon * d;
+            r.netPerHead = r.valuePerHead - r.costPerHead + r.carbonPerHead;
             r.breakevenUplift = inp.price > 0 ? extra / inp.price : null;
           } else {
             var gap = inp.target - inp.weight;
@@ -1748,7 +1833,8 @@
               r.daysSooner = r.daysUsual - r.daysSeafeed;
               var usual = inp.carry * r.daysUsual;
               var withSf = (inp.carry + extra) * r.daysSeafeed;
-              r.costPerHead = extra * r.daysSeafeed; // SeaFeed spend per head
+              r.costPerHead = gross * r.daysSeafeed; // SeaFeed spend per head
+              r.carbonPerHead = carbon * r.daysSeafeed;
               r.savedPerHead = inp.carry * (r.daysUsual - r.daysSeafeed); // running cost saved
               r.netPerHead = usual - withSf;
             }
@@ -1804,12 +1890,12 @@
           return null;
         }
 
-        return { M: M, extraCostPerDay: extraCostPerDay, scenario: scenario, verdict: verdict, methane: methane, checkInputs: checkInputs };
+        return { M: M, VERRA: VERRA, carbonPerHeadPerDay: carbonPerHeadPerDay, extraCostPerDay: extraCostPerDay, scenario: scenario, verdict: verdict, methane: methane, checkInputs: checkInputs };
       })();
       // LEL-CALC-ENGINE-END
 
       (function () {
-        var VERSION = "2.0 (30 Nov 2026)";
+        var VERSION = "2.1 preview (30 Nov 2026)";
         var REST = "https://services6.arcgis.com/RkRGg1mAki7yG3EG/arcgis/rest/services/";
         var ECON_URL = REST + "LEL_Economics_Data/FeatureServer/0/query";
         var ADG_URL = REST + "LEL_ADG_Comparison/FeatureServer/0/query";
@@ -1999,9 +2085,18 @@
           }
           var extra = LELCalc.extraCostPerDay(readCosts(), base);
           var u = caseUplifts();
-          var mid = LELCalc.scenario(inp, u.mid, extra);
-          var low = u.low == null ? null : LELCalc.scenario(inp, u.low, extra);
-          var high = u.high == null ? null : LELCalc.scenario(inp, u.high, extra);
+          // Carbon credit income per head per day, from the methane model at the mob's
+          // average weight over the period (business-as-usual path, so it does not move
+          // with the growth case).
+          var avgLw = inp.view === "duration" ? inp.weight + (inp.adg * inp.days) / 2 : (inp.weight + inp.target) / 2;
+          var perDay = P.headline ? LELCalc.methane(avgLw, P.headline.intake_g_per_hd_day, 1) : null;
+          var carbonPrice = num("carbonPrice");
+          var carbonDay = perDay ? LELCalc.carbonPerHeadPerDay(perDay.co2eKgPerHead, carbonPrice) : 0;
+          var counted = el("carbonInclude").checked ? carbonDay : 0;
+          var mid = LELCalc.scenario(inp, u.mid, extra, counted);
+          var low = u.low == null ? null : LELCalc.scenario(inp, u.low, extra, counted);
+          var high = u.high == null ? null : LELCalc.scenario(inp, u.high, extra, counted);
+          renderCarbon(inp, mid, carbonDay, carbonPrice, perDay);
           var v = LELCalc.verdict(low, mid, high);
           renderVerdict(inp, v, low, mid, high);
           renderHero(inp, mid);
@@ -2078,6 +2173,7 @@
             rows.push(["Running cost saved", function (r) { return isFinite(r.savedPerHead) ? money2(r.savedPerHead) : "—"; }]);
           }
           rows.push(["Extra block cost per head", function (r) { return isFinite(r.costPerHead) ? money2(r.costPerHead) : "—"; }]);
+          if (el("carbonInclude").checked) rows.push(["Carbon credit income per head", function (r) { return isFinite(r.carbonPerHead) ? money2(r.carbonPerHead) : "—"; }]);
           rows.push(["Net per head", function (r) { return isFinite(r.netPerHead) ? money2(r.netPerHead) : "—"; }]);
           rows.push(["Net for your herd", function (r) { return isFinite(r.netHerd) ? money0(r.netHerd) : "—"; }]);
           el("scenario-body").innerHTML = rows
@@ -2097,7 +2193,22 @@
             "Extra block cost used: " + money3(extra) + " per head per day (" +
             (base === "standard" ? "SeaFeed block minus standard block" : "full SeaFeed block") +
             (num("freightCost") > 0 ? ", plus freight" : "") + ")." +
+            (el("carbonInclude").checked ? " Carbon credit income is counted, so the break-even growth is lower." : "") +
             (low ? "" : " Low and high cases appear once two cohorts have six weeks of matched weights.");
+        }
+
+        function renderCarbon(inp, r, carbonDay, price, perDay) {
+          var days = inp.view === "duration" ? inp.days : r.daysSeafeed;
+          if (!perDay || !isFinite(days)) {
+            el("carbon-text").textContent = "Carbon figures are not available right now.";
+            return;
+          }
+          var perHead = carbonDay * days;
+          var credits = (perDay.co2eKgPerHead * days * LELCalc.VERRA.producerShare * inp.herd) / 1000;
+          el("carbon-text").textContent =
+            "At $" + (isFinite(price) ? price : 0) + " a tonne, your share of about " + credits.toFixed(1) + " credits would be worth about " +
+            money0(perHead * inp.herd) + " for your herd (" + money2(perHead) + " a head, or " + money3(carbonDay) + " a head a day, against the extra block cost of " +
+            money3(r.extra) + " a day)." + (el("carbonInclude").checked ? " This is counted in the result above." : " This is not counted in the result above.");
         }
 
         function renderMethane(inp, r) {
@@ -2112,7 +2223,7 @@
           el("methane-text").textContent =
             "At the Project's average block intake of " + Math.round(P.headline.intake_g_per_hd_day) + " g a head a day, the Project's model puts the methane reduction for cattle your size at about " +
             m.ratePct.toFixed(1) + "%. Over " + Math.round(n) + " days that is about " + m.co2eKgPerHead.toFixed(0) + " kg CO2-e a head, or " +
-            herdT.toFixed(1) + " t CO2-e for your herd. This is modelled, not measured, and is not counted as income above.";
+            herdT.toFixed(1) + " t CO2-e for your herd. This is modelled, not measured.";
         }
 
         function renderProjectPanel() {
@@ -2169,7 +2280,7 @@
           el("copLabel").textContent = "Cost per kg of liveweight gain ($/kg)";
         });
 
-        ["herdSize", "currentWeight", "targetWeight", "durationDays", "salePrice", "adgValue", "adgTypicalDays", "adgTargetForDerive", "copValue", "freightCost"].forEach(function (id) {
+        ["herdSize", "currentWeight", "targetWeight", "durationDays", "salePrice", "adgValue", "adgTypicalDays", "adgTargetForDerive", "copValue", "freightCost", "carbonPrice"].forEach(function (id) {
           el(id).addEventListener("input", calc);
         });
         ["seafeedCost", "standardCost"].forEach(function (id) {
@@ -2188,6 +2299,8 @@
         }
         wireInfo("confidence-toggle", "confidence-wrap", "About this estimate");
         wireInfo("cost-toggle", "cost-wrap", "Lick block costs (change if yours differ)");
+        wireInfo("carbon-toggle", "carbon-wrap", "About this price");
+        el("carbonInclude").addEventListener("change", calc);
 
         async function loadIndicativePrice() {
           try {
