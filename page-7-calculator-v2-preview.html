@@ -2527,12 +2527,11 @@
                   <p class="tf-big-cap" id="big-cap-2">across your herd</p>
                 </div>
               </div>
-              <p class="tf-big-sub" id="big-sub"></p>
               <p class="tf-verdict-text" id="verdict-text"></p>
             </div>
 
             <div class="tf-card tf-card-tight" id="cases-card">
-              <p class="tf-card-title">Net per head, by case</p>
+              <p class="tf-card-title">The range: net per head in the low, Project and high case</p>
               <div class="tf-cases" id="case-chart"></div>
             </div>
 
@@ -3081,14 +3080,13 @@
           var box = el("verdict");
           box.className = "tf-verdict " + v.key;
           el("verdict-title").textContent = v.title;
-          var be = mid.breakevenUplift;
-          var beText = be == null ? "" : " SeaFeed needs to add about " + gday(be).replace("+", "") + " to break even for your mob.";
           var text;
-          if (v.key === "yes") text = "Even the weakest cohort so far would leave you ahead." + beText;
-          else if (v.key === "maybe") text = "The Project's pooled result leaves you ahead, but the weakest cohort so far would not." + beText;
-          else if (v.key === "unlikely") text = "The Project's pooled result does not cover the extra cost. Only the strongest cohort so far would." + beText;
-          else if (v.key === "no") text = "No cohort so far has grown fast enough to cover the extra cost at your figures." + beText;
-          else text = "There are not yet two cohorts with six weeks of matched weights, so there is no low or high case. Treat this as an early indication." + beText;
+          if (v.key === "yes") text = "On the Project's results so far, you would be ahead with SeaFeed, even in the low case. Check the range below to see how firm this is.";
+          else if (v.key === "maybe") text = "On the Project's results so far, you would be ahead with SeaFeed. Results have varied between cohorts, so check the range below before you decide.";
+          else if (v.key === "unlikely") text = "On the Project's results so far, you would not be ahead with SeaFeed. Check the range below, as only the strongest cohort would cover the extra cost.";
+          else if (v.key === "no") text = "On the Project's results so far, you would not be ahead with SeaFeed. Check the range below, as no cohort has covered the extra cost at your figures.";
+          else if (v.key === "early-yes") text = "Early results say you would be ahead with SeaFeed. There is no range yet, so treat this as an early indication.";
+          else text = "Early results say you would not be ahead with SeaFeed yet. There is no range yet, so treat this as an early indication.";
           el("verdict-text").textContent = text;
           // One big answer: the Project result per head, with the range under it.
           var per = mid.netPerHead;
@@ -3101,10 +3099,6 @@
           var word = per >= 0 ? "ahead" : "behind";
           el("big-cap-1").textContent = "a head " + word;
           el("big-cap-2").textContent = "across your " + inp.herd.toLocaleString("en-AU") + " head";
-          el("big-sub").textContent = low && high
-            ? "Range across cohorts: " + money0(low.netPerHead) + " to " + (high.netPerHead > 0 ? "+" : "") + money0(high.netPerHead) + " a head, or " +
-              money0(low.netHerd) + " to " + (high.netHerd > 0 ? "+" : "") + money0(high.netHerd) + " for your herd."
-            : "No low or high case yet.";
           el("verdict-eyebrow").textContent =
             "Your result · " + (inp.view === "duration" ? inp.days + " days on feed" : "selling at " + inp.target + " kg");
           var mb = el("mobilebar");
