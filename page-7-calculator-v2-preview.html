@@ -2387,6 +2387,76 @@
       #adgDerivedField {
         margin-top: 4px;
       }
+
+      .tf-restore {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        font-size: 14px;
+        color: var(--text-heading);
+        background: #f5f7f9;
+        border: 1px solid var(--border-default);
+        border-left: 3px solid var(--tf-mint-500);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+      .tf-linkbtn {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        font-weight: 700;
+        color: #1f7a5c;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .tf-quick-label {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: -4px 0 8px 0;
+      }
+      .tf-quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .tf-chip {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        padding: 8px 14px;
+        min-height: 38px;
+        border-radius: 999px;
+        border: 1.5px solid var(--border-default);
+        background: var(--tf-white);
+        color: var(--text-heading);
+        cursor: pointer;
+      }
+      .tf-chip:hover {
+        border-color: var(--tf-navy-900);
+      }
+      .tf-chip.active {
+        background: var(--tf-navy-900);
+        border-color: var(--tf-navy-900);
+        color: var(--tf-white);
+      }
+      .tf-chip:focus-visible,
+      .tf-linkbtn:focus-visible {
+        outline: 3px solid var(--tf-mint-500);
+        outline-offset: 2px;
+      }
+      .tf-start-again {
+        font-size: 13.5px;
+        margin: 0 0 10px 0;
+      }
+      @media print {
+        .tf-start-again,
+        .tf-restore {
+          display: none !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2419,11 +2489,16 @@
       <div class="tf-layout">
         <!-- ===== LEFT: inputs ===== -->
         <section class="tf-inputs" aria-label="Your figures">
+          <div class="tf-restore" id="restore-note" style="display: none">
+            <span>We've brought back your figures from last time.</span>
+            <button type="button" class="tf-linkbtn" id="start-again-top">Start again</button>
+          </div>
+
           <div class="tf-card">
-            <p class="tf-step"><span>1</span>How do you want to compare?</p>
-            <div class="tf-toggle-pair" role="group" aria-label="Compare by">
-              <button class="tf-toggle-btn active" id="viewDuration" type="button">Same days on feed</button>
-              <button class="tf-toggle-btn" id="viewWeight" type="button">Same sale weight</button>
+            <p class="tf-step"><span>1</span>How do you sell this mob?</p>
+            <div class="tf-choice-row" role="group" aria-label="How you sell">
+              <button class="tf-choice active" id="viewDuration" type="button"><strong>On a set date</strong><span>Compares the same days on feed</span></button>
+              <button class="tf-choice" id="viewWeight" type="button"><strong>At a set weight</strong><span>Compares the same sale weight</span></button>
             </div>
             <p class="tf-field-note tf-view-note" id="viewNote"></p>
           </div>
@@ -2432,6 +2507,12 @@
 
           <div class="tf-card" id="input-panel">
             <p class="tf-step"><span>2</span>Your mob</p>
+            <p class="tf-quick-label">Start from a typical mob, then change any figure</p>
+            <div class="tf-quick" role="group" aria-label="Typical mobs">
+              <button type="button" class="tf-chip" data-preset="weaner">Weaner steers</button>
+              <button type="button" class="tf-chip" data-preset="yearling">Yearling steers</button>
+              <button type="button" class="tf-chip" data-preset="finishing">Finishing steers</button>
+            </div>
 
             <div class="tf-field tf-slide" data-min="10" data-max="2000" data-step="10" data-hint="Head in the mob you would feed">
               <label for="herdSize">Herd size <em>head</em></label>
@@ -2635,6 +2716,7 @@
               <button type="button" class="tf-action" id="print-btn">Print or save as PDF</button>
               <button type="button" class="tf-action" id="share-btn">Copy link to this result</button>
             </div>
+            <p class="tf-start-again"><button type="button" class="tf-linkbtn" id="start-again">Start again with the starting figures</button></p>
             <p class="tf-share-msg" id="share-msg" role="status"></p>
 
             <div class="tf-card tf-card-tight tf-details">
@@ -2934,8 +3016,16 @@
         var STALE_DAYS = 7;
 
         var MLA_URL = "https://api-mlastatistics.mla.com.au/report/5";
-        var MLA_INDICATOR_ID = 4;
-        var MLA_INDICATOR_LABEL = "MLA National Heavy Steer Indicator";
+        // Sale price follows the MLA indicator that matches the expected sale weight.
+        // MLA weight ranges: restocker yearling steer 200-280 kg, feeder steer 330-400 kg,
+        // heavy steer 500-600 kg (liveweight). Weights between ranges use the nearer one.
+        var MLA_BANDS = [
+          { id: 2, label: "MLA National Restocker Yearling Steer Indicator", range: "200 to 280 kg", upTo: 305 },
+          { id: 3, label: "MLA National Feeder Steer Indicator", range: "330 to 400 kg", upTo: 450 },
+          { id: 4, label: "MLA National Heavy Steer Indicator", range: "500 to 600 kg", upTo: Infinity },
+        ];
+        var mlaPrices = {}; // indicator id -> { dollarsPerKg, date }
+        var mlaFailed = false;
 
         var P = null; // Project data, once loaded
         var view = "duration",
@@ -3030,10 +3120,10 @@
           }
         }
 
-        async function fetchIndicativeSalePrice() {
+        async function fetchIndicativeSalePrice(indicatorId) {
           var from = new Date();
           from.setDate(from.getDate() - 14);
-          var res = await fetch(MLA_URL + "?" + new URLSearchParams({ indicatorID: String(MLA_INDICATOR_ID), fromDate: from.toISOString().slice(0, 10) }));
+          var res = await fetch(MLA_URL + "?" + new URLSearchParams({ indicatorID: String(indicatorId), fromDate: from.toISOString().slice(0, 10) }));
           var data = await res.json();
           if (!data.data || !data.data.length) return null;
           var latest = data.data[data.data.length - 1];
@@ -3142,6 +3232,7 @@
         function calc() {
           if (!P) return;
           if (view === "weight" && adgMode === "derived") el("adgTargetForDerive").value = el("targetWeight").value;
+          if (Object.keys(mlaPrices).length && !priceTouched) applyMlaPrice();
           var inp = readInputs();
           el("adgTargetWrap").style.display = view === "weight" ? "none" : "";
           el("adgDaysLabel").innerHTML = "Days it usually takes" + (view === "weight" && num("targetWeight") > 0 ? " to reach " + Math.round(num("targetWeight")) + " kg" : "") + " <em>days</em>";
@@ -3184,6 +3275,7 @@
           renderBasis();
           renderPrint(inp, v, low, mid, high, extra);
           syncSliders();
+          saveFigures();
           el("results-empty").style.display = "none";
           el("results-panel").style.display = "block";
         }
@@ -3358,7 +3450,7 @@
 
         // Print-only summary of the producer's own figures.
         function renderPrint(inp, v, low, mid, high, extra) {
-          var rows = [["Compared by", inp.view === "duration" ? "Same days on feed (" + inp.days + " days)" : "Same sale weight (" + inp.target + " kg)"],
+          var rows = [["How you sell", inp.view === "duration" ? "On a set date (" + inp.days + " days on feed)" : "At a set weight (" + inp.target + " kg)"],
             ["Herd size", inp.herd + " head"], ["Current weight", inp.weight + " kg"], ["Growth rate now", inp.adg.toFixed(2) + " kg/head/day"],
             ["Sale price", "$" + inp.price.toFixed(2) + "/kg"], ["What the mob gets now", base === "standard" ? "Standard lick blocks" : "No lick blocks"],
             ["Extra block cost", money3(extra) + " per head per day"]];
@@ -3527,25 +3619,47 @@
         el("carbonInclude").addEventListener("change", calc);
 
         async function loadIndicativePrice() {
-          try {
-            var price = await fetchIndicativeSalePrice();
-            if (price && !priceTouched) {
-              el("salePrice").value = price.dollarsPerKg.toFixed(2);
-              el("priceSourceNote").textContent =
-                "Filled in from the " + MLA_INDICATOR_LABEL + ", " + fmtDate(new Date(price.date + "T00:00:00").getTime()) +
-                ". It is a national figure for heavy steers, so change it to what you expect to get.";
-              calc();
-            } else if (!price) {
-              el("priceSourceNote").textContent = "The live MLA price is unavailable, so enter the price you expect.";
-            }
-          } catch (err) {
-            el("priceSourceNote").textContent = "The live MLA price is unavailable, so enter the price you expect.";
+          var got = await Promise.all(MLA_BANDS.map(function (bd) {
+            return fetchIndicativeSalePrice(bd.id).then(function (p) { if (p) mlaPrices[bd.id] = p; }, function () {});
+          }));
+          mlaFailed = !Object.keys(mlaPrices).length;
+          applyMlaPrice();
+          calc();
+        }
+        function expectedSaleWeight() {
+          var w = num("currentWeight");
+          if (view === "weight") return num("targetWeight");
+          var a = readInputs().adg;
+          return isFinite(a) && a > 0 ? w + a * num("durationDays") : w;
+        }
+        function bandFor(kg) {
+          for (var i = 0; i < MLA_BANDS.length; i++) if (!(kg >= MLA_BANDS[i].upTo)) return MLA_BANDS[i];
+          return MLA_BANDS[MLA_BANDS.length - 1];
+        }
+        // Fill the sale price from the matching MLA indicator, unless the producer typed their own.
+        function applyMlaPrice() {
+          var note = el("priceSourceNote");
+          if (priceTouched) {
+            note.innerHTML = 'Your own price. <button type="button" class="tf-linkbtn" id="use-mla">Use the MLA price for this weight</button>';
+            el("use-mla").onclick = function () { priceTouched = false; applyMlaPrice(); calc(); };
+            return;
           }
+          if (mlaFailed) { note.textContent = "The live MLA price is unavailable, so enter the price you expect."; return; }
+          var kg = expectedSaleWeight();
+          var bd = bandFor(kg), p = mlaPrices[bd.id];
+          if (!p) { // nearest band that did load
+            for (var i = 0; i < MLA_BANDS.length && !p; i++) if (mlaPrices[MLA_BANDS[i].id]) { bd = MLA_BANDS[i]; p = mlaPrices[bd.id]; }
+          }
+          if (!p) return;
+          el("salePrice").value = p.dollarsPerKg.toFixed(2);
+          note.textContent = "Filled in from the " + bd.label + " (steers " + bd.range + "), " + fmtDate(new Date(p.date + "T00:00:00").getTime()) +
+            ", to match a sale weight of about " + Math.round(kg) + " kg. It updates as the sale weight changes. Type your own price if you expect something different.";
         }
         var priceTouched = false;
+        // Capture phase, so it runs before calc() re-applies the MLA price.
         el("salePrice").addEventListener("input", function () {
-          priceTouched = true;
-        });
+          if (!priceTouched) { priceTouched = true; applyMlaPrice(); }
+        }, true);
 
         // Pre-fill from the producer portal (farmer-portal-template.html links here with a
         // farm's own standard-block mob figures). Uses the standard-block mob on purpose:
@@ -3649,6 +3763,79 @@
           }, { threshold: 0 }).observe(el("stick-sentinel"));
         }
 
+        // Typical mobs: starting points only (Tasmanian pasture-grown steers), every figure can be changed.
+        var PRESETS = {
+          weaner: { currentWeight: 250, adgValue: "0.70", durationDays: 120, targetWeight: 350 },
+          yearling: { currentWeight: 350, adgValue: "0.90", durationDays: 100, targetWeight: 450 },
+          finishing: { currentWeight: 450, adgValue: "1.00", durationDays: 80, targetWeight: 550 },
+        };
+        var activePreset = null;
+        function markPreset(name) {
+          activePreset = name;
+          document.querySelectorAll(".tf-chip").forEach(function (c) { c.classList.toggle("active", c.dataset.preset === name); c.setAttribute("aria-pressed", c.dataset.preset === name); });
+        }
+        document.querySelectorAll(".tf-chip").forEach(function (c) {
+          c.addEventListener("click", function () {
+            var pr = PRESETS[c.dataset.preset];
+            Object.keys(pr).forEach(function (k) { el(k).value = pr[k]; });
+            if (adgMode === "derived") { el("adgTargetForDerive").value = pr.targetWeight; el("adgTypicalDays").value = Math.round((pr.targetWeight - pr.currentWeight) / pr.adgValue); }
+            markPreset(c.dataset.preset);
+            updateNotes();
+            calc();
+          });
+        });
+        ["currentWeight", "adgValue", "durationDays", "targetWeight", "adgTypicalDays", "adgTargetForDerive"].forEach(function (id) {
+          el(id).addEventListener("input", function () { if (activePreset) markPreset(null); });
+        });
+
+        // Remember the producer's figures on their own device (this browser only), and Start again.
+        var STORE_KEY = "lel-feasibility-calc-v1";
+        var STORE_FIELDS = ["herdSize", "currentWeight", "durationDays", "targetWeight", "adgValue", "adgTargetForDerive", "adgTypicalDays", "salePrice", "copValue", "freightCost", "carbonPrice", "seafeedCost", "standardCost"];
+        var saveTimer = null;
+        var userChanged = false; // save only once the producer has changed something
+        ["input", "change", "click"].forEach(function (t) {
+          document.querySelector(".tf-inputs").addEventListener(t, function (e) {
+            if (e.isTrusted && e.target.id !== "start-again-top") userChanged = true;
+          }, true);
+        });
+        function saveFigures() {
+          if (!userChanged) return;
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(function () {
+            try {
+              var d = { view: view, base: base, adgMode: adgMode, copMode: copMode, priceTouched: priceTouched, costsTouched: costsTouched, carbon: el("carbonInclude").checked, preset: activePreset, f: {} };
+              STORE_FIELDS.forEach(function (id) { d.f[id] = el(id).value; });
+              localStorage.setItem(STORE_KEY, JSON.stringify(d));
+            } catch (e) {}
+          }, 400);
+        }
+        function restoreFigures() {
+          var d;
+          try { d = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { d = null; }
+          if (!d || !d.f) return false;
+          STORE_FIELDS.forEach(function (id) {
+            if (d.f[id] == null || d.f[id] === "") return;
+            if ((id === "salePrice" && !d.priceTouched) || ((id === "seafeedCost" || id === "standardCost") && !d.costsTouched)) return;
+            el(id).value = d.f[id];
+          });
+          priceTouched = !!d.priceTouched;
+          costsTouched = !!d.costsTouched;
+          if (d.view === "weight") { view = "weight"; setToggle(el("viewWeight"), el("viewDuration")); }
+          if (d.base === "none") { base = "none"; setToggle(el("baseNone"), el("baseStandard")); }
+          if (d.adgMode === "derived") { adgMode = "derived"; setToggle(el("adgDerived"), el("adgDirect")); el("adgDirectField").style.display = "none"; el("adgDerivedField").style.display = ""; }
+          if (d.copMode === "perKg") { copMode = "perKg"; setToggle(el("copPerKg"), el("copPerDay")); el("copLabel").textContent = "Cost per kg of liveweight gain ($/kg)"; }
+          el("carbonInclude").checked = !!d.carbon;
+          if (d.preset) markPreset(d.preset);
+          el("restore-note").style.display = "";
+          return true;
+        }
+        function startAgain() {
+          try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+          location.href = location.pathname;
+        }
+        el("start-again-top").addEventListener("click", startAgain);
+        el("start-again").addEventListener("click", startAgain);
+
         // Reopen a shared link's figures (on top of the portal pre-fill).
         function applySharedLink() {
           var q = new URLSearchParams(window.location.search);
@@ -3663,6 +3850,8 @@
 
         async function init() {
           buildSliders();
+          var q0 = new URLSearchParams(window.location.search);
+          if (!q0.toString()) restoreFigures();
           applyPortalPrefill();
           applySharedLink();
           updateNotes();
