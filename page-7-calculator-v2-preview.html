@@ -2543,6 +2543,78 @@
       .tf-need-sub {
         margin-top: 6px;
       }
+
+      .tf-cost-head {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 16px 0 8px 0;
+      }
+      .tf-cost-head span {
+        font-family: var(--font-body);
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-left: 6px;
+      }
+      #cost-wrap > .tf-cost-head:first-child {
+        margin-top: 6px;
+      }
+      .tf-cost-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: end;
+      }
+      .tf-cost-grid .tf-field {
+        margin: 0;
+      }
+      .tf-cost-grid .tf-field label {
+        font-weight: 400;
+        color: var(--text-body);
+        font-size: 13.5px;
+      }
+      .tf-cost-out {
+        background: #f5f7f9;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 6px 12px;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+      .tf-cost-out-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 0;
+      }
+      .tf-cost-out-value {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--text-heading);
+        margin: 0;
+      }
+      .tf-cost-out-value span {
+        font-family: var(--font-body);
+        font-weight: 400;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-left: 4px;
+      }
+      #cost-wrap .tf-field-note {
+        margin-top: 8px;
+      }
+      #cost-wrap input::-webkit-outer-spin-button,
+      #cost-wrap input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      #cost-wrap input[type="number"] {
+        -moz-appearance: textfield;
+      }
+      .tf-card-quiet .tf-info-wrap.expanded {
+        margin-top: 6px;
+      }
     </style>
   </head>
   <body>
@@ -2678,24 +2750,36 @@
           <div class="tf-card tf-card-quiet" id="cost-panel">
             <a href="#" class="tf-info-toggle" id="cost-toggle">Lick block costs (change if yours differ) ▾</a>
             <div class="tf-info-wrap" id="cost-wrap">
-              <div class="tf-field-grid">
+              <p class="tf-cost-head">Block cost <span>$ per head per day</span></p>
+              <div class="tf-cost-grid">
                 <div class="tf-field">
-                  <label for="seafeedCost">SeaFeed block <em>$/head/day</em></label>
+                  <label for="seafeedCost">SeaFeed block</label>
                   <input id="seafeedCost" type="number" step="0.001" value="" min="0" inputmode="decimal" />
                 </div>
                 <div class="tf-field" id="standardCostField">
-                  <label for="standardCost">Standard block <em>$/head/day</em></label>
+                  <label for="standardCost">Standard block</label>
                   <input id="standardCost" type="number" step="0.001" value="" min="0" inputmode="decimal" />
-                </div>
-                <div class="tf-field">
-                  <label for="freightCost">Freight and handling <em>$/head/day</em></label>
-                  <input id="freightCost" type="number" step="0.001" value="0" min="0" inputmode="decimal" />
                 </div>
               </div>
               <p class="tf-field-note" id="costNote">
-                Filled in with the Project's measured cost: blocks put out, times the
-                block price, per head per day, for the cohorts on feed now. Freight is
-                not included, so add your own if you pay it.
+                Filled in with the Project's measured cost: blocks put out, times the block
+                price ($3.66 a kg SeaFeed, $2.35 a kg standard), per head per day, for the
+                cohorts on feed now.
+              </p>
+              <p class="tf-cost-head">Freight and handling <span>$ per tonne of blocks</span></p>
+              <div class="tf-cost-grid">
+                <div class="tf-field">
+                  <label for="freightCost">Freight rate</label>
+                  <input id="freightCost" type="number" step="10" value="500" min="0" inputmode="decimal" />
+                </div>
+                <div class="tf-cost-out">
+                  <p class="tf-cost-out-label">Adds to your extra cost</p>
+                  <p class="tf-cost-out-value" id="freightOut">—</p>
+                </div>
+              </div>
+              <p class="tf-field-note" id="freightNote">
+                $500 a tonne is the Project's budgeted freight rate for cattle blocks to
+                Tasmanian farms. Change it to your own rate, or 0 if blocks are delivered free.
               </p>
             </div>
           </div>
@@ -3293,11 +3377,30 @@
           };
         }
 
+        // Freight: $ per tonne of blocks, turned into $ per head per day from the kg of block
+        // each head uses (block cost / block price). On standard blocks now, only the extra
+        // weight of SeaFeed over the standard block adds freight.
+        var BLOCK_PRICE = { seafeed: 3.66, standard: 2.35 };
+        function freightPerDay() {
+          var rate = num("freightCost");
+          if (!(rate > 0)) return 0;
+          var sfKg = (num("seafeedCost") || 0) / BLOCK_PRICE.seafeed;
+          var stKg = base === "standard" ? (num("standardCost") || 0) / BLOCK_PRICE.standard : 0;
+          return Math.max(0, ((sfKg - stKg) * rate) / 1000);
+        }
+        function renderFreight() {
+          var f = freightPerDay();
+          el("freightOut").innerHTML = money3(f) + '<span>a head a day</span>';
+          el("freightNote").textContent = "$500 a tonne is the Project's budgeted freight rate for cattle blocks to Tasmanian farms. " +
+            (base === "standard" ? "You already freight standard blocks, so only SeaFeed's extra block weight adds freight. " : "This covers freight on all the SeaFeed blocks. ") +
+            "Change it to your own rate, or 0 if blocks are delivered free.";
+        }
+
         function readCosts() {
           return {
             seafeed: num("seafeedCost") || 0,
             standard: num("standardCost") || 0,
-            freight: num("freightCost") || 0,
+            freight: freightPerDay(),
           };
         }
 
@@ -3371,6 +3474,7 @@
           renderScenarios(inp, low, mid, high, extra);
           renderMethane(inp, mid);
           renderBasis();
+          renderFreight();
           renderPrint(inp, v, low, mid, high, extra);
           syncSliders();
           saveFigures();
@@ -3612,7 +3716,7 @@
           el("scenario-note").textContent =
             "Extra block cost used: " + money3(extra) + " per head per day (" +
             (base === "standard" ? "SeaFeed block minus standard block" : "full SeaFeed block") +
-            (num("freightCost") > 0 ? ", plus freight" : "") + ")." +
+            (freightPerDay() > 0 ? ", plus " + money3(freightPerDay()) + " freight" : "") + ")." +
             (el("carbonInclude").checked ? " Carbon credit income is counted, so the break-even growth is lower." : "") +
             (low ? "" : " Low and high cases appear once two cohorts have six weeks of matched weights.");
         }
