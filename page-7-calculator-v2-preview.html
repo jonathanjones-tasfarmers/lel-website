@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- PREVIEW ONLY (30 Nov 2026, Jono): v2.0 under review, not linked from the Hub site. -->
+    <!-- PREVIEW ONLY (30 Nov 2026, Jono): calculator under review, not linked from the Hub site. -->
     <meta name="robots" content="noindex, nofollow" />
     <title>Economic Feasibility Calculator | Low Emissions Livestock</title>
     <!-- SEO head block added 2026-08-26 — see page-1-home.html's copy of this comment for why the <title>/description differ from the on-page H1. -->
@@ -1023,7 +1023,7 @@
         background: var(--tf-mint-500);
         color: var(--tf-white);
       }
-      /* ============ v2.0 additions (2026-11-30) ============ */
+      /* ============ calculator additions ============ */
       .tf-panel-subtitle {
         font-family: var(--font-display);
         font-size: 13px;
@@ -1329,31 +1329,11 @@
       </div>
     </div>
 
-    <!-- ============ THE CALCULATOR ITSELF (rebuilt 2026-11-30, v2.0) ============
-      v2.0 (30 Nov 2026, Jono's request "make it completely fit for purpose, beef only").
-      What changed from v1, and why:
-      1. Growth response now comes from the WHOLE-PROJECT row of LEL_ADG_Comparison
-         (window_days 9999: every cohort, finished ones included, each cohort's two mobs
-         compared over identical dates, pooled by animal-days). v1 used the rolling 90-day
-         or 30-day window, which only covers the cohorts on feed now and swung between
-         +115 and +309 g/day in the same week while the whole-Project figure was +49.
-      2. Low and high cases come from the same row (range_low_g / range_high_g: the lowest
-         and highest single-cohort difference among cohorts with 42+ matched days, written
-         by lel-pipelines 04). Every result is shown for the low, Project and high case,
-         and the verdict says whether the answer holds across that range.
-      3. Extra cost depends on what the producer feeds now: the SeaFeed block cost minus
-         the standard block cost if they already feed standard lick blocks, or the full
-         SeaFeed block cost if they feed none. v1 always assumed standard blocks.
-         Both costs are the Project's measured cost per head per day (blocks placed x
-         block price, current cohorts) and can be overridden, with a freight line.
-      4. A break-even growth response is shown next to the measured one, so a producer
-         can see how much growth SeaFeed has to deliver to pay for itself.
-      5. The verdict uses the dollar result, not the growth result (v1 could say "wins"
-         while showing a net loss). Gross margin with a free starting weight is removed.
-      6. Methane is a co-benefit only (no dollar value): the Project's modelled abatement
-         model applied to the producer's own liveweight and the Project's measured intake.
-      All Project figures come from the pooled (all farms) rows only, never a named farm's row.
-      See the Methodology and Data Record v2.0 for every formula. -->
+    <!-- ============ THE CALCULATOR ITSELF ============
+      Growth: whole-Project row of LEL_ADG_Comparison (window_days 9999), with low and high
+      cases from range_low_g / range_high_g. Costs: LEL_Economics_Data pooled rows.
+      Methane and carbon: Project dose model with LEL_Trial_Headline_view intake.
+      Pooled (all farms) rows only. See the Methodology and Data Record for every formula. -->
     <div
       class="cp-section"
       style="
@@ -1761,7 +1741,7 @@
       })();
     </script>
 
-    <!-- ============ CALCULATOR LOGIC (v2.0, 2026-11-30) ============ -->
+    <!-- ============ CALCULATOR LOGIC ============ -->
     <script>
       // ---------------------------------------------------------------
       // ENGINE: pure functions, no page access. Tested by
@@ -1895,7 +1875,7 @@
       // LEL-CALC-ENGINE-END
 
       (function () {
-        var VERSION = "2.1 preview (30 Nov 2026)";
+        var VERSION = "1.0 (30 November 2026)";
         var REST = "https://services6.arcgis.com/RkRGg1mAki7yG3EG/arcgis/rest/services/";
         var ECON_URL = REST + "LEL_Economics_Data/FeatureServer/0/query";
         var ADG_URL = REST + "LEL_ADG_Comparison/FeatureServer/0/query";
