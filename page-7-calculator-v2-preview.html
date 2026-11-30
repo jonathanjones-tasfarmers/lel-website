@@ -2457,6 +2457,92 @@
           display: none !important;
         }
       }
+
+      /* projection strip inside the headline card */
+      .tf-proj {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .tf-proj-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .tf-proj-cell + .tf-proj-cell {
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        padding-left: 16px;
+      }
+      .tf-proj-label {
+        font-size: 12.5px;
+        color: var(--tf-slate-300);
+        margin: 0 0 2px 0;
+      }
+      .tf-proj-value {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--tf-white);
+        margin: 0;
+      }
+      .tf-proj-note {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--tf-slate-200);
+        margin: 8px 0 0 0;
+      }
+      .tf-proj.flash .tf-proj-value {
+        animation: tfFlash 0.6s ease;
+      }
+      @keyframes tfFlash {
+        0% { color: var(--tf-mint-400); }
+        100% { color: var(--tf-white); }
+      }
+      @media (min-width: 901px) {
+        .tf-results .tf-verdict.stuck .tf-proj {
+          margin-top: 10px;
+          padding-top: 8px;
+        }
+        .tf-results .tf-verdict.stuck .tf-proj-note {
+          display: none;
+        }
+        .tf-results .tf-verdict.stuck .tf-proj-value {
+          font-size: 17px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tf-proj.flash .tf-proj-value {
+          animation: none;
+        }
+      }
+      /* break-even tiles: no overflow */
+      .tf-need-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      }
+      .tf-need {
+        min-width: 0;
+        padding: 12px 14px;
+      }
+      .tf-need-value {
+        font-size: 20px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .tf-need-value .u {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-top: 1px;
+      }
+      .tf-need-label,
+      .tf-need-sub {
+        overflow-wrap: anywhere;
+      }
+      .tf-need-sub {
+        margin-top: 6px;
+      }
     </style>
   </head>
   <body>
@@ -2678,6 +2764,19 @@
                 </div>
               </div>
               <p class="tf-verdict-text" id="verdict-text"></p>
+              <div class="tf-proj" id="proj">
+                <div class="tf-proj-row">
+                  <div class="tf-proj-cell">
+                    <p class="tf-proj-label" id="proj-l1">On its current feed</p>
+                    <p class="tf-proj-value" id="proj-v1">—</p>
+                  </div>
+                  <div class="tf-proj-cell">
+                    <p class="tf-proj-label" id="proj-l2">With SeaFeed (Project result)</p>
+                    <p class="tf-proj-value" id="proj-v2">—</p>
+                  </div>
+                </div>
+                <p class="tf-proj-note" id="proj-note"></p>
+              </div>
             </div>
 
             <div class="tf-card tf-card-tight" id="cases-card">
@@ -3172,8 +3271,7 @@
           if (!(inp.adg > 0)) { out.textContent = ""; return; }
           out.className = "tf-readout";
           if (inp.view === "duration" && inp.days >= 1)
-            out.textContent = "At this rate the mob reaches about " + Math.round(inp.weight + inp.adg * inp.days) + " kg after " + inp.days +
-              " days on its current feed. With the same days on feed, SeaFeed's value comes from the extra growth on top, so this figure mainly sets the mob's weight for the methane estimate.";
+            out.textContent = "At this rate the mob reaches about " + Math.round(inp.weight + inp.adg * inp.days) + " kg after " + inp.days + " days on its current feed.";
           else if (inp.view === "weight" && inp.target > inp.weight)
             out.textContent = "At this rate the mob takes about " + Math.round((inp.target - inp.weight) / inp.adg) + " days to reach " + inp.target + " kg on its current feed.";
           else out.textContent = "";
@@ -3305,6 +3403,27 @@
           el("big-cap-2").textContent = "across your " + inp.herd.toLocaleString("en-AU") + " head";
           el("verdict-eyebrow").textContent =
             "Your result · " + (inp.view === "duration" ? inp.days + " days on feed" : "selling at " + inp.target + " kg");
+          // Where the mob ends up, on its current feed and with SeaFeed.
+          if (inp.view === "duration") {
+            el("proj-l1").textContent = "On its current feed, after " + inp.days + " days";
+            el("proj-v1").textContent = "about " + Math.round(inp.weight + inp.adg * inp.days) + " kg";
+            el("proj-l2").textContent = "With SeaFeed (Project result)";
+            el("proj-v2").textContent = "about " + Math.round(inp.weight + (inp.adg + mid.uplift) * inp.days) + " kg";
+            el("proj-note").textContent = "With the same days on feed, SeaFeed's value comes from the extra growth on top, so your mob's own growth rate mainly sets its weight for the methane estimate.";
+          } else {
+            el("proj-l1").textContent = "On its current feed, to reach " + inp.target + " kg";
+            el("proj-v1").textContent = isFinite(mid.daysUsual) ? "about " + Math.round(mid.daysUsual) + " days" : "—";
+            el("proj-l2").textContent = "With SeaFeed (Project result)";
+            el("proj-v2").textContent = isFinite(mid.daysSeafeed) ? "about " + Math.round(mid.daysSeafeed) + " days" : "does not reach it";
+            el("proj-note").textContent = "Selling at the same weight, SeaFeed's value comes from reaching it sooner and saving running costs.";
+          }
+          var projKey = el("proj-v1").textContent + el("proj-v2").textContent;
+          if (el("proj").dataset.k && el("proj").dataset.k !== projKey) {
+            el("proj").classList.remove("flash");
+            void el("proj").offsetWidth;
+            el("proj").classList.add("flash");
+          }
+          el("proj").dataset.k = projKey;
           var mb = el("mobilebar");
           mb.className = "tf-mobilebar" + (mb.classList.contains("hidden") ? " hidden" : "") +
             (v.key === "yes" || v.key === "early-yes" ? "" : v.key === "maybe" || v.key === "early-no" ? " amber" : " red");
@@ -3416,25 +3535,25 @@
         function renderBackwards(inp, r, u, extra, carbonDay) {
           var tiles = [];
           var be = r.breakevenUplift;
-          tiles.push(["Extra growth needed", be == null ? "—" : gday(be).replace("+", ""), "Project result " + gday(u.mid)]);
+          tiles.push(["Extra growth needed", be == null ? "—" : Math.round(be * 1000) + '<span class="u">g/day</span>', "Project result: " + gday(u.mid)]);
           var maxExtra;
           if (inp.view === "duration") {
             maxExtra = u.mid * inp.price + carbonDay;
             if (u.mid > 0) {
               var bePrice = (extra - carbonDay) / u.mid;
-              tiles.push(["Sale price needed", bePrice <= 0 ? "Any price" : "$" + bePrice.toFixed(2) + "/kg", "You entered $" + inp.price.toFixed(2) + "/kg"]);
+              tiles.push(["Sale price needed", bePrice <= 0 ? "Any price" : "$" + bePrice.toFixed(2) + '<span class="u">/kg</span>', "Yours: $" + inp.price.toFixed(2) + "/kg"]);
             }
           } else {
             maxExtra = inp.adg > 0 ? (inp.carry * u.mid) / inp.adg + carbonDay : NaN;
             if (u.mid > 0) {
               var beCarry = (inp.adg * (extra - carbonDay)) / u.mid;
-              tiles.push(["Running cost needed", beCarry <= 0 ? "Any cost" : "$" + beCarry.toFixed(2) + "/head/day", "You entered $" + inp.carry.toFixed(2)]);
+              tiles.push(["Running cost needed", beCarry <= 0 ? "Any cost" : "$" + beCarry.toFixed(2) + '<span class="u">a head a day</span>', "Yours: $" + inp.carry.toFixed(2) + " a head a day"]);
             }
           }
           var c = readCosts();
           if (isFinite(maxExtra)) {
             var maxSf = maxExtra - c.freight + (base === "standard" ? c.standard : 0);
-            tiles.push(["Most SeaFeed could cost", maxSf <= 0 ? "Doesn't pay" : money3(maxSf) + "/head/day", "Now " + money3(c.seafeed) + "/head/day"]);
+            tiles.push(["Most SeaFeed can cost", maxSf <= 0 ? "Doesn't pay" : money3(maxSf) + '<span class="u">a head a day</span>', "Now: " + money3(c.seafeed) + " a head a day"]);
           }
           el("need-grid").innerHTML = tiles.map(function (t) {
             return '<div class="tf-need"><p class="tf-need-label">' + t[0] + '</p><p class="tf-need-value">' + t[1] + '</p><p class="tf-need-sub">' + t[2] + "</p></div>";
