@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- PREVIEW ONLY (30 Nov 2026, Jono): v2.0 under review, not linked from the Hub site. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Economic Feasibility Calculator | Low Emissions Livestock</title>
+    <!-- SEO head block added 2026-08-26 — see page-1-home.html's copy of this comment for why the <title>/description differ from the on-page H1. -->
+    <meta name="description" content="Estimate the cost and payback of SeaFeed lick blocks for your own herd, built from real Low Emissions Livestock program data." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Low Emissions Livestock Project" />
+    <meta property="og:title" content="Economic Feasibility Calculator | Low Emissions Livestock" />
+    <meta property="og:description" content="Estimate the cost and payback of SeaFeed lick blocks for your own herd, built from real Low Emissions Livestock program data." />
+    <meta property="og:url" content="https://lel-indie520d1a051c0.hub.arcgis.com/pages/4628b8f4a42a439bad1a05447139e865" />
+    <meta property="og:image" content="https://jonathanjones-tasfarmers.github.io/lel-website/hero-calc.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Economic Feasibility Calculator | Low Emissions Livestock" />
+    <meta name="twitter:description" content="Estimate the cost and payback of SeaFeed lick blocks for your own herd, built from real Low Emissions Livestock program data." />
+    <meta name="twitter:image" content="https://jonathanjones-tasfarmers.github.io/lel-website/hero-calc.webp" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lel-indie520d1a051c0.hub.arcgis.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Economic Feasibility Calculator", "item": "https://lel-indie520d1a051c0.hub.arcgis.com/pages/4628b8f4a42a439bad1a05447139e865" }
+      ]
+    }
+    </script>
+
+    <style>
+      :root {
+        --tf-navy-900: #041221;
+        --tf-navy-800: oklch(from var(--tf-navy-900) calc(l + 0.08) c h);
+        --tf-navy-700: oklch(from var(--tf-navy-900) calc(l + 0.16) c h);
+        --tf-slate-400: #a9b8c4;
+        --tf-slate-300: oklch(from var(--tf-slate-400) calc(l + 0.08) c h);
+        --tf-slate-200: oklch(from var(--tf-slate-400) calc(l + 0.14) c h);
+        --tf-slate-100: oklch(from var(--tf-slate-400) calc(l + 0.19) c h);
+        --tf-slate-600: oklch(from var(--tf-slate-400) calc(l - 0.18) c h);
+        --tf-mint-500: #5ec9a8;
+        --tf-mint-600: oklch(from var(--tf-mint-500) calc(l - 0.1) c h);
+        --tf-mint-400: oklch(from var(--tf-mint-500) calc(l + 0.08) c h);
+        --tf-mint-300: oklch(from var(--tf-mint-500) calc(l + 0.16) c h);
+        --tf-mint-100: oklch(from var(--tf-mint-500) calc(l + 0.3) c h);
+        --tf-white: #ffffff;
+        --tf-warning: #c98a2e;
+        --tf-danger: #b2412f;
+        --surface-page: var(--tf-white);
+        --surface-sunken: var(--tf-slate-100);
+        --surface-card: var(--tf-white);
+        --text-heading: var(--tf-navy-900);
+        --text-body: oklch(
+          from var(--tf-navy-900) calc(l + 0.06) calc(c - 0.005) h
+        );
+        --text-muted: var(--tf-slate-600);
+        --border-subtle: var(--tf-slate-200);
+        --border-default: var(--tf-slate-300);
+        --radius-lg: 12px;
+        --radius-md: 10px;
+        --radius-sm: 6px;
+        --shadow-sm: 0 1px 2px rgba(4, 18, 33, 0.08);
+        --font-display: Tahoma, Verdana, sans-serif;
+        --font-body: Verdana, Tahoma, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--surface-page);
+      }
+      body {
+        font-family: var(--font-body);
+        color: var(--text-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      .cp-page {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .cp-section {
+        padding: 124px 28px;
+        box-sizing: border-box;
+      }
+      .cp-narrow {
+        max-width: 760px;
+      }
+      @media (max-width: 720px) {
+        .cp-section {
+          padding: 68px 20px;
+        }
+      }
+
+      .cp-eyebrow {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--tf-mint-600);
+        margin: 0 0 16px 0;
+        text-align: center;
+      }
+      .cp-eyebrow.on-dark {
+        color: var(--tf-mint-400);
+        text-align: left;
+      }
+      .cp-h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--tf-white);
+        font-size: clamp(32px, 4.4vw, 50px);
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin: 0 0 20px 0;
+        max-width: 20ch;
+      }
+      .cp-h1 .accent {
+        color: var(--tf-mint-400);
+      }
+      .cp-h2 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--text-heading);
+        font-size: 27px;
+        line-height: 1.2;
+        margin: 0 0 20px 0;
+      }
+      .cp-h2 .accent {
+        color: var(--tf-mint-600);
+      }
+      @media (max-width: 720px) {
+        .cp-h2 {
+          font-size: 22px;
+        }
+      }
+      .cp-lede {
+        color: var(--tf-slate-300);
+        font-size: 17px;
+        line-height: 1.6;
+        max-width: 58ch;
+        margin: 0;
+      }
+      .cp-body {
+        font-size: 15.5px;
+        color: var(--text-body);
+        line-height: 1.75;
+        max-width: 68ch;
+        margin: 0 0 20px 0;
+      }
+      .cp-body:last-child {
+        margin-bottom: 0;
+      }
+
+      .cp-reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .cp-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cp-reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* --- hero --- */
+      .cp-hero {
+        position: relative;
+        min-height: 540px;
+        display: flex;
+        align-items: flex-end;
+        background-image: url("https://jonathanjones-tasfarmers.github.io/lel-website/hero-calc.webp");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-color: var(--tf-navy-900);
+      }
+      .cp-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          oklch(from var(--tf-navy-900) l c h / 0.25) 0%,
+          oklch(from var(--tf-navy-900) l c h / 0.4) 45%,
+          oklch(from var(--tf-navy-900) l c h / 0.55) 75%,
+          var(--surface-page) 100%
+        );
+      }
+      .cp-hero-inner {
+        position: relative;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 72px 28px 96px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      @media (max-width: 720px) {
+        .cp-hero {
+          min-height: 460px;
+        }
+        .cp-hero-inner {
+          padding: 56px 20px 64px;
+        }
+      }
+
+      /* --- how this works card (same look as the Resources "available" download card) --- */
+      .cp-info-card {
+        background: var(--surface-card);
+        border: 1.5px solid var(--tf-mint-500);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 36px 40px;
+        max-width: 620px;
+        margin: 0 auto;
+        text-align: left;
+        box-sizing: border-box;
+      }
+      .cp-info-tag {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--tf-mint-600);
+        margin: 0 0 12px 0;
+      }
+      .cp-info-card h3 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--text-heading);
+        font-size: 20px;
+        margin: 0 0 10px 0;
+      }
+      .cp-info-card p.body {
+        font-size: 14.5px;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin: 0 0 22px 0;
+      }
+      @media (max-width: 720px) {
+        .cp-info-card {
+          padding: 28px 26px;
+        }
+      }
+
+      .cp-btn-solid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 11px 22px;
+        border-radius: var(--radius-md);
+        text-decoration: none;
+        background: var(--tf-navy-900);
+        color: var(--tf-white);
+        white-space: nowrap;
+      }
+      .cp-btn-solid:hover {
+        background: var(--tf-navy-800);
+      }
+
+      /* ============ merged in from seafeed-cost-of-production-calculator.html (5/8) ============ */
+      .tf-wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding-top: 28px;
+      }
+      .tf-calc-card {
+        background: var(--surface-card);
+        border: 1.5px solid var(--tf-mint-500);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 32px 36px;
+      }
+      @media (max-width: 720px) {
+        .tf-calc-card {
+          padding: 24px 22px;
+        }
+      }
+      .tf-status-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--tf-slate-100);
+        border: 1px solid var(--tf-slate-200);
+        cursor: default;
+      }
+      .tf-status-row.preliminary {
+        background: #fbf3e7;
+        border-color: #eeddb8;
+      }
+      .tf-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--tf-mint-500);
+      }
+      .tf-live-dot.pulse {
+        animation: tf-pulse 2s infinite;
+      }
+      .tf-live-dot.preliminary {
+        background: var(--tf-warning);
+      }
+      .tf-live-dot.error {
+        background: var(--tf-slate-400);
+      }
+      .tf-status-text {
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--tf-slate-600);
+      }
+      .tf-status-text.preliminary {
+        color: #8a5a12;
+      }
+      @keyframes tf-pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(94, 201, 168, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 7px rgba(94, 201, 168, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(94, 201, 168, 0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tf-live-dot.pulse {
+          animation: none !important;
+        }
+      }
+
+      .tf-toggle-pair {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .tf-toggle-btn {
+        flex: 1;
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--tf-slate-300);
+        background: var(--tf-white);
+        color: var(--tf-slate-600);
+        cursor: pointer;
+      }
+      .tf-toggle-btn.active {
+        border-color: var(--tf-mint-500);
+        background: var(--tf-mint-100);
+        color: var(--tf-mint-600);
+      }
+
+      .tf-panel {
+        background: var(--tf-slate-100);
+        border: 1px solid var(--tf-slate-300);
+        border-radius: 10px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+        box-sizing: border-box;
+      }
+      .tf-panel-accent {
+        background: var(--tf-white);
+        border: 2px solid var(--tf-navy-900);
+      }
+      .tf-panel-accent input:focus {
+        border-color: var(--tf-navy-900) !important;
+      }
+      .tf-panel-title {
+        font-family: var(--font-display);
+        color: var(--tf-navy-900);
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 14px 0;
+      }
+      .tf-field-icon.accent {
+        color: var(--tf-white);
+      }
+      .tf-field-icon.accent svg {
+        width: 16px;
+        height: 16px;
+      }
+      .tf-field-icon.accent-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--tf-navy-900);
+        vertical-align: -7px;
+        margin-right: 8px;
+      }
+      .tf-field-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px 16px;
+      }
+      .tf-field label {
+        display: block;
+        color: var(--tf-slate-600);
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .tf-field-icon {
+        display: inline-flex;
+        vertical-align: -3px;
+        margin-right: 6px;
+        color: var(--tf-mint-600);
+      }
+      .tf-field-icon svg {
+        width: 14px;
+        height: 14px;
+        display: block;
+      }
+      .tf-field input {
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--tf-white);
+        border: 1px solid var(--tf-slate-300);
+        border-radius: 5px;
+        color: var(--tf-navy-900);
+        font-size: 15px;
+        padding: 9px 10px;
+        font-family: var(--font-body);
+      }
+      .tf-field input:focus {
+        outline: none;
+        border-color: var(--tf-mint-500);
+      }
+      .tf-field input:disabled {
+        background: var(--tf-slate-100);
+        color: var(--tf-slate-600);
+      }
+      .tf-field-note {
+        font-size: 11px;
+        color: var(--tf-slate-600);
+        line-height: 1.5;
+        margin: 12px 0 0 0;
+      }
+      .tf-field-help {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .tf-field-help-label {
+        font-size: 12px;
+        color: var(--tf-slate-600);
+        margin: 0 0 5px 0;
+        line-height: 1.4;
+      }
+      .tf-field-help-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--font-display);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--tf-mint-600);
+        text-decoration: none;
+      }
+      .tf-field-help-link:hover {
+        text-decoration: underline;
+      }
+      .tf-sub-toggle-row {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0 10px 0;
+      }
+      .tf-sub-toggle-row.first {
+        margin-top: 4px;
+      }
+      .tf-sub-toggle {
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 4px;
+        border: 1px solid var(--tf-slate-300);
+        background: var(--tf-white);
+        color: var(--tf-slate-600);
+        cursor: pointer;
+      }
+      .tf-sub-toggle.active {
+        border-color: var(--tf-mint-500);
+        background: var(--tf-mint-100);
+        color: var(--tf-mint-600);
+      }
+      .tf-checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--tf-slate-600);
+      }
+      .tf-checkbox-row input {
+        width: auto;
+      }
+
+      .tf-results-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 560px) {
+        .tf-results-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tf-metric-card {
+        border-radius: 10px;
+        padding: 16px 18px;
+      }
+      .tf-metric-card.bau {
+        background: var(--tf-slate-100);
+        border: 1px solid var(--tf-slate-200);
+      }
+      .tf-metric-card.seafeed {
+        background: #e9f8f2;
+        border: 1px solid var(--tf-mint-500);
+      }
+      .tf-metric-label {
+        font-size: 12.5px;
+        margin: 0 0 4px 0;
+        color: var(--tf-slate-600);
+      }
+      .tf-metric-card.seafeed .tf-metric-label {
+        color: var(--tf-mint-600);
+        font-weight: 700;
+      }
+      .tf-metric-value {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0;
+        color: var(--tf-navy-900);
+      }
+
+      .tf-hero-card {
+        background: #e9f8f2;
+        border: 1px solid var(--tf-mint-500);
+        border-radius: 12px;
+        padding: 22px 24px 18px;
+        margin-bottom: 16px;
+      }
+      .tf-hero-card.negative {
+        background: #fbecea;
+        border-color: var(--tf-danger);
+      }
+      .tf-hero-eyebrow {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--tf-mint-600);
+        margin: 0 0 14px 0;
+      }
+      .tf-hero-card.negative .tf-hero-eyebrow {
+        color: var(--tf-danger);
+      }
+      .tf-hero-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 20px;
+      }
+      .tf-hero-divider {
+        width: 1px;
+        align-self: stretch;
+        background: var(--tf-slate-200);
+      }
+      .tf-hero-stat {
+        text-align: left;
+      }
+      .tf-hero-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--tf-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 0 10px 0;
+        color: var(--tf-mint-600);
+        box-shadow: 0 1px 2px rgba(4, 18, 33, 0.08);
+      }
+      .tf-hero-card.negative .tf-hero-icon {
+        color: var(--tf-danger);
+      }
+      .tf-hero-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .tf-hero-value {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.15;
+        color: var(--tf-navy-900);
+      }
+      .tf-hero-value .unit {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--tf-slate-600);
+        margin-left: 2px;
+      }
+      .tf-hero-caption {
+        font-size: 12.5px;
+        color: var(--tf-slate-600);
+        margin: 6px 0 0 0;
+        line-height: 1.4;
+      }
+      @media (max-width: 480px) {
+        .tf-hero-stats-grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .tf-hero-divider {
+          width: 100%;
+          height: 1px;
+        }
+      }
+
+      .tf-breakdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        user-select: none;
+        padding: 12px 2px;
+        border-top: 1px solid var(--tf-slate-200);
+        border-bottom: 1px solid var(--tf-slate-200);
+        margin: 0 0 14px 0;
+      }
+      .tf-breakdown-toggle-label {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+      }
+      .tf-breakdown-toggle-arrow {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--tf-mint-600);
+        white-space: nowrap;
+      }
+      .tf-breakdown-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      .tf-breakdown-content.expanded {
+        max-height: 1000px;
+      }
+
+      .tf-footnote {
+        font-size: 11.5px;
+        color: var(--tf-slate-600);
+        line-height: 1.6;
+        margin: 12px 0 0 0;
+        text-align: center;
+      }
+      .tf-warn-box {
+        background: #fbf3e7;
+        border-left: 3px solid var(--tf-warning);
+        border-radius: 3px;
+        padding: 12px 16px;
+        color: #8a5a12;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 16px;
+      }
+
+      .tf-info-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--tf-mint-600);
+        text-decoration: none;
+        border-bottom: 1px solid var(--tf-mint-600);
+        padding-bottom: 1px;
+        cursor: pointer;
+        user-select: none;
+        margin-top: 12px;
+      }
+      .tf-info-wrap {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      .tf-info-wrap.expanded {
+        max-height: 400px;
+        margin-top: 10px;
+      }
+
+      .tf-steps-row {
+        display: flex;
+        align-items: stretch;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      @media (max-width: 780px) {
+        .tf-steps-row {
+          flex-direction: column;
+        }
+      }
+      .tf-step-card {
+        flex: 1;
+        background: var(--tf-white);
+        border: 1px solid var(--tf-slate-200);
+        border-radius: 12px;
+        padding: 26px 24px;
+      }
+      .tf-step-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .tf-step-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--tf-mint-100);
+        color: var(--tf-mint-600);
+        flex-shrink: 0;
+      }
+      .tf-step-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .tf-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        background: var(--tf-navy-900);
+        color: var(--tf-white);
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tf-step-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+        margin: 0 0 8px 0;
+      }
+      .tf-step-text {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--tf-slate-600);
+        margin: 0;
+      }
+      .tf-step-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--tf-slate-300);
+        font-size: 20px;
+        flex: 0 0 auto;
+        padding: 0 4px;
+      }
+      @media (max-width: 780px) {
+        .tf-step-arrow {
+          transform: rotate(90deg);
+          margin: -8px 0;
+        }
+      }
+
+      .tf-legend-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      @media (max-width: 900px) {
+        .tf-legend-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .tf-legend-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tf-legend-card {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--tf-slate-100);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+      .tf-legend-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--tf-white);
+        color: var(--tf-mint-600);
+        flex-shrink: 0;
+        box-shadow: 0 1px 2px rgba(4, 18, 33, 0.08);
+      }
+      .tf-legend-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+      .tf-legend-text b {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        color: var(--tf-navy-900);
+        margin-bottom: 3px;
+      }
+      .tf-legend-text span {
+        font-size: 12.5px;
+        color: var(--tf-slate-600);
+        line-height: 1.5;
+      }
+
+      .tf-explainer-disclaimer {
+        font-size: 11px;
+        color: var(--tf-slate-600);
+        line-height: 1.55;
+        margin: 0 0 28px 0;
+        text-align: left;
+      }
+
+      .tf-case-study {
+        background: #eaf8f3;
+        border: 1px solid var(--tf-mint-500);
+        border-radius: 12px;
+        padding: 20px 22px 22px;
+        margin-bottom: 28px;
+      }
+      .tf-case-study-eyebrow {
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--tf-mint-600);
+        margin: 0 0 6px 0;
+      }
+      .tf-case-study-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+        margin: 0 0 16px 0;
+      }
+      .tf-case-hero-stats {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+        background: var(--tf-white);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 480px) {
+        .tf-case-hero-stats {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+      .tf-case-hero-divider {
+        width: 1px;
+        align-self: stretch;
+        background: var(--tf-slate-200);
+      }
+      @media (max-width: 480px) {
+        .tf-case-hero-divider {
+          width: 100%;
+          height: 1px;
+        }
+      }
+      .tf-case-hero-value {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+        margin: 0;
+      }
+      .tf-case-hero-value .unit {
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--tf-slate-600);
+        margin-left: 3px;
+      }
+      .tf-case-hero-caption {
+        font-size: 11.5px;
+        color: var(--tf-slate-600);
+        margin: 3px 0 0 0;
+      }
+      .tf-case-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--tf-mint-600);
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+      }
+      .tf-case-detail {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .tf-case-detail.expanded {
+        max-height: 900px;
+        margin-top: 14px;
+      }
+      .tf-case-detail p {
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--tf-navy-900);
+        margin: 0 0 12px 0;
+      }
+      .tf-case-study-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 12px 0;
+      }
+      @media (max-width: 560px) {
+        .tf-case-study-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tf-case-stat-card {
+        background: var(--tf-white);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .tf-case-stat-card.seafeed {
+        border: 1.5px solid var(--tf-mint-500);
+      }
+      .tf-case-stat-card.bau {
+        border: 1px solid var(--tf-slate-200);
+      }
+      .tf-case-stat-label {
+        font-size: 11px;
+        color: var(--tf-slate-600);
+        margin: 0;
+      }
+      .tf-case-stat-value {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--tf-navy-900);
+        margin: 3px 0 0 0;
+      }
+      .tf-case-highlight {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--tf-mint-600);
+      }
+      .tf-case-note {
+        font-size: 11px;
+        color: var(--tf-slate-600);
+        line-height: 1.55;
+        margin: 10px 0 0 0;
+      }
+      .tf-jumplink {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-display);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--tf-mint-600);
+        text-decoration: none;
+        cursor: pointer;
+        margin-top: 14px;
+        border: 1px solid var(--tf-mint-500);
+        background: var(--tf-mint-100);
+        border-radius: 999px;
+        padding: 9px 18px;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .tf-jumplink:hover {
+        background: var(--tf-mint-500);
+        color: var(--tf-white);
+      }
+      /* ============ v2.0 additions (2026-11-30) ============ */
+      .tf-panel-subtitle {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 18px 0 0 0;
+      }
+      .tf-view-note {
+        margin: -4px 0 14px 0;
+      }
+      .tf-project-panel {
+        background: var(--surface-card);
+      }
+      .tf-project-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      @media (max-width: 820px) {
+        .tf-project-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 420px) {
+        .tf-project-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tf-project-stat {
+        border-left: 3px solid var(--tf-mint-500);
+        padding: 2px 0 2px 10px;
+        min-width: 0;
+      }
+      .tf-project-label {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin: 0 0 4px 0;
+      }
+      .tf-project-value {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0 0 3px 0;
+        overflow-wrap: anywhere;
+      }
+      .tf-project-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        line-height: 1.45;
+        margin: 0;
+      }
+      .tf-verdict {
+        border-radius: var(--radius-lg);
+        padding: 18px 20px;
+        margin: 0 0 14px 0;
+        border: 1px solid var(--tf-mint-500);
+        background: var(--tf-mint-100);
+      }
+      .tf-verdict.maybe,
+      .tf-verdict.early-yes,
+      .tf-verdict.early-no {
+        border-color: var(--tf-warning);
+        background: color-mix(in srgb, var(--tf-warning) 10%, white);
+      }
+      .tf-verdict.unlikely,
+      .tf-verdict.no {
+        border-color: var(--tf-danger);
+        background: color-mix(in srgb, var(--tf-danger) 8%, white);
+      }
+      .tf-verdict-eyebrow {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin: 0 0 4px 0;
+      }
+      .tf-verdict-title {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0 0 6px 0;
+      }
+      .tf-verdict-text {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-body);
+        margin: 0;
+      }
+      .tf-breakeven {
+        background: var(--surface-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        margin: 14px 0;
+      }
+      .tf-breakeven-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        padding: 4px 0;
+        flex-wrap: wrap;
+      }
+      .tf-breakeven-label {
+        color: var(--text-body);
+      }
+      .tf-breakeven-value {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--text-heading);
+      }
+      .tf-breakeven-bar {
+        position: relative;
+        height: 18px;
+        margin-top: 10px;
+        background: var(--surface-sunken);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .tf-be-range {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        background: var(--tf-mint-300);
+        border-radius: 5px;
+      }
+      .tf-be-mid {
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        width: 4px;
+        margin-left: -2px;
+        background: var(--tf-mint-600);
+        border-radius: 2px;
+      }
+      .tf-be-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        margin-left: -1px;
+        background: var(--tf-navy-900);
+      }
+      .tf-be-zero {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--tf-slate-400);
+      }
+      .tf-be-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 11px;
+        color: var(--text-muted);
+        margin: 8px 0 0 0;
+      }
+      .tf-be-legend i {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 5px;
+      }
+      .tf-be-legend .k-range { width: 16px; height: 8px; border-radius: 3px; background: var(--tf-mint-300); }
+      .tf-be-legend .k-mid { width: 4px; height: 12px; border-radius: 2px; background: var(--tf-mint-600); }
+      .tf-be-legend .k-line { width: 2px; height: 12px; background: var(--tf-navy-900); }
+      .tf-be-legend .k-zero { width: 1px; height: 12px; background: var(--tf-slate-400); }
+      .tf-scenario-wrap {
+        overflow-x: auto;
+        margin: 6px 0 4px 0;
+      }
+      .tf-scenario-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        background: var(--surface-card);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+      }
+      .tf-scenario-table th,
+      .tf-scenario-table td {
+        padding: 8px 10px;
+        text-align: right;
+        border-bottom: 1px solid var(--border-subtle);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .tf-scenario-table thead th {
+        font-family: var(--font-display);
+        font-size: 11.5px;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+      .tf-scenario-table tbody th {
+        text-align: left;
+        font-weight: 400;
+        color: var(--text-body);
+        white-space: normal;
+      }
+      .tf-scenario-table .central {
+        background: var(--tf-mint-100);
+        font-weight: 700;
+      }
+      .tf-scenario-table tr.strong th,
+      .tf-scenario-table tr.strong td {
+        font-weight: 700;
+      }
+      .tf-scenario-table td.neg {
+        color: var(--tf-danger);
+      }
+      @media (max-width: 520px) {
+        .tf-scenario-table { font-size: 12px; }
+        .tf-scenario-table th, .tf-scenario-table td { padding: 7px 6px; }
+      }
+      .tf-methane {
+        border-top: 1px solid var(--border-subtle);
+        margin-top: 16px;
+        padding-top: 12px;
+      }
+      .tf-methane-text {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-body);
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ HERO ============ -->
+    <div class="cp-hero">
+      <div class="cp-hero-inner">
+        <p class="cp-eyebrow on-dark">For your own herd</p>
+        <h1 class="cp-h1">
+          Work out what the lick block means for your
+          <span class="accent">bottom line</span>.
+        </h1>
+        <p class="cp-lede">
+          Built from the Project's own results, not published averages. Enter your own
+          herd size, growth rate and costs, the calculator does the rest.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ WHY THIS CALCULATOR EXISTS ============ -->
+    <div
+      class="cp-section"
+      style="
+        background: linear-gradient(
+          180deg,
+          var(--surface-page) 0%,
+          var(--surface-page) calc(100% - 200px),
+          var(--surface-sunken) 100%
+        );
+      "
+    >
+      <div class="cp-page">
+        <h2 class="cp-h2 cp-narrow cp-reveal">Why this calculator exists</h2>
+        <p class="cp-body cp-reveal">
+          The Tasmanian Government's funding for the Low Emissions Livestock
+          Project asks for a tool that helps livestock producers work out
+          whether low emissions feed supplements make economic sense for
+          their own business. This calculator is that tool, for beef cattle.
+        </p>
+        <p class="cp-body cp-reveal">
+          It uses the Project's own results: SeaFeed mobs measured against
+          matched mobs on standard lick blocks, on the same farms over the
+          same dates. You enter your herd, growth rate and sale price, and it
+          shows whether SeaFeed would pay, with a low and high case so you
+          can see how firm the answer is. Results update daily as more
+          cohorts finish, and every result is shown whether it is good for
+          SeaFeed or not.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ THE CALCULATOR ITSELF (rebuilt 2026-11-30, v2.0) ============
+      v2.0 (30 Nov 2026, Jono's request "make it completely fit for purpose, beef only").
+      What changed from v1, and why:
+      1. Growth response now comes from the WHOLE-PROJECT row of LEL_ADG_Comparison
+         (window_days 9999: every cohort, finished ones included, each cohort's two mobs
+         compared over identical dates, pooled by animal-days). v1 used the rolling 90-day
+         or 30-day window, which only covers the cohorts on feed now and swung between
+         +115 and +309 g/day in the same week while the whole-Project figure was +49.
+      2. Low and high cases come from the same row (range_low_g / range_high_g: the lowest
+         and highest single-cohort difference among cohorts with 42+ matched days, written
+         by lel-pipelines 04). Every result is shown for the low, Project and high case,
+         and the verdict says whether the answer holds across that range.
+      3. Extra cost depends on what the producer feeds now: the SeaFeed block cost minus
+         the standard block cost if they already feed standard lick blocks, or the full
+         SeaFeed block cost if they feed none. v1 always assumed standard blocks.
+         Both costs are the Project's measured cost per head per day (blocks placed x
+         block price, current cohorts) and can be overridden, with a freight line.
+      4. A break-even growth response is shown next to the measured one, so a producer
+         can see how much growth SeaFeed has to deliver to pay for itself.
+      5. The verdict uses the dollar result, not the growth result (v1 could say "wins"
+         while showing a net loss). Gross margin with a free starting weight is removed.
+      6. Methane is a co-benefit only (no dollar value): the Project's modelled abatement
+         model applied to the producer's own liveweight and the Project's measured intake.
+      All Project figures come from the pooled (all farms) rows only, never a named farm's row.
+      See the Methodology and Data Record v2.0 for every formula. -->
+    <div
+      class="cp-section"
+      style="
+        background: var(--surface-sunken);
+        padding-top: 0;
+        padding-bottom: 56px;
+      "
+    >
+      <div class="cp-page cp-reveal">
+        <div class="tf-steps-row">
+          <div class="tf-step-card">
+            <div class="tf-step-top">
+              <span class="tf-step-num">1</span>
+            </div>
+            <p class="tf-step-title">Tell us about your mob</p>
+            <p class="tf-step-text">
+              Herd size, weight, growth rate, sale price and what you feed now.
+            </p>
+          </div>
+          <div class="tf-step-arrow">&#8594;</div>
+          <div class="tf-step-card">
+            <div class="tf-step-top">
+              <span class="tf-step-num">2</span>
+            </div>
+            <p class="tf-step-title">We apply the Project's measured results</p>
+            <p class="tf-step-text">
+              The extra growth and extra cost measured between SeaFeed and
+              standard-block mobs, with a low and high case.
+            </p>
+          </div>
+          <div class="tf-step-arrow">&#8594;</div>
+          <div class="tf-step-card">
+            <div class="tf-step-top">
+              <span class="tf-step-num">3</span>
+            </div>
+            <p class="tf-step-title">See if it pays for you</p>
+            <p class="tf-step-text">
+              A clear verdict, the dollars for your herd, and the growth SeaFeed
+              needs to deliver to break even.
+            </p>
+          </div>
+        </div>
+
+        <div class="tf-wrap">
+          <p class="tf-explainer-disclaimer">
+            An estimate based on the Project's results to date, not a guarantee.
+            It updates automatically as more results come in. Not financial
+            advice.
+          </p>
+
+          <div class="tf-calc-card">
+            <div class="tf-status-row" id="status-row">
+              <span class="tf-live-dot pulse" id="live-dot"></span>
+              <span class="tf-status-text" id="status-text"
+                >Loading the Project's latest results…</span
+              >
+            </div>
+
+            <!-- What the Project has measured: the numbers every result is built on -->
+            <div class="tf-panel tf-project-panel" id="project-panel">
+              <p class="tf-panel-title">What the Project has measured so far</p>
+              <div class="tf-project-grid">
+                <div class="tf-project-stat">
+                  <p class="tf-project-label">Extra growth with SeaFeed</p>
+                  <p class="tf-project-value" id="pj-uplift">—</p>
+                  <p class="tf-project-sub" id="pj-uplift-sub"></p>
+                </div>
+                <div class="tf-project-stat">
+                  <p class="tf-project-label">Range across cohorts</p>
+                  <p class="tf-project-value" id="pj-range">—</p>
+                  <p class="tf-project-sub" id="pj-range-sub"></p>
+                </div>
+                <div class="tf-project-stat">
+                  <p class="tf-project-label">Block cost per head per day</p>
+                  <p class="tf-project-value" id="pj-cost">—</p>
+                  <p class="tf-project-sub" id="pj-cost-sub"></p>
+                </div>
+                <div class="tf-project-stat">
+                  <p class="tf-project-label">Modelled methane reduction</p>
+                  <p class="tf-project-value" id="pj-methane">—</p>
+                  <p class="tf-project-sub" id="pj-methane-sub"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tf-toggle-pair">
+              <button class="tf-toggle-btn active" id="viewDuration" type="button">
+                Same days on feed
+              </button>
+              <button class="tf-toggle-btn" id="viewWeight" type="button">
+                Same target weight
+              </button>
+            </div>
+            <p class="tf-field-note tf-view-note" id="viewNote"></p>
+
+            <div class="tf-warn-box" id="input-warning" style="display: none"></div>
+
+            <div class="tf-panel" id="input-panel">
+              <p class="tf-panel-title">Your mob</p>
+              <div class="tf-field-grid">
+                <div class="tf-field">
+                  <label for="herdSize">Herd size (head)</label>
+                  <input id="herdSize" type="number" value="100" min="1" step="1" inputmode="numeric" />
+                </div>
+                <div class="tf-field">
+                  <label for="currentWeight">Current average weight (kg)</label>
+                  <input id="currentWeight" type="number" value="380" min="50" step="1" inputmode="decimal" />
+                </div>
+                <div class="tf-field" id="durationField">
+                  <label for="durationDays">Days on feed</label>
+                  <input id="durationDays" type="number" value="100" min="1" step="1" inputmode="numeric" />
+                </div>
+                <div class="tf-field" id="targetWeightField" style="display: none">
+                  <label for="targetWeight">Target sale weight (kg)</label>
+                  <input id="targetWeight" type="number" value="480" min="51" step="1" inputmode="decimal" />
+                </div>
+              </div>
+
+              <div class="tf-sub-toggle-row first">
+                <button class="tf-sub-toggle active" id="adgDirect" type="button">
+                  Enter growth rate
+                </button>
+                <button class="tf-sub-toggle" id="adgDerived" type="button">
+                  Work it out from days to target
+                </button>
+              </div>
+              <div class="tf-field-grid" id="adgDirectField">
+                <div class="tf-field" style="max-width: 260px">
+                  <label for="adgValue">Current growth rate (kg/head/day)</label>
+                  <input id="adgValue" type="number" step="0.01" value="0.90" min="0.05" inputmode="decimal" />
+                </div>
+              </div>
+              <div class="tf-field-grid" id="adgDerivedField" style="display: none">
+                <div class="tf-field" style="max-width: 200px">
+                  <label for="adgTargetForDerive">Target weight (kg)</label>
+                  <input id="adgTargetForDerive" type="number" value="480" min="51" step="1" inputmode="decimal" />
+                </div>
+                <div class="tf-field" style="max-width: 260px">
+                  <label for="adgTypicalDays">Days it usually takes to get there</label>
+                  <input id="adgTypicalDays" type="number" value="111" min="1" step="1" inputmode="numeric" />
+                </div>
+              </div>
+
+              <p class="tf-panel-subtitle">What does this mob get now?</p>
+              <div class="tf-sub-toggle-row first">
+                <button class="tf-sub-toggle active" id="baseStandard" type="button">
+                  Standard lick blocks
+                </button>
+                <button class="tf-sub-toggle" id="baseNone" type="button">
+                  No lick blocks
+                </button>
+              </div>
+              <p class="tf-field-note" id="baseNote"></p>
+
+              <div id="carryCostBlock" style="display: none">
+                <div class="tf-sub-toggle-row">
+                  <button class="tf-sub-toggle active" id="copPerDay" type="button">
+                    Running cost, $/head/day
+                  </button>
+                  <button class="tf-sub-toggle" id="copPerKg" type="button">
+                    Running cost, $/kg liveweight gain
+                  </button>
+                </div>
+                <div class="tf-field-grid">
+                  <div class="tf-field" style="max-width: 260px">
+                    <label id="copLabel" for="copValue">Cost to run one head ($/head/day)</label>
+                    <input id="copValue" type="number" step="0.01" value="1.50" min="0" inputmode="decimal" />
+                  </div>
+                  <div class="tf-field-help">
+                    <p class="tf-field-help-label">Don't know this figure?</p>
+                    <a class="tf-field-help-link" href="https://tools.mla.com.au/cop/" target="_blank" rel="noopener"
+                      >Work it out with MLA's free tool ↗</a
+                    >
+                  </div>
+                </div>
+                <p class="tf-field-note" id="copNote">
+                  Only the costs that stop when the mob is sold count here, such as
+                  agistment, supplementary feed, animal health and labour. Finishing
+                  sooner saves these for the days saved. The $1.50 filled in is an
+                  example only, so enter your own.
+                </p>
+              </div>
+            </div>
+
+            <div class="tf-panel tf-panel-accent" id="price-panel">
+              <p class="tf-panel-title">Expected sale price</p>
+              <div class="tf-field" style="max-width: 240px">
+                <label for="salePrice">$ per kg liveweight</label>
+                <input id="salePrice" type="number" step="0.01" value="4.50" min="0.5" inputmode="decimal" />
+              </div>
+              <p class="tf-field-note" id="priceSourceNote"></p>
+            </div>
+
+            <div class="tf-panel" id="cost-panel">
+              <a href="#" class="tf-info-toggle" id="cost-toggle">Lick block costs (change if yours differ) ▾</a>
+              <div class="tf-info-wrap" id="cost-wrap">
+                <div class="tf-field-grid">
+                  <div class="tf-field">
+                    <label for="seafeedCost">SeaFeed block ($/head/day)</label>
+                    <input id="seafeedCost" type="number" step="0.001" value="" min="0" inputmode="decimal" />
+                  </div>
+                  <div class="tf-field" id="standardCostField">
+                    <label for="standardCost">Standard block ($/head/day)</label>
+                    <input id="standardCost" type="number" step="0.001" value="" min="0" inputmode="decimal" />
+                  </div>
+                  <div class="tf-field">
+                    <label for="freightCost">Freight and handling ($/head/day)</label>
+                    <input id="freightCost" type="number" step="0.001" value="0" min="0" inputmode="decimal" />
+                  </div>
+                </div>
+                <p class="tf-field-note" id="costNote">
+                  Filled in with the Project's measured cost: blocks put out, times
+                  the block price, per head per day, for the cohorts on feed now. It
+                  does not include freight. Add your own freight and handling if you
+                  pay it.
+                </p>
+              </div>
+            </div>
+
+            <div id="results-panel" style="display: none">
+              <div class="tf-verdict" id="verdict">
+                <p class="tf-verdict-eyebrow">For your mob</p>
+                <p class="tf-verdict-title" id="verdict-title">—</p>
+                <p class="tf-verdict-text" id="verdict-text"></p>
+              </div>
+
+              <div class="tf-hero-card" id="hero-card">
+                <p class="tf-hero-eyebrow" id="hero-eyebrow"></p>
+                <div class="tf-hero-stats-grid">
+                  <div class="tf-hero-stat">
+                    <p class="tf-hero-value" id="hero-value-1">—</p>
+                    <p class="tf-hero-caption" id="hero-caption-1"></p>
+                  </div>
+                  <div class="tf-hero-divider"></div>
+                  <div class="tf-hero-stat">
+                    <p class="tf-hero-value" id="hero-value-2">—</p>
+                    <p class="tf-hero-caption" id="hero-caption-2"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tf-breakeven" id="breakeven">
+                <div class="tf-breakeven-row">
+                  <span class="tf-breakeven-label">Growth SeaFeed needs to deliver to break even</span>
+                  <span class="tf-breakeven-value" id="be-needed">—</span>
+                </div>
+                <div class="tf-breakeven-row">
+                  <span class="tf-breakeven-label">Growth the Project has measured</span>
+                  <span class="tf-breakeven-value" id="be-measured">—</span>
+                </div>
+                <div class="tf-breakeven-bar" id="be-bar" aria-hidden="true"></div>
+                <p class="tf-be-legend" aria-hidden="true">
+                  <span><i class="k-range"></i>Range across cohorts</span>
+                  <span><i class="k-mid"></i>Project result</span>
+                  <span><i class="k-line"></i>Break-even for you</span>
+                  <span><i class="k-zero"></i>No difference</span>
+                </p>
+              </div>
+
+              <div class="tf-scenario-wrap">
+                <table class="tf-scenario-table" id="scenario-table">
+                  <thead>
+                    <tr>
+                      <th scope="col"></th>
+                      <th scope="col">Low case</th>
+                      <th scope="col" class="central">Project result</th>
+                      <th scope="col">High case</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scenario-body"></tbody>
+                </table>
+              </div>
+              <p class="tf-field-note" id="scenario-note"></p>
+
+              <div class="tf-methane" id="methane-box">
+                <p class="tf-panel-title">Methane, a co-benefit</p>
+                <p class="tf-methane-text" id="methane-text"></p>
+              </div>
+            </div>
+
+            <div style="text-align: center">
+              <a href="#" class="tf-info-toggle" id="confidence-toggle">About this estimate ▾</a>
+            </div>
+            <div class="tf-info-wrap" id="confidence-wrap">
+              <p class="tf-footnote">
+                The Project measures SeaFeed against a matched mob on standard lick
+                blocks, on the same farm, over the same dates. The growth figure is
+                the SeaFeed mob's daily gain minus the standard mob's, pooled across
+                every cohort so far by animal-days. The low and high cases are the
+                weakest and strongest single cohort with at least six weeks of
+                matched weights. Results from your own farm can fall outside this
+                range.
+              </p>
+              <p class="tf-footnote">
+                The calculator does not include changes in price for heavier or
+                earlier sale, interest, or carbon income (there is no approved carbon
+                method for this yet). Methane figures are modelled from block
+                intake, not measured. Not financial advice. For a full assessment,
+                talk to your accountant or farm business adviser.
+              </p>
+              <p class="tf-footnote" id="sampleSizeNote"></p>
+              <p class="tf-footnote" id="versionNote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ HOW THIS CALCULATOR WORKS ============ -->
+    <div
+      class="cp-section"
+      style="
+        background: linear-gradient(
+          180deg,
+          var(--surface-sunken) 0%,
+          var(--surface-sunken) calc(100% - 200px),
+          var(--surface-page) 100%
+        );
+        padding-top: 0;
+      "
+    >
+      <div class="cp-page" style="text-align: center">
+        <div class="cp-info-card cp-reveal">
+          <p class="cp-info-tag">Available now</p>
+          <h3>How this calculator works</h3>
+          <p class="body">
+            A full explainer, covering how each number is calculated and how to
+            read your results, is available as a downloadable PDF.
+          </p>
+          <a
+            class="cp-btn-solid"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            >Read the full explainer (PDF)</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- scroll reveal, restrained: fade + rise, once per element ---
+      (function () {
+        var els = document.querySelectorAll(".cp-reveal");
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+        );
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+    </script>
+
+    <!-- ============ CALCULATOR LOGIC (v2.0, 2026-11-30) ============ -->
+    <script>
+      // ---------------------------------------------------------------
+      // ENGINE: pure functions, no page access. Tested by
+      // scripts/test_calculator.js, which pulls this block out of the
+      // page by its markers, so keep the BEGIN/END lines.
+      // ---------------------------------------------------------------
+      // LEL-CALC-ENGINE-BEGIN
+      var LELCalc = (function () {
+        // Methane model constants, the Project's bromoform dose model (lel-pipelines
+        // lel_abatement.py, live since 24 Nov 2026). Co-benefit only, never a dollar value.
+        var M = {
+          baselineGPerKgDmi: 20.7, // Charmley et al. 2016
+          dmiPctLiveweight: 0.025, // dry matter intake, 2.5% of liveweight
+          blockMgPerKg: 700, // mg bromoform per kg block (Project constant)
+          rateIntercept: -0.00322, // Goloja et al. 2026, Table 4, Beef: CHBr3
+          rateSlope: 0.02351,
+          maxDose: 35.7, // mg/kg DMI cap (83.6%)
+          gwp: 28, // IPCC AR5
+        };
+
+        // Extra cost per head per day of switching to SeaFeed blocks.
+        // base = "standard": the mob already gets standard blocks, so only the difference is new.
+        // base = "none": the mob gets no blocks now, so the whole SeaFeed block cost is new.
+        function extraCostPerDay(costs, base) {
+          var sf = costs.seafeed + (costs.freight || 0);
+          return base === "standard" ? sf - costs.standard : sf;
+        }
+
+        // One scenario. inp: {view, herd, weight, days, target, adg, carry, price}
+        // uplift: kg/head/day SeaFeed minus standard. extra: $/head/day.
+        function scenario(inp, uplift, extra) {
+          var r = { uplift: uplift, extra: extra };
+          if (inp.view === "duration") {
+            var d = inp.days;
+            r.extraKgPerHead = uplift * d;
+            r.valuePerHead = r.extraKgPerHead * inp.price;
+            r.costPerHead = extra * d;
+            r.netPerHead = r.valuePerHead - r.costPerHead;
+            r.breakevenUplift = inp.price > 0 ? extra / inp.price : null;
+          } else {
+            var gap = inp.target - inp.weight;
+            var a = inp.adg,
+              aSea = inp.adg + uplift;
+            r.daysUsual = gap / a;
+            if (aSea <= 0) {
+              r.daysSeafeed = Infinity;
+              r.netPerHead = -Infinity;
+            } else {
+              r.daysSeafeed = gap / aSea;
+              r.daysSooner = r.daysUsual - r.daysSeafeed;
+              var usual = inp.carry * r.daysUsual;
+              var withSf = (inp.carry + extra) * r.daysSeafeed;
+              r.costPerHead = extra * r.daysSeafeed; // SeaFeed spend per head
+              r.savedPerHead = inp.carry * (r.daysUsual - r.daysSeafeed); // running cost saved
+              r.netPerHead = usual - withSf;
+            }
+            // Break even when carry*gap/a = (carry+extra)*gap/(a+u)  =>  u = a*extra/carry
+            r.breakevenUplift = inp.carry > 0 ? (a * extra) / inp.carry : null;
+          }
+          r.netHerd = r.netPerHead * inp.herd;
+          return r;
+        }
+
+        // Verdict from the low, Project and high cases (low/high may be null before the
+        // Project has two cohorts with 42+ matched days).
+        function verdict(low, mid, high) {
+          var hasRange = low != null && high != null;
+          if (!hasRange) {
+            return mid.netPerHead > 0
+              ? { key: "early-yes", title: "Early results say it could pay" }
+              : { key: "early-no", title: "Early results say it does not pay yet" };
+          }
+          if (low.netPerHead > 0) return { key: "yes", title: "Likely to pay for your mob" };
+          if (mid.netPerHead > 0) return { key: "maybe", title: "Could pay, but not certain yet" };
+          if (high.netPerHead > 0) return { key: "unlikely", title: "Unlikely to pay on results so far" };
+          return { key: "no", title: "Does not pay on results so far" };
+        }
+
+        // Methane co-benefit for one head over n days at average liveweight lw,
+        // with the Project's measured SeaFeed intake (g block/head/day).
+        function methane(lw, intakeG, n) {
+          if (!(lw > 0) || !(intakeG > 0) || !(n > 0)) return null;
+          var dmi = M.dmiPctLiveweight * lw; // kg/day
+          var baseline = M.baselineGPerKgDmi * dmi; // g CH4/day
+          var dose = Math.min((intakeG / 1000) * M.blockMgPerKg / dmi, M.maxDose); // mg/kg DMI
+          var rate = Math.max(0, M.rateIntercept + M.rateSlope * dose); // fraction
+          var abatedG = baseline * rate;
+          return {
+            ratePct: rate * 100,
+            baselineG: baseline,
+            abatedGPerDay: abatedG,
+            co2eKgPerHead: (abatedG * n * M.gwp) / 1000,
+          };
+        }
+
+        // Basic sense checks on the inputs. Returns a message or null.
+        function checkInputs(inp) {
+          if (!(inp.herd >= 1)) return "Enter a herd size of at least one head.";
+          if (!(inp.weight >= 50)) return "Enter the mob's current average weight in kg.";
+          if (!(inp.adg > 0)) return "Enter a growth rate above zero.";
+          if (inp.adg > 2.5) return "That growth rate looks high for cattle on pasture. Check it is in kg per head per day.";
+          if (!(inp.price > 0)) return "Enter an expected sale price.";
+          if (inp.view === "duration" && !(inp.days >= 1)) return "Enter the number of days on feed.";
+          if (inp.view === "weight" && !(inp.target > inp.weight)) return "Your target weight needs to be above the current weight.";
+          if (inp.view === "weight" && !(inp.carry > 0)) return "Enter what it costs to run one head per day, so the days saved can be valued.";
+          return null;
+        }
+
+        return { M: M, extraCostPerDay: extraCostPerDay, scenario: scenario, verdict: verdict, methane: methane, checkInputs: checkInputs };
+      })();
+      // LEL-CALC-ENGINE-END
+
+      (function () {
+        var VERSION = "2.0 (30 Nov 2026)";
+        var REST = "https://services6.arcgis.com/RkRGg1mAki7yG3EG/arcgis/rest/services/";
+        var ECON_URL = REST + "LEL_Economics_Data/FeatureServer/0/query";
+        var ADG_URL = REST + "LEL_ADG_Comparison/FeatureServer/0/query";
+        var HEADLINE_URL = REST + "LEL_Trial_Headline_view/FeatureServer/0/query";
+        // The pooled row's stored label. It is a database key, not page text.
+        var AGGREGATE_LABEL = "All Farms (Trial Aggregate)";
+        var WHOLE_PROJECT_WINDOW = 9999;
+        var STALE_DAYS = 7;
+
+        var MLA_URL = "https://api-mlastatistics.mla.com.au/report/5";
+        var MLA_INDICATOR_ID = 4;
+        var MLA_INDICATOR_LABEL = "MLA National Heavy Steer Indicator";
+
+        var P = null; // Project data, once loaded
+        var view = "duration",
+          adgMode = "direct",
+          copMode = "perDay",
+          base = "standard";
+        var costsTouched = false;
+
+        var el = function (id) {
+          return document.getElementById(id);
+        };
+        var num = function (id) {
+          var v = parseFloat(el(id).value);
+          return isFinite(v) ? v : NaN;
+        };
+        var money0 = function (v) {
+          return (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString("en-AU");
+        };
+        var money2 = function (v) {
+          return (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        };
+        var money3 = function (v) {
+          return "$" + v.toLocaleString("en-AU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+        };
+        var gday = function (kg) {
+          var g = Math.round(kg * 1000);
+          return (g > 0 ? "+" : g < 0 ? "−" : "") + Math.abs(g).toLocaleString("en-AU") + " g/day";
+        };
+        var fmtDate = function (ms) {
+          return new Date(ms).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+        };
+
+        async function query(url, params) {
+          var res = await fetch(url + "?" + new URLSearchParams(Object.assign({ f: "json" }, params)));
+          var data = await res.json();
+          if (data.error) throw new Error(data.error.message || "query failed");
+          return (data.features || []).map(function (f) {
+            return f.attributes;
+          });
+        }
+
+        // Whole-Project growth row: pooled SeaFeed minus standard ADG, plus the cohort range.
+        async function fetchGrowth() {
+          var rows;
+          try {
+            rows = await query(ADG_URL, {
+              where: "farm_name='" + AGGREGATE_LABEL + "' AND window_days=" + WHOLE_PROJECT_WINDOW + " AND eligible='Y'",
+              outFields: "comparison_date,seafeed_adg,control_adg,diff_g,seafeed_animals,control_animals,farms_included,range_low_g,range_high_g,range_cohorts,animal_days",
+              orderByFields: "comparison_date DESC",
+              resultRecordCount: "1",
+            });
+          } catch (e) {
+            // The range fields arrive with lel-pipelines' 30 Nov 2026 change. Until they
+            // exist the service rejects the field list, so read the pooled figure alone.
+            rows = await query(ADG_URL, {
+              where: "farm_name='" + AGGREGATE_LABEL + "' AND window_days=" + WHOLE_PROJECT_WINDOW + " AND eligible='Y'",
+              outFields: "comparison_date,seafeed_adg,control_adg,diff_g,seafeed_animals,control_animals,farms_included",
+              orderByFields: "comparison_date DESC",
+              resultRecordCount: "1",
+            });
+          }
+          return rows[0] || null;
+        }
+
+        // Measured block cost per head per day for each mob (newest pooled rows).
+        async function fetchCosts() {
+          var rows = await query(ECON_URL, {
+            where: "farm_name='" + AGGREGATE_LABEL + "' AND treatment IN ('seafeed','control') AND cost_per_head_day_aud IS NOT NULL",
+            outFields: "treatment,cost_per_head_day_aud,representative_head_count,calculation_date",
+            orderByFields: "calculation_date DESC",
+            resultRecordCount: "10",
+          });
+          var out = {};
+          rows.forEach(function (r) {
+            if (!out[r.treatment]) out[r.treatment] = r;
+          });
+          return out.seafeed && out.control ? out : null;
+        }
+
+        // Whole-Project block intake and modelled abatement (methane co-benefit).
+        async function fetchHeadline() {
+          try {
+            var rows = await query(HEADLINE_URL, {
+              where: "1=1",
+              outFields: "record_date,abatement_rate_pct,intake_g_per_hd_day,animal_days,cohorts",
+              orderByFields: "record_date DESC",
+              resultRecordCount: "1",
+            });
+            return rows[0] || null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        async function fetchIndicativeSalePrice() {
+          var from = new Date();
+          from.setDate(from.getDate() - 14);
+          var res = await fetch(MLA_URL + "?" + new URLSearchParams({ indicatorID: String(MLA_INDICATOR_ID), fromDate: from.toISOString().slice(0, 10) }));
+          var data = await res.json();
+          if (!data.data || !data.data.length) return null;
+          var latest = data.data[data.data.length - 1];
+          return { dollarsPerKg: latest.indicator_value / 100, date: latest.calendar_date };
+        }
+
+        function setStatus(text, cls) {
+          el("status-text").textContent = text;
+          el("live-dot").className = "tf-live-dot" + (cls ? " " + cls : "");
+          el("status-row").className = "tf-status-row" + (cls && cls.indexOf("preliminary") >= 0 ? " preliminary" : "");
+        }
+
+        function setToggle(on, off) {
+          on.classList.add("active");
+          off.classList.remove("active");
+        }
+
+        function readInputs() {
+          var weight = num("currentWeight");
+          var adg = adgMode === "direct" ? num("adgValue") : (num("adgTargetForDerive") - weight) / num("adgTypicalDays");
+          var carry = copMode === "perDay" ? num("copValue") : num("copValue") * adg;
+          return {
+            view: view,
+            herd: Math.round(num("herdSize")),
+            weight: weight,
+            days: Math.round(num("durationDays")),
+            target: num("targetWeight"),
+            adg: adg,
+            carry: carry,
+            price: num("salePrice"),
+          };
+        }
+
+        function readCosts() {
+          return {
+            seafeed: num("seafeedCost") || 0,
+            standard: num("standardCost") || 0,
+            freight: num("freightCost") || 0,
+          };
+        }
+
+        function updateNotes() {
+          el("viewNote").textContent =
+            view === "duration"
+              ? "Your mob stays on feed for the same number of days either way. SeaFeed pays if the extra weight is worth more than the extra block cost."
+              : "Your mob is sold at the same weight either way. SeaFeed pays if finishing sooner saves more running cost than the extra block cost.";
+          el("durationField").style.display = view === "duration" ? "" : "none";
+          el("targetWeightField").style.display = view === "weight" ? "" : "none";
+          el("carryCostBlock").style.display = view === "weight" ? "" : "none";
+          el("standardCostField").style.display = base === "standard" ? "" : "none";
+          el("baseNote").textContent =
+            base === "standard"
+              ? "You only pay the difference between a SeaFeed block and the standard block you already buy."
+              : "You pay the full SeaFeed block cost. The Project compares SeaFeed with standard blocks, not with no blocks, so if a standard block itself lifts growth on your farm, this may overstate SeaFeed's effect.";
+        }
+
+        function caseUplifts() {
+          var mid = P.growth.diff_g / 1000;
+          var hasRange = P.growth.range_low_g != null && P.growth.range_high_g != null && P.growth.range_cohorts >= 2;
+          if (!hasRange) return { low: null, mid: mid, high: null };
+          return {
+            low: Math.min(P.growth.range_low_g / 1000, mid),
+            mid: mid,
+            high: Math.max(P.growth.range_high_g / 1000, mid),
+          };
+        }
+
+        function calc() {
+          if (!P) return;
+          var inp = readInputs();
+          var problem = LELCalc.checkInputs(inp);
+          el("input-warning").style.display = problem ? "block" : "none";
+          el("input-warning").textContent = problem || "";
+          if (problem) {
+            el("results-panel").style.display = "none";
+            return;
+          }
+          var extra = LELCalc.extraCostPerDay(readCosts(), base);
+          var u = caseUplifts();
+          var mid = LELCalc.scenario(inp, u.mid, extra);
+          var low = u.low == null ? null : LELCalc.scenario(inp, u.low, extra);
+          var high = u.high == null ? null : LELCalc.scenario(inp, u.high, extra);
+          var v = LELCalc.verdict(low, mid, high);
+          renderVerdict(inp, v, low, mid, high);
+          renderHero(inp, mid);
+          renderBreakeven(inp, mid, u);
+          renderScenarios(inp, low, mid, high, extra);
+          renderMethane(inp, mid);
+          el("results-panel").style.display = "block";
+        }
+
+        function renderVerdict(inp, v, low, mid, high) {
+          var box = el("verdict");
+          box.className = "tf-verdict " + v.key;
+          el("verdict-title").textContent = v.title;
+          var be = mid.breakevenUplift;
+          var beText = be == null ? "" : " SeaFeed needs to add about " + gday(be).replace("+", "") + " to break even for your mob.";
+          var text;
+          if (v.key === "yes") text = "Even the weakest cohort so far would leave you ahead." + beText;
+          else if (v.key === "maybe") text = "The Project's pooled result leaves you ahead, but the weakest cohort so far would not." + beText;
+          else if (v.key === "unlikely") text = "The Project's pooled result does not cover the extra cost. Only the strongest cohort so far would." + beText;
+          else if (v.key === "no") text = "No cohort so far has grown fast enough to cover the extra cost at your figures." + beText;
+          else text = "There are not yet two cohorts with six weeks of matched weights, so there is no low or high case. Treat this as an early indication." + beText;
+          el("verdict-text").textContent = text;
+        }
+
+        function renderHero(inp, r) {
+          var pos = r.netPerHead > 0;
+          el("hero-card").className = "tf-hero-card" + (pos ? "" : " negative");
+          if (inp.view === "duration") {
+            el("hero-eyebrow").textContent = "Project result, over " + inp.days + " days on feed";
+            el("hero-value-1").innerHTML = (r.extraKgPerHead >= 0 ? "+" : "−") + Math.abs(r.extraKgPerHead).toFixed(1) + '<span class="unit">kg per head</span>';
+            el("hero-caption-1").textContent = "extra weight, worth " + money2(r.valuePerHead) + " a head at your price";
+          } else {
+            el("hero-eyebrow").textContent = "Project result, selling at " + inp.target + " kg";
+            var ds = isFinite(r.daysSooner) ? Math.round(r.daysSooner) : 0;
+            el("hero-value-1").innerHTML = (ds >= 0 ? ds : "−" + Math.abs(ds)) + '<span class="unit">days sooner</span>';
+            el("hero-caption-1").textContent = isFinite(r.daysUsual) ? Math.round(r.daysUsual) + " days usually, " + Math.round(r.daysSeafeed) + " with SeaFeed" : "";
+          }
+          el("hero-value-2").innerHTML = money0(r.netHerd) + '<span class="unit">' + (r.netHerd >= 0 ? "ahead" : "behind") + "</span>";
+          el("hero-caption-2").textContent = "net, across your " + inp.herd.toLocaleString("en-AU") + " head (" + money2(r.netPerHead) + " a head)";
+        }
+
+        function renderBreakeven(inp, r, u) {
+          var be = r.breakevenUplift;
+          el("be-needed").textContent = be == null ? "—" : gday(be).replace("+", "");
+          el("be-measured").textContent = gday(u.mid) + (u.low != null ? " (range " + gday(u.low) + " to " + gday(u.high) + ")" : "");
+          // Simple bar: where break-even sits against the measured range.
+          var lo = Math.min(u.low != null ? u.low : u.mid, be != null ? be : u.mid, 0);
+          var hi = Math.max(u.high != null ? u.high : u.mid, be != null ? be : u.mid, 0.001);
+          var pad = (hi - lo) * 0.08;
+          lo -= pad;
+          hi += pad;
+          var pct = function (x) {
+            return ((x - lo) / (hi - lo)) * 100;
+          };
+          var html = "";
+          if (u.low != null) html += '<span class="tf-be-range" style="left:' + pct(u.low) + "%;width:" + (pct(u.high) - pct(u.low)) + '%"></span>';
+          html += '<span class="tf-be-mid" style="left:' + pct(u.mid) + '%" title="Project result"></span>';
+          if (be != null) html += '<span class="tf-be-line" style="left:' + pct(be) + '%" title="Break-even"></span>';
+          html += '<span class="tf-be-zero" style="left:' + pct(0) + '%"></span>';
+          el("be-bar").innerHTML = html;
+        }
+
+        function renderScenarios(inp, low, mid, high, extra) {
+          var cols = [low, mid, high];
+          var cell = function (r, f) {
+            return r ? f(r) : "—";
+          };
+          var rows = [["Extra growth", function (r) { return gday(r.uplift); }]];
+          if (inp.view === "duration") {
+            rows.push(["Extra weight per head", function (r) { return (r.extraKgPerHead >= 0 ? "+" : "−") + Math.abs(r.extraKgPerHead).toFixed(1) + " kg"; }]);
+            rows.push(["Value of extra weight", function (r) { return money2(r.valuePerHead); }]);
+          } else {
+            rows.push(["Days sooner", function (r) { if (!isFinite(r.daysSooner)) return "never reaches target"; var d = Math.round(r.daysSooner); return (d < 0 ? "−" + Math.abs(d) + " (later)" : d) + " days"; }]);
+            rows.push(["Running cost saved", function (r) { return isFinite(r.savedPerHead) ? money2(r.savedPerHead) : "—"; }]);
+          }
+          rows.push(["Extra block cost per head", function (r) { return isFinite(r.costPerHead) ? money2(r.costPerHead) : "—"; }]);
+          rows.push(["Net per head", function (r) { return isFinite(r.netPerHead) ? money2(r.netPerHead) : "—"; }]);
+          rows.push(["Net for your herd", function (r) { return isFinite(r.netHerd) ? money0(r.netHerd) : "—"; }]);
+          el("scenario-body").innerHTML = rows
+            .map(function (row, i) {
+              var strong = i >= rows.length - 2;
+              return (
+                "<tr" + (strong ? ' class="strong"' : "") + '><th scope="row">' + row[0] + "</th>" +
+                cols.map(function (r, j) {
+                  var neg = r && isFinite(r.netPerHead) && strong && r.netPerHead < 0;
+                  return "<td" + (j === 1 ? ' class="central' + (neg ? " neg" : "") + '"' : neg ? ' class="neg"' : "") + ">" + cell(r, row[1]) + "</td>";
+                }).join("") +
+                "</tr>"
+              );
+            })
+            .join("");
+          el("scenario-note").textContent =
+            "Extra block cost used: " + money3(extra) + " per head per day (" +
+            (base === "standard" ? "SeaFeed block minus standard block" : "full SeaFeed block") +
+            (num("freightCost") > 0 ? ", plus freight" : "") + ")." +
+            (low ? "" : " Low and high cases appear once two cohorts have six weeks of matched weights.");
+        }
+
+        function renderMethane(inp, r) {
+          var n = inp.view === "duration" ? inp.days : r.daysSeafeed;
+          var endWeight = inp.view === "duration" ? inp.weight + (inp.adg + r.uplift) * inp.days : inp.target;
+          var m = P.headline && isFinite(n) ? LELCalc.methane((inp.weight + endWeight) / 2, P.headline.intake_g_per_hd_day, n) : null;
+          if (!m) {
+            el("methane-text").textContent = "Methane figures are not available right now.";
+            return;
+          }
+          var herdT = (m.co2eKgPerHead * inp.herd) / 1000;
+          el("methane-text").textContent =
+            "At the Project's average block intake of " + Math.round(P.headline.intake_g_per_hd_day) + " g a head a day, the Project's model puts the methane reduction for cattle your size at about " +
+            m.ratePct.toFixed(1) + "%. Over " + Math.round(n) + " days that is about " + m.co2eKgPerHead.toFixed(0) + " kg CO2-e a head, or " +
+            herdT.toFixed(1) + " t CO2-e for your herd. This is modelled, not measured, and is not counted as income above.";
+        }
+
+        function renderProjectPanel() {
+          var g = P.growth;
+          el("pj-uplift").textContent = gday(g.diff_g / 1000);
+          el("pj-uplift-sub").textContent =
+            "SeaFeed " + Math.round(g.seafeed_adg).toLocaleString("en-AU") + " vs standard " + Math.round(g.control_adg).toLocaleString("en-AU") + " g/day, " +
+            g.farms_included + " cohorts" + (g.animal_days ? ", " + g.animal_days.toLocaleString("en-AU") + " animal-days" : "");
+          if (g.range_low_g != null && g.range_high_g != null && g.range_cohorts >= 2) {
+            el("pj-range").textContent = gday(g.range_low_g / 1000) + " to " + gday(g.range_high_g / 1000);
+            el("pj-range-sub").textContent = g.range_cohorts + " cohorts with six weeks or more of matched weights";
+          } else {
+            el("pj-range").textContent = "Not yet";
+            el("pj-range-sub").textContent = "needs two cohorts with six weeks of matched weights";
+          }
+          el("pj-cost").textContent = money3(P.costs.seafeed.cost_per_head_day_aud) + " SeaFeed";
+          el("pj-cost-sub").textContent = money3(P.costs.control.cost_per_head_day_aud) + " standard block, cohorts on feed now";
+          if (P.headline) {
+            el("pj-methane").textContent = P.headline.abatement_rate_pct.toFixed(1) + "%";
+            el("pj-methane-sub").textContent = "at " + Math.round(P.headline.intake_g_per_hd_day) + " g block a head a day, modelled";
+          } else {
+            el("pj-methane").textContent = "—";
+          }
+        }
+
+        function wireToggle(onId, offId, fn) {
+          el(onId).addEventListener("click", function () {
+            setToggle(el(onId), el(offId));
+            fn();
+            updateNotes();
+            calc();
+          });
+        }
+        wireToggle("viewDuration", "viewWeight", function () { view = "duration"; });
+        wireToggle("viewWeight", "viewDuration", function () { view = "weight"; });
+        wireToggle("baseStandard", "baseNone", function () { base = "standard"; });
+        wireToggle("baseNone", "baseStandard", function () { base = "none"; });
+        wireToggle("adgDirect", "adgDerived", function () {
+          adgMode = "direct";
+          el("adgDirectField").style.display = "";
+          el("adgDerivedField").style.display = "none";
+        });
+        wireToggle("adgDerived", "adgDirect", function () {
+          adgMode = "derived";
+          el("adgDirectField").style.display = "none";
+          el("adgDerivedField").style.display = "";
+        });
+        wireToggle("copPerDay", "copPerKg", function () {
+          copMode = "perDay";
+          el("copLabel").textContent = "Cost to run one head ($/head/day)";
+        });
+        wireToggle("copPerKg", "copPerDay", function () {
+          copMode = "perKg";
+          el("copLabel").textContent = "Cost per kg of liveweight gain ($/kg)";
+        });
+
+        ["herdSize", "currentWeight", "targetWeight", "durationDays", "salePrice", "adgValue", "adgTypicalDays", "adgTargetForDerive", "copValue", "freightCost"].forEach(function (id) {
+          el(id).addEventListener("input", calc);
+        });
+        ["seafeedCost", "standardCost"].forEach(function (id) {
+          el(id).addEventListener("input", function () {
+            costsTouched = true;
+            calc();
+          });
+        });
+
+        function wireInfo(toggleId, wrapId, label) {
+          el(toggleId).addEventListener("click", function (e) {
+            e.preventDefault();
+            var open = el(wrapId).classList.toggle("expanded");
+            el(toggleId).textContent = open ? "Hide ▴" : label + " ▾";
+          });
+        }
+        wireInfo("confidence-toggle", "confidence-wrap", "About this estimate");
+        wireInfo("cost-toggle", "cost-wrap", "Lick block costs (change if yours differ)");
+
+        async function loadIndicativePrice() {
+          try {
+            var price = await fetchIndicativeSalePrice();
+            if (price && !priceTouched) {
+              el("salePrice").value = price.dollarsPerKg.toFixed(2);
+              el("priceSourceNote").textContent =
+                "Filled in from the " + MLA_INDICATOR_LABEL + ", " + fmtDate(new Date(price.date + "T00:00:00").getTime()) +
+                ". It is a national figure for heavy steers, so change it to what you expect to get.";
+              calc();
+            } else if (!price) {
+              el("priceSourceNote").textContent = "The live MLA price is unavailable, so enter the price you expect.";
+            }
+          } catch (err) {
+            el("priceSourceNote").textContent = "The live MLA price is unavailable, so enter the price you expect.";
+          }
+        }
+        var priceTouched = false;
+        el("salePrice").addEventListener("input", function () {
+          priceTouched = true;
+        });
+
+        // Pre-fill from the producer portal (farmer-portal-template.html links here with a
+        // farm's own standard-block mob figures). Uses the standard-block mob on purpose:
+        // the calculator adds SeaFeed's measured difference on top, so SeaFeed figures
+        // would count the benefit twice. Every parameter is optional.
+        function applyPortalPrefill() {
+          var q = new URLSearchParams(window.location.search);
+          var any = false;
+          if (q.get("herdSize")) { el("herdSize").value = q.get("herdSize"); any = true; }
+          if (q.get("currentWeight")) { el("currentWeight").value = q.get("currentWeight"); any = true; }
+          if (q.get("adgValue")) { el("adgValue").value = q.get("adgValue"); any = true; }
+          if (q.get("copPerKg")) {
+            el("copValue").value = q.get("copPerKg");
+            copMode = "perKg";
+            setToggle(el("copPerKg"), el("copPerDay"));
+            el("copLabel").textContent = "Cost per kg of liveweight gain ($/kg)";
+            any = true;
+          }
+          if (any && q.get("farm")) {
+            var banner = document.createElement("p");
+            banner.className = "tf-field-note";
+            banner.style.marginBottom = "14px";
+            banner.textContent = "Filled in with " + q.get("farm") + "'s own standard-block mob figures as a starting point. Change any figure to explore other cases.";
+            el("input-panel").insertBefore(banner, el("input-panel").firstChild);
+          }
+        }
+
+        async function init() {
+          updateNotes();
+          applyPortalPrefill();
+          el("versionNote").textContent = "Calculator version " + VERSION + ".";
+          loadIndicativePrice();
+          try {
+            var results = await Promise.all([fetchGrowth(), fetchCosts(), fetchHeadline()]);
+            var growth = results[0],
+              costs = results[1],
+              headline = results[2];
+            if (!growth || growth.diff_g == null || !costs) {
+              setStatus("Not enough Project results yet to run the calculator.", "error");
+              el("input-panel").style.display = "none";
+              return;
+            }
+            P = { growth: growth, costs: costs, headline: headline };
+            if (!costsTouched) {
+              el("seafeedCost").value = costs.seafeed.cost_per_head_day_aud.toFixed(4);
+              el("standardCost").value = costs.control.cost_per_head_day_aud.toFixed(4);
+            }
+            renderProjectPanel();
+            var asAt = Math.min(growth.comparison_date, costs.seafeed.calculation_date, costs.control.calculation_date);
+            var ageDays = (Date.now() - asAt) / 86400000;
+            setStatus(
+              "Project results as at " + fmtDate(asAt) + (ageDays > STALE_DAYS ? ". These have not updated for " + Math.floor(ageDays) + " days" : "") + ". Early results, updated daily.",
+              ageDays > STALE_DAYS ? "error" : "pulse preliminary",
+            );
+            el("sampleSizeNote").textContent =
+              "Behind today's figures: " + growth.farms_included + " cohorts with " +
+              (growth.seafeed_animals || 0).toLocaleString("en-AU") + " head on SeaFeed and " + (growth.control_animals || 0).toLocaleString("en-AU") +
+              " on standard blocks for growth; block costs from the " + (costs.seafeed.representative_head_count || 0).toLocaleString("en-AU") + " and " +
+              (costs.control.representative_head_count || 0).toLocaleString("en-AU") + " head on feed now.";
+            calc();
+          } catch (err) {
+            setStatus("The Project's live results are unavailable right now. Try again shortly.", "error");
+            el("input-panel").style.display = "none";
+            console.error("Calculator data load failed:", err);
+          }
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
