@@ -452,7 +452,7 @@
         color: var(--tf-slate-600);
       }
       .tf-field-note {
-        font-size: 11px;
+        font-size: 12.5px;
         color: var(--tf-slate-600);
         line-height: 1.5;
         margin: 12px 0 0 0;
@@ -3065,10 +3065,10 @@
     <header class="tf-top">
       <div class="tf-top-inner">
         <p class="cp-eyebrow on-dark">Economic feasibility calculator · Beef</p>
-        <h1 class="cp-h1 tf-top-title">Will SeaFeed <span class="accent">pay</span> for your mob?</h1>
+        <h1 class="cp-h1 tf-top-title">Will SeaFeed <span class="accent">pay</span> for your herd?</h1>
         <p class="cp-lede tf-top-lede">
-          Enter your mob's figures and the answer updates as you type, using the
-          Project's own measured results.
+          Enter your herd's figures to see whether SeaFeed lick blocks would pay
+          for you, using the Project's own measured results.
         </p>
       </div>
     </header>
@@ -3096,7 +3096,7 @@
           </div>
 
           <div class="tf-card">
-            <p class="tf-step"><span>1</span>How do you sell this mob?</p>
+            <p class="tf-step"><span>1</span>How do you sell this herd?</p>
             <div class="tf-choice-row" role="group" aria-label="How you sell">
               <button class="tf-choice active" id="viewDuration" type="button"><strong>On a set date</strong><span>Compares the same days on feed</span></button>
               <button class="tf-choice" id="viewWeight" type="button"><strong>At a set weight</strong><span>Compares the same sale weight</span></button>
@@ -3107,15 +3107,15 @@
           <div class="tf-warn-box" id="input-warning" style="display: none"></div>
 
           <div class="tf-card" id="input-panel">
-            <p class="tf-step"><span>2</span>Your mob</p>
-            <p class="tf-quick-label">Start from a typical mob, then change any figure</p>
-            <div class="tf-quick" role="group" aria-label="Typical mobs">
+            <p class="tf-step"><span>2</span>Your herd</p>
+            <p class="tf-quick-label">Start from a typical herd, then change any figure</p>
+            <div class="tf-quick" role="group" aria-label="Typical herds">
               <button type="button" class="tf-chip" data-preset="weaner">Weaner steers</button>
               <button type="button" class="tf-chip" data-preset="yearling">Yearling steers</button>
               <button type="button" class="tf-chip" data-preset="finishing">Finishing steers</button>
             </div>
 
-            <div class="tf-field tf-slide" data-min="10" data-max="2000" data-step="10" data-hint="Head in the mob you would feed">
+            <div class="tf-field tf-slide" data-min="10" data-max="2000" data-step="10" data-hint="Head you would feed SeaFeed">
               <label for="herdSize">Herd size <em>head</em></label>
               <input id="herdSize" type="number" value="100" min="1" step="1" inputmode="numeric" />
             </div>
@@ -3132,7 +3132,7 @@
               <input id="targetWeight" type="number" value="480" min="51" step="1" inputmode="decimal" />
             </div>
 
-            <p class="tf-panel-subtitle">How fast does this mob grow now?</p>
+            <p class="tf-panel-subtitle">How fast does this herd grow now?</p>
             <div class="tf-sub-toggle-row first" role="group" aria-label="How to enter growth">
               <button class="tf-sub-toggle active" id="adgDirect" type="button">I know its daily growth</button>
               <button class="tf-sub-toggle" id="adgDerived" type="button">I know how long it takes to reach a weight</button>
@@ -3155,8 +3155,8 @@
             </div>
             <p class="tf-readout" id="adgReadout" aria-live="polite"></p>
 
-            <p class="tf-panel-subtitle">What does this mob get now?</p>
-            <div class="tf-choice-row" role="group" aria-label="What the mob gets now">
+            <p class="tf-panel-subtitle">What does this herd get now?</p>
+            <div class="tf-choice-row" role="group" aria-label="What the herd gets now">
               <button class="tf-choice active" id="baseStandard" type="button"><strong>Standard lick blocks</strong><span>You pay only the difference</span></button>
               <button class="tf-choice" id="baseNone" type="button"><strong>No lick blocks</strong><span>You pay the full SeaFeed cost</span></button>
             </div>
@@ -3173,7 +3173,7 @@
                 <input id="copValue" type="number" step="0.01" value="1.50" min="0" inputmode="decimal" />
               </div>
               <p class="tf-field-note" id="copNote">
-                Only costs that stop when the mob is sold, such as agistment,
+                Only costs that stop when the herd is sold, such as agistment,
                 supplementary feed, animal health and labour. The $1.50 filled in is an
                 example only.
                 <a class="tf-inline-link" href="https://tools.mla.com.au/cop/" target="_blank" rel="noopener">Work yours out with MLA's free tool ↗</a>
@@ -3188,6 +3188,20 @@
               <input id="salePrice" type="number" step="0.01" value="4.50" min="0.5" inputmode="decimal" />
             </div>
             <p class="tf-field-note" id="priceSourceNote"></p>
+            <a href="#" class="tf-info-toggle" id="cwt-toggle">Sell over the hooks? Convert a carcase price ▾</a>
+            <div class="tf-info-wrap" id="cwt-wrap">
+              <div class="tf-field-grid">
+                <div class="tf-field">
+                  <label for="cwtPrice">Carcase price <em>$ per kg dressed</em></label>
+                  <input id="cwtPrice" type="number" step="0.05" min="0" inputmode="decimal" placeholder="e.g. 7.00" />
+                </div>
+                <div class="tf-field">
+                  <label for="dressPct">Dressing percentage <em>%</em></label>
+                  <input id="dressPct" type="number" step="0.5" value="54" min="35" max="70" inputmode="decimal" />
+                </div>
+              </div>
+              <p class="tf-field-note">The calculator works in liveweight, so a carcase price is turned into a liveweight price: carcase price x dressing percentage. Grass-fed steers often dress at 52 to 56%.</p>
+            </div>
           </div>
 
           <div class="tf-card tf-card-quiet" id="cost-panel">
@@ -3311,23 +3325,6 @@
               <p class="tf-share-msg tf-share-msg-dark" role="status"></p>
             </div>
 
-            <div class="tf-card tf-card-tight" id="cases-card">
-              <p class="tf-card-title">The range: net per head in the low, Project and high case</p>
-              <div class="tf-cases" id="case-chart"></div>
-            </div>
-
-            <div class="tf-card tf-card-tight" id="breakeven">
-              <p class="tf-card-title">Extra growth: needed versus measured</p>
-              <div class="tf-gauge" id="be-bar" role="img" aria-label=""></div>
-              <p class="tf-gauge-note" id="be-note"></p>
-              <span class="tf-sr" id="be-needed"></span><span class="tf-sr" id="be-measured"></span>
-            </div>
-
-            <div class="tf-card tf-card-tight" id="backwards-card">
-              <p class="tf-card-title">What would it take to break even?</p>
-              <div class="tf-need-grid" id="need-grid"></div>
-            </div>
-
             <div class="tf-hero-card" id="hero-card">
               <p class="tf-hero-eyebrow" id="hero-eyebrow"></p>
               <div class="tf-hero-stats-grid">
@@ -3341,6 +3338,23 @@
                   <p class="tf-hero-caption" id="hero-caption-2"></p>
                 </div>
               </div>
+            </div>
+
+            <div class="tf-card tf-card-tight" id="cases-card">
+              <p class="tf-card-title">How sure is this? Your result in the weakest and best cohorts so far</p>
+              <div class="tf-cases" id="case-chart"></div>
+            </div>
+
+            <div class="tf-card tf-card-tight" id="breakeven">
+              <p class="tf-card-title">Extra growth: needed versus measured</p>
+              <div class="tf-gauge" id="be-bar" role="img" aria-label=""></div>
+              <p class="tf-gauge-note" id="be-note"></p>
+              <span class="tf-sr" id="be-needed"></span><span class="tf-sr" id="be-measured"></span>
+            </div>
+
+            <div class="tf-card tf-card-tight" id="backwards-card">
+              <p class="tf-card-title">What would it take to break even?</p>
+              <div class="tf-need-grid" id="need-grid"></div>
             </div>
 
             <div class="tf-report-card">
@@ -3426,7 +3440,7 @@
       <!-- Print only: one-page summary of the producer's figures -->
       <div class="tf-print" id="print-summary" aria-hidden="true"></div>
     </main>
-    <!-- Print only: the two-page "SeaFeed report for your mob" -->
+    <!-- Print only: the two-page "SeaFeed report for your herd" -->
     <div id="print-report" aria-hidden="true"></div>
 
     <!-- ============ ABOUT (below the calculator) ============ -->
@@ -3436,14 +3450,14 @@
         <div class="tf-steps-row">
           <div class="tf-step-card">
             <div class="tf-step-top"><span class="tf-step-num">1</span></div>
-            <p class="tf-step-title">You enter your mob</p>
+            <p class="tf-step-title">You enter your herd</p>
             <p class="tf-step-text">Herd size, weight, growth rate, sale price and what you feed now.</p>
           </div>
           <div class="tf-step-arrow">&#8594;</div>
           <div class="tf-step-card">
             <div class="tf-step-top"><span class="tf-step-num">2</span></div>
             <p class="tf-step-title">It applies the Project's results</p>
-            <p class="tf-step-text">The extra growth and extra cost measured between SeaFeed and standard-block mobs, with a low and high case.</p>
+            <p class="tf-step-text">The extra growth and extra cost measured between cattle on SeaFeed and cattle on standard blocks, with a low and high case.</p>
           </div>
           <div class="tf-step-arrow">&#8594;</div>
           <div class="tf-step-card">
@@ -3459,7 +3473,7 @@
           tool, for beef cattle.
         </p>
         <p class="cp-body">
-          It uses the Project's own results: SeaFeed mobs measured against matched mobs on
+          It uses the Project's own results: cattle on SeaFeed measured against matched cattle on
           standard lick blocks, on the same farms over the same dates. The low and high
           cases show how firm the answer is. Results update daily as more cohorts finish,
           and every result is shown whether it is good for SeaFeed or not.
@@ -3468,9 +3482,9 @@
         <a href="#" class="tf-info-toggle" id="confidence-toggle">About this estimate ▾</a>
         <div class="tf-info-wrap" id="confidence-wrap">
           <p class="tf-footnote">
-            The Project measures SeaFeed against a matched mob on standard lick blocks, on
-            the same farm, over the same dates. The growth figure is the SeaFeed mob's daily
-            gain minus the standard mob's, pooled across every cohort so far by
+            The Project measures SeaFeed against matched cattle on standard lick blocks, on
+            the same farm, over the same dates. The growth figure is the SeaFeed group's daily
+            gain minus the standard group's, pooled across every cohort so far by
             animal-days. The low and high cases are the weakest and strongest single cohort
             with at least six weeks of matched weights. Results from your own farm can fall
             outside this range.
@@ -3539,8 +3553,8 @@
         };
 
         // Extra cost per head per day of switching to SeaFeed blocks.
-        // base = "standard": the mob already gets standard blocks, so only the difference is new.
-        // base = "none": the mob gets no blocks now, so the whole SeaFeed block cost is new.
+        // base = "standard": the herd already gets standard blocks, so only the difference is new.
+        // base = "none": the herd gets no blocks now, so the whole SeaFeed block cost is new.
         function extraCostPerDay(costs, base) {
           var sf = costs.seafeed + (costs.freight || 0);
           return base === "standard" ? sf - costs.standard : sf;
@@ -3610,7 +3624,7 @@
               ? { key: "early-yes", title: "Early results say it could pay" }
               : { key: "early-no", title: "Early results say it does not pay yet" };
           }
-          if (low.netPerHead > 0) return { key: "yes", title: "Likely to pay for your mob" };
+          if (low.netPerHead > 0) return { key: "yes", title: "Likely to pay for your herd" };
           if (mid.netPerHead > 0) return { key: "maybe", title: "Could pay, but not certain yet" };
           if (high.netPerHead > 0) return { key: "unlikely", title: "Unlikely to pay on results so far" };
           return { key: "no", title: "Does not pay on results so far" };
@@ -3636,7 +3650,7 @@
         // Basic sense checks on the inputs. Returns a message or null.
         function checkInputs(inp) {
           if (!(inp.herd >= 1)) return "Enter a herd size of at least one head.";
-          if (!(inp.weight >= 50)) return "Enter the mob's current average weight in kg.";
+          if (!(inp.weight >= 50)) return "Enter the herd's current average weight in kg.";
           if (!(inp.adg > 0)) return "Enter a growth rate above zero.";
           if (inp.adg > 2.5) return "That growth rate looks high for cattle on pasture. Check it is in kg per head per day.";
           if (!(inp.price > 0)) return "Enter an expected sale price.";
@@ -3736,7 +3750,7 @@
           return rows[0] || null;
         }
 
-        // Measured block cost per head per day for each mob (newest pooled rows).
+        // Measured block cost per head per day for each herd (newest pooled rows).
         async function fetchCosts() {
           var rows = await query(ECON_URL, {
             where: "farm_name='" + AGGREGATE_LABEL + "' AND treatment IN ('seafeed','control') AND cost_per_head_day_aud IS NOT NULL",
@@ -3791,7 +3805,7 @@
         el("targetWeight").addEventListener("input", function () {
           if (view !== "weight") return;
           if (adgMode === "derived") {
-            // Keep the mob's growth rate steady: a new sale weight changes the days, not the rate.
+            // Keep the herd's growth rate steady: a new sale weight changes the days, not the rate.
             var w = num("currentWeight"), oldT = num("adgTargetForDerive"), d = num("adgTypicalDays"), newT = num("targetWeight");
             var a = (oldT - w) / d;
             if (a > 0 && newT > w) el("adgTypicalDays").value = Math.max(1, Math.round((newT - w) / a));
@@ -3812,15 +3826,15 @@
             if (!(d >= 1)) { out.className = "tf-readout warn"; out.textContent = "Enter how many days it usually takes."; return; }
             out.className = "tf-readout";
             out.textContent = "That works out to " + inp.adg.toFixed(2) + " kg a head a day (" + Math.round(t - inp.weight) + " kg in " + Math.round(d) + " days)." +
-              (inp.view === "duration" ? " With the same days on feed, this mainly sets the mob's weight for the methane estimate." : "");
+              (inp.view === "duration" ? " With the same days on feed, this mainly sets the herd's weight for the methane estimate." : "");
             return;
           }
           if (!(inp.adg > 0)) { out.textContent = ""; return; }
           out.className = "tf-readout";
           if (inp.view === "duration" && inp.days >= 1)
-            out.textContent = "At this rate the mob reaches about " + Math.round(inp.weight + inp.adg * inp.days) + " kg after " + inp.days + " days on its current feed.";
+            out.textContent = "At this rate the herd reaches about " + Math.round(inp.weight + inp.adg * inp.days) + " kg after " + inp.days + " days on its current feed.";
           else if (inp.view === "weight" && inp.target > inp.weight)
-            out.textContent = "At this rate the mob takes about " + Math.round((inp.target - inp.weight) / inp.adg) + " days to reach " + inp.target + " kg on its current feed.";
+            out.textContent = "At this rate the herd takes about " + Math.round((inp.target - inp.weight) / inp.adg) + " days to reach " + inp.target + " kg on its current feed.";
           else out.textContent = "";
         }
 
@@ -3870,8 +3884,8 @@
         function updateNotes() {
           el("viewNote").textContent =
             view === "duration"
-              ? "Your mob stays on feed for the same number of days either way. SeaFeed pays if the extra weight is worth more than the extra block cost."
-              : "Your mob is sold at the same weight either way. SeaFeed pays if finishing sooner saves more running cost than the extra block cost.";
+              ? "Your herd stays on feed for the same number of days either way. SeaFeed pays if the extra weight is worth more than the extra block cost."
+              : "Your herd is sold at the same weight either way. SeaFeed pays if finishing sooner saves more running cost than the extra block cost.";
           el("durationField").style.display = view === "duration" ? "" : "none";
           el("targetWeightField").style.display = view === "weight" ? "" : "none";
           el("carryCostBlock").style.display = view === "weight" ? "" : "none";
@@ -3916,7 +3930,7 @@
           }
           var extra = LELCalc.extraCostPerDay(readCosts(), base);
           var u = caseUplifts();
-          // Carbon credit income per head per day, from the methane model at the mob's
+          // Carbon credit income per head per day, from the methane model at the herd's
           // average weight over the period (business-as-usual path, so it does not move
           // with the growth case).
           var avgLw = inp.view === "duration" ? inp.weight + (inp.adg * inp.days) / 2 : (inp.weight + inp.target) / 2;
@@ -3971,13 +3985,13 @@
           el("big-cap-2").textContent = "across your " + inp.herd.toLocaleString("en-AU") + " head";
           el("verdict-eyebrow").textContent =
             "Your result · " + (inp.view === "duration" ? inp.days + " days on feed" : "selling at " + inp.target + " kg");
-          // Where the mob ends up, on its current feed and with SeaFeed.
+          // Where the herd ends up, on its current feed and with SeaFeed.
           if (inp.view === "duration") {
             el("proj-l1").textContent = "On its current feed, after " + inp.days + " days";
             el("proj-v1").textContent = "about " + Math.round(inp.weight + inp.adg * inp.days) + " kg";
             el("proj-l2").textContent = "With SeaFeed (Project result)";
             el("proj-v2").textContent = "about " + Math.round(inp.weight + (inp.adg + mid.uplift) * inp.days) + " kg";
-            el("proj-note").textContent = "With the same days on feed, SeaFeed's value comes from the extra growth on top, so your mob's own growth rate mainly sets its weight for the methane estimate.";
+            el("proj-note").textContent = "With the same days on feed, SeaFeed's value comes from the extra growth on top, so your herd's own growth rate mainly sets its weight for the methane estimate.";
           } else {
             el("proj-l1").textContent = "On its current feed, to reach " + inp.target + " kg";
             el("proj-v1").textContent = isFinite(mid.daysUsual) ? "about " + Math.round(mid.daysUsual) + " days" : "—";
@@ -4025,11 +4039,11 @@
           var pos = r.netPerHead > 0;
           el("hero-card").className = "tf-hero-card" + (pos ? "" : " negative");
           if (inp.view === "duration") {
-            el("hero-eyebrow").textContent = "Project result, over " + inp.days + " days on feed";
+            el("hero-eyebrow").textContent = "How it adds up, a head over " + inp.days + " days (Project result)";
             el("hero-value-1").innerHTML = (r.extraKgPerHead >= 0 ? "+" : "−") + Math.abs(r.extraKgPerHead).toFixed(1) + '<span class="unit">kg per head</span>';
             el("hero-caption-1").textContent = "extra weight, worth " + money2(r.valuePerHead) + " a head at your price";
           } else {
-            el("hero-eyebrow").textContent = "Project result, selling at " + inp.target + " kg";
+            el("hero-eyebrow").textContent = "How it adds up, a head, selling at " + inp.target + " kg (Project result)";
             var ds = isFinite(r.daysSooner) ? Math.round(r.daysSooner) : 0;
             el("hero-value-1").innerHTML = (ds >= 0 ? ds : "−" + Math.abs(ds)) + '<span class="unit">days sooner</span>';
             el("hero-caption-1").textContent = isFinite(r.daysUsual) ? Math.round(r.daysUsual) + " days usually, " + Math.round(r.daysSeafeed) + " with SeaFeed" : "";
@@ -4044,7 +4058,7 @@
           el("be-needed").textContent = be == null ? "—" : gday(be).replace("+", "");
           el("be-measured").textContent = gday(u.mid) + (u.low != null ? " (range " + gday(u.low) + " to " + gday(u.high) + ")" : "");
           // One scale of extra growth (g/day): the shaded band is the range across cohorts,
-          // the dot is the Project result, the line is what this mob needs to break even.
+          // the dot is the Project result, the line is what this herd needs to break even.
           var vals = [u.mid, 0];
           if (u.low != null) vals.push(u.low, u.high);
           if (be != null && isFinite(be)) vals.push(be);
@@ -4139,7 +4153,7 @@
         function renderPrint(inp, v, low, mid, high, extra) {
           var rows = [["How you sell", inp.view === "duration" ? "On a set date (" + inp.days + " days on feed)" : "At a set weight (" + inp.target + " kg)"],
             ["Herd size", inp.herd + " head"], ["Current weight", inp.weight + " kg"], ["Growth rate now", inp.adg.toFixed(2) + " kg/head/day"],
-            ["Sale price", "$" + inp.price.toFixed(2) + "/kg"], ["What the mob gets now", base === "standard" ? "Standard lick blocks" : "No lick blocks"],
+            ["Sale price", "$" + inp.price.toFixed(2) + "/kg"], ["What the herd gets now", base === "standard" ? "Standard lick blocks" : "No lick blocks"],
             ["Extra block cost", money3(extra) + " per head per day"]];
           if (inp.view === "weight") rows.push(["Running cost", "$" + inp.carry.toFixed(2) + " per head per day"]);
           if (el("carbonInclude").checked) rows.push(["Carbon credits", "Counted at $" + num("carbonPrice") + " a tonne"]);
@@ -4303,6 +4317,15 @@
         wireInfo("carbon-toggle", "carbon-wrap", "About carbon credits");
         wireInfo("working-toggle", "working-wrap", "Show the working");
         wireInfo("project-toggle", "project-wrap", "See the Project data");
+        wireInfo("cwt-toggle", "cwt-wrap", "Sell over the hooks? Convert a carcase price");
+        function applyCarcase() {
+          var c = parseFloat(el("cwtPrice").value), d = parseFloat(el("dressPct").value);
+          if (!(c > 0) || !(d > 0)) return;
+          el("salePrice").value = ((c * d) / 100).toFixed(2);
+          el("salePrice").dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        el("cwtPrice").addEventListener("input", applyCarcase);
+        el("dressPct").addEventListener("input", applyCarcase);
         el("carbonInclude").addEventListener("change", calc);
 
         async function loadIndicativePrice() {
@@ -4349,7 +4372,7 @@
         }, true);
 
         // Pre-fill from the producer portal (farmer-portal-template.html links here with a
-        // farm's own standard-block mob figures). Uses the standard-block mob on purpose:
+        // farm's own standard-block herd figures). Uses the standard-block herd on purpose:
         // the calculator adds SeaFeed's measured difference on top, so SeaFeed figures
         // would count the benefit twice. Every parameter is optional.
         function applyPortalPrefill() {
@@ -4369,7 +4392,7 @@
             var banner = document.createElement("p");
             banner.className = "tf-field-note";
             banner.style.marginBottom = "14px";
-            banner.textContent = "Filled in with " + q.get("farm") + "'s own standard-block mob figures as a starting point. Change any figure to explore other cases.";
+            banner.textContent = "Filled in with " + q.get("farm") + "'s own standard-block herd figures as a starting point. Change any figure to explore other cases.";
             el("input-panel").insertBefore(banner, el("input-panel").firstChild);
           }
         }
@@ -4412,7 +4435,7 @@
 
 
         // ---------------------------------------------------------------
-        // Printed report: "SeaFeed report for your mob" (two A4 pages).
+        // Printed report: "SeaFeed report for your herd" (two A4 pages).
         // Built from the same figures as the screen, at the moment of printing.
         // ---------------------------------------------------------------
         var lastCalc = null;
@@ -4450,8 +4473,8 @@
             ? ["+" + Math.max(0, mid.extraKgPerHead).toFixed(1) + " kg", "extra weight a head over " + inp.days + " days"]
             : [Math.round(mid.daysSooner) + (Math.round(mid.daysSooner) === 1 ? " day" : " days"), "sooner to reach " + inp.target + " kg"];
           var tiles = "<div class='pr-tiles'>" +
-            "<div class='pr-tile'><b>" + gday(u.mid) + "</b><p>extra daily growth in Project mobs on SeaFeed</p></div>" +
-            "<div class='pr-tile'><b>" + t1[0] + "</b><p>" + t1[1] + " for your mob</p></div>" +
+            "<div class='pr-tile'><b>" + gday(u.mid) + "</b><p>extra daily growth in Project cattle on SeaFeed</p></div>" +
+            "<div class='pr-tile'><b>" + t1[0] + "</b><p>" + t1[1] + " for your herd</p></div>" +
             (m ? "<div class='pr-tile'><b>" + ((m.co2eKgPerHead * inp.herd) / 1000).toFixed(1) + " t</b><p>less CO2-e from your herd, about " + m.ratePct.toFixed(0) + "% less methane" +
               (carbonHead > 0 ? ", worth about " + money0(carbonHead * inp.herd) + " in carbon credits" : "") + "</p></div>" : "") +
             "</div>";
@@ -4460,12 +4483,12 @@
           var beG = be != null && isFinite(be) ? Math.round(be * 1000) : null;
           var story1 = "Across " + g.farms_included + " cohorts, cattle on SeaFeed lick blocks grew " + Math.round(u.mid * 1000) +
             " g a day " + (u.mid >= 0 ? "more" : "less") + " than matched cattle on standard blocks. " +
-            (beG != null ? "Your mob needs " + beG + " g a day extra to cover the cost of SeaFeed, so on the Project's results you would be " + (ahead ? "ahead." : "behind.") : "");
+            (beG != null ? "Your herd needs " + beG + " g a day extra to cover the cost of SeaFeed, so on the Project's results you would be " + (ahead ? "ahead." : "behind.") : "");
           var story2 = (low && high)
             ? "Results vary between cohorts, from " + sgn(low.netPerHead) + " to " + sgn(high.netPerHead) + " a head at your figures. " +
               (low.netPerHead > 0 ? "Even the weakest cohort would leave you ahead." : "The answer will firm up as more cohorts finish.")
             : "These are early results, and the answer will firm up as more cohorts finish.";
-          if (base !== "standard") story2 += " Your mob gets no blocks now, so you would pay the full SeaFeed cost.";
+          if (base !== "standard") story2 += " Your herd gets no blocks now, so you would pay the full SeaFeed cost.";
 
           // QR back to this calculation
           var qr = "";
@@ -4478,7 +4501,7 @@
 
           box.innerHTML =
             "<header class='pr-hero'><div class='pr-hero-inner'><p class='pr-kicker'>Low Emissions Livestock Project</p>" +
-            "<h1>SeaFeed report for <span class='accent'>your mob</span></h1><p class='pr-date'>Prepared " + today + "</p></div></header>" +
+            "<h1>SeaFeed report for <span class='accent'>your herd</span></h1><p class='pr-date'>Prepared " + today + "</p></div></header>" +
             "<div class='pr-verdict " + L.v.key + "'><p class='pr-vt'>" + esc(L.v.title) + "</p>" +
               "<div class='pr-big'><div><b" + (ahead ? "" : " class='neg'") + ">" + money2(mid.netPerHead) + "</b><span>a head " + (ahead ? "ahead" : "behind") + "</span></div>" +
               "<div><b" + (ahead ? "" : " class='neg'") + ">" + money0(mid.netHerd) + "</b><span>across your " + inp.herd.toLocaleString("en-AU") + " head</span></div></div></div>" +
@@ -4486,7 +4509,7 @@
             "<h2>What SeaFeed does</h2>" + tiles +
             "<h2>The story so far</h2><p class='pr-story'>" + esc(story1) + "</p><p class='pr-story'>" + esc(story2) + "</p>" +
             "<h2>What to do next</h2><div class='pr-next'><ol class='pr-steps'>" +
-              "<li><span><b>Start with one mob</b> beside a similar mob on standard blocks, and weigh both.</span></li>" +
+              "<li><span><b>Start with one group</b> of cattle beside a similar group on standard blocks, and weigh both.</span></li>" +
               "<li><span><b>Talk to TasFarmers</b> about the Project and block supply: tasfarmers.com.au</span></li>" +
               "<li><span><b>Check back.</b> Results update daily. Scan the code to reopen your figures.</span></li></ol>" +
               (qr ? "<div class='pr-qr'>" + qr + "<p>Your figures</p></div>" : "") + "</div>" +
@@ -4662,8 +4685,10 @@
             el("sampleSizeNote").textContent =
               "Behind today's figures: " + growth.farms_included + " cohorts with " +
               (growth.seafeed_animals || 0).toLocaleString("en-AU") + " head on SeaFeed and " + (growth.control_animals || 0).toLocaleString("en-AU") +
-              " on standard blocks for growth; block costs from the " + (costs.seafeed.representative_head_count || 0).toLocaleString("en-AU") + " and " +
-              (costs.control.representative_head_count || 0).toLocaleString("en-AU") + " head on feed now.";
+              " on standard blocks for growth" +
+              (costs.seafeed.representative_head_count > 0 && costs.control.representative_head_count > 0
+                ? "; block costs from the " + costs.seafeed.representative_head_count.toLocaleString("en-AU") + " and " + costs.control.representative_head_count.toLocaleString("en-AU") + " head on feed now."
+                : ".");
             calc();
           } catch (err) {
             setStatus("The Project's live results are unavailable right now. Try again shortly.", "error");
