@@ -1302,33 +1302,48 @@
         overflow: hidden;
         clip: rect(0 0 0 0);
       }
-      /* compact header */
+      /* header: same hero format as the other LEL website pages */
       .tf-top {
-        background: var(--tf-navy-900);
+        position: relative;
+        min-height: 440px;
+        display: flex;
+        align-items: flex-end;
+        background-image: url("https://jonathanjones-tasfarmers.github.io/lel-website/hero-calc.webp");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-color: var(--tf-navy-900);
         color: var(--tf-white);
       }
+      .tf-top::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          oklch(from var(--tf-navy-900) l c h / 0.25) 0%,
+          oklch(from var(--tf-navy-900) l c h / 0.4) 45%,
+          oklch(from var(--tf-navy-900) l c h / 0.55) 75%,
+          var(--surface-page) 100%
+        );
+      }
       .tf-top-inner {
+        position: relative;
         max-width: 1180px;
         margin: 0 auto;
-        padding: 30px 28px 26px;
+        padding: 72px 28px 96px;
+        width: 100%;
         box-sizing: border-box;
       }
       .tf-top .cp-eyebrow {
-        margin-bottom: 8px;
+        margin-bottom: 16px;
       }
       .tf-top-title {
-        font-family: var(--font-display);
-        font-size: clamp(26px, 3.4vw, 36px);
-        line-height: 1.15;
-        margin: 0 0 8px 0;
-        color: var(--tf-white);
+        margin: 0 0 20px 0;
       }
       .tf-top-lede {
         margin: 0;
-        font-size: 15.5px;
-        line-height: 1.55;
-        color: var(--tf-slate-200);
-        max-width: 70ch;
+        max-width: 62ch;
       }
       .tf-top-link {
         color: var(--tf-mint-400);
@@ -1388,8 +1403,11 @@
         }
       }
       @media (max-width: 720px) {
+        .tf-top {
+          min-height: 380px;
+        }
         .tf-top-inner {
-          padding: 22px 16px 20px;
+          padding: 56px 20px 56px;
         }
         .tf-main {
           padding: 14px 16px 96px;
@@ -2635,8 +2653,8 @@
           display: block !important;
           font-family: var(--font-body);
           color: var(--tf-navy-900);
-          font-size: 10.5pt;
-          line-height: 1.45;
+          font-size: 10pt;
+          line-height: 1.4;
         }
         #print-report * {
           -webkit-print-color-adjust: exact;
@@ -2646,38 +2664,62 @@
         #print-report p {
           margin: 0;
         }
-        .pr-head {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-end;
-          border-bottom: 2.5pt solid var(--tf-mint-500);
-          padding-bottom: 6pt;
-          margin-bottom: 12pt;
+        .pr-hero {
+          position: relative;
+          margin: 0 0 4pt;
+          border-radius: 8pt;
+          overflow: hidden;
+          background-color: var(--tf-navy-900);
+          background-image: url("https://jonathanjones-tasfarmers.github.io/lel-website/hero-calc.webp");
+          background-position: center 40%;
+          background-size: cover;
+          min-height: 128pt;
+        }
+        .pr-hero::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(4, 18, 33, 0.45) 0%,
+            rgba(4, 18, 33, 0.6) 55%,
+            rgba(4, 18, 33, 0.35) 80%,
+            #fff 100%
+          );
+        }
+        .pr-hero-inner {
+          position: relative;
+          padding: 16pt 20pt 30pt;
         }
         #print-report .pr-kicker {
+          font-family: var(--font-display);
           font-size: 8.5pt;
           font-weight: 700;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
           text-transform: uppercase;
-          color: #1f7a5c;
-          margin-bottom: 2pt;
+          color: var(--tf-mint-400);
+          margin-bottom: 6pt;
         }
-        .pr-head h1 {
+        .pr-hero h1 {
           font-family: var(--font-display);
-          font-size: 22pt;
-          margin: 0;
+          font-size: 26pt;
+          line-height: 1.1;
+          color: #fff;
+          margin: 0 0 6pt;
+        }
+        .pr-hero h1 .accent {
+          color: var(--tf-mint-400);
         }
         #print-report .pr-date {
-          font-size: 8.5pt;
-          color: var(--text-muted);
-          text-align: right;
+          font-size: 9pt;
+          color: var(--tf-slate-200);
         }
         .pr-verdict {
-          background: var(--tf-navy-900);
-          color: #fff;
+          background: #fff;
+          border: 1pt solid var(--border-default);
           border-top: 5pt solid var(--tf-mint-500);
           border-radius: 8pt;
-          padding: 14pt 18pt;
+          padding: 10pt 18pt 12pt;
         }
         .pr-verdict.maybe,
         .pr-verdict.early-yes,
@@ -2692,7 +2734,7 @@
           font-family: var(--font-display);
           font-weight: 700;
           font-size: 15pt;
-          margin-bottom: 6pt;
+          margin-bottom: 4pt;
         }
         .pr-big {
           display: flex;
@@ -2701,26 +2743,21 @@
         .pr-big b {
           display: block;
           font-family: var(--font-display);
-          font-size: 32pt;
-          color: var(--tf-mint-400);
+          font-size: 28pt;
+          color: #1f7a5c;
           line-height: 1.05;
         }
         .pr-big b.neg {
-          color: #f19a8a;
+          color: #c2452f;
         }
         .pr-big span {
           font-size: 9.5pt;
-          color: var(--tf-slate-200);
-        }
-        #print-report .pr-vtext {
-          font-size: 10pt;
-          color: var(--tf-slate-200);
-          margin-top: 8pt;
+          color: var(--text-muted);
         }
         #print-report h2 {
           font-family: var(--font-display);
           font-size: 12.5pt;
-          margin: 16pt 0 7pt;
+          margin: 13pt 0 6pt;
         }
         .pr-sum {
           display: grid;
@@ -2734,7 +2771,7 @@
         .pr-sum > div {
           border: 1pt solid var(--border-default);
           border-radius: 7pt;
-          padding: 8pt 10pt;
+          padding: 7pt 10pt;
         }
         .pr-sum > div.res {
           background: #e9f8f2;
@@ -2747,7 +2784,7 @@
         .pr-sum b {
           display: block;
           font-family: var(--font-display);
-          font-size: 18pt;
+          font-size: 16pt;
           line-height: 1.15;
         }
         .pr-sum span {
@@ -2771,12 +2808,12 @@
           border: 1pt solid var(--border-default);
           border-top: 3pt solid var(--tf-mint-500);
           border-radius: 7pt;
-          padding: 9pt 11pt;
+          padding: 7pt 10pt;
         }
         .pr-tile b {
           display: block;
           font-family: var(--font-display);
-          font-size: 20pt;
+          font-size: 18pt;
           line-height: 1.1;
         }
         #print-report .pr-tile p {
@@ -2785,7 +2822,7 @@
           margin-top: 3pt;
         }
         #print-report .pr-story {
-          font-size: 10.5pt;
+          font-size: 10pt;
         }
         #print-report .pr-story + .pr-story {
           margin-top: 6pt;
@@ -2807,7 +2844,7 @@
           display: grid;
           grid-template-columns: 18pt 1fr;
           gap: 6pt;
-          padding: 4pt 0;
+          padding: 2pt 0;
         }
         .pr-steps li::before {
           content: counter(s);
@@ -2823,8 +2860,8 @@
           justify-content: center;
         }
         .pr-qr svg {
-          width: 80pt;
-          height: 80pt;
+          width: 72pt;
+          height: 72pt;
           display: block;
         }
         #print-report .pr-qr p {
@@ -2836,7 +2873,7 @@
         #print-report .pr-basis {
           font-size: 8.5pt;
           color: var(--text-muted);
-          margin-top: 14pt;
+          margin-top: 10pt;
         }
         .pr-foot {
           margin-top: 8pt;
@@ -2858,8 +2895,8 @@
     <header class="tf-top">
       <div class="tf-top-inner">
         <p class="cp-eyebrow on-dark">Economic feasibility calculator · Beef</p>
-        <h1 class="tf-top-title">Will SeaFeed pay for your mob?</h1>
-        <p class="tf-top-lede">
+        <h1 class="cp-h1 tf-top-title">Will SeaFeed <span class="accent">pay</span> for your mob?</h1>
+        <p class="cp-lede tf-top-lede">
           Enter your mob's figures and the answer updates as you type, using the
           Project's own measured results.
         </p>
@@ -4255,8 +4292,8 @@
             (carbonOn ? ", carbon at " + price + "/t" : "") + ". Project results to " + asAt + ".";
 
           box.innerHTML =
-            "<header class='pr-head'><div><p class='pr-kicker'>Low Emissions Livestock Project</p><h1>SeaFeed report for your mob</h1></div>" +
-            "<p class='pr-date'>" + today + "</p></header>" +
+            "<header class='pr-hero'><div class='pr-hero-inner'><p class='pr-kicker'>Low Emissions Livestock Project</p>" +
+            "<h1>SeaFeed report for <span class='accent'>your mob</span></h1><p class='pr-date'>Prepared " + today + "</p></div></header>" +
             "<div class='pr-verdict " + L.v.key + "'><p class='pr-vt'>" + esc(L.v.title) + "</p>" +
               "<div class='pr-big'><div><b" + (ahead ? "" : " class='neg'") + ">" + money2(mid.netPerHead) + "</b><span>a head " + (ahead ? "ahead" : "behind") + "</span></div>" +
               "<div><b" + (ahead ? "" : " class='neg'") + ">" + money0(mid.netHerd) + "</b><span>across your " + inp.herd.toLocaleString("en-AU") + " head</span></div></div></div>" +
