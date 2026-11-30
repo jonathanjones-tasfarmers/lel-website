@@ -2366,6 +2366,27 @@
           transition: none;
         }
       }
+
+      .tf-readout {
+        font-size: 14px;
+        color: var(--text-heading);
+        background: #f5f7f9;
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--tf-mint-500);
+        border-radius: 6px;
+        padding: 8px 12px;
+        margin: 10px 0 16px;
+      }
+      .tf-readout:empty {
+        display: none;
+      }
+      .tf-readout.warn {
+        border-left-color: var(--tf-warning);
+        background: #fbf3e7;
+      }
+      #adgDerivedField {
+        margin-top: 4px;
+      }
     </style>
   </head>
   <body>
@@ -2429,9 +2450,10 @@
               <input id="targetWeight" type="number" value="480" min="51" step="1" inputmode="decimal" />
             </div>
 
-            <div class="tf-sub-toggle-row first" role="group" aria-label="Growth rate">
-              <button class="tf-sub-toggle active" id="adgDirect" type="button">Enter growth rate</button>
-              <button class="tf-sub-toggle" id="adgDerived" type="button">Work it out from days to target</button>
+            <p class="tf-panel-subtitle">How fast does this mob grow now?</p>
+            <div class="tf-sub-toggle-row first" role="group" aria-label="How to enter growth">
+              <button class="tf-sub-toggle active" id="adgDirect" type="button">I know its daily growth</button>
+              <button class="tf-sub-toggle" id="adgDerived" type="button">I know how long it takes to reach a weight</button>
             </div>
             <div id="adgDirectField">
               <div class="tf-field tf-slide" data-min="0.2" data-max="2" data-step="0.01" data-hint="Typical 0.6 to 1.2 kg a day">
@@ -2440,15 +2462,16 @@
               </div>
             </div>
             <div class="tf-field-grid" id="adgDerivedField" style="display: none">
-              <div class="tf-field">
-                <label for="adgTargetForDerive">Target weight <em>kg</em></label>
+              <div class="tf-field" id="adgTargetWrap">
+                <label for="adgTargetForDerive">Weight it reaches <em>kg</em></label>
                 <input id="adgTargetForDerive" type="number" value="480" min="51" step="1" inputmode="decimal" />
               </div>
               <div class="tf-field">
-                <label for="adgTypicalDays">Days it usually takes <em>days</em></label>
+                <label for="adgTypicalDays" id="adgDaysLabel">Days it usually takes <em>days</em></label>
                 <input id="adgTypicalDays" type="number" value="111" min="1" step="1" inputmode="numeric" />
               </div>
             </div>
+            <p class="tf-readout" id="adgReadout" aria-live="polite"></p>
 
             <p class="tf-panel-subtitle">What does this mob get now?</p>
             <div class="tf-choice-row" role="group" aria-label="What the mob gets now">
@@ -3028,6 +3051,44 @@
           off.classList.remove("active");
         }
 
+        // One target weight: in the "same sale weight" view the growth working uses the sale weight.
+        el("targetWeight").addEventListener("input", function () {
+          if (view !== "weight") return;
+          if (adgMode === "derived") {
+            // Keep the mob's growth rate steady: a new sale weight changes the days, not the rate.
+            var w = num("currentWeight"), oldT = num("adgTargetForDerive"), d = num("adgTypicalDays"), newT = num("targetWeight");
+            var a = (oldT - w) / d;
+            if (a > 0 && newT > w) el("adgTypicalDays").value = Math.max(1, Math.round((newT - w) / a));
+          }
+          el("adgTargetForDerive").value = el("targetWeight").value;
+        });
+        el("adgTargetForDerive").addEventListener("input", function () {
+          if (view === "weight") el("targetWeight").value = el("adgTargetForDerive").value;
+        });
+
+        // Plain-words readout under the growth inputs, so producers see what the figures mean.
+        function renderReadout(inp) {
+          var out = el("adgReadout");
+          if (!(inp.weight > 0)) { out.textContent = ""; return; }
+          if (adgMode === "derived") {
+            var t = num("adgTargetForDerive"), d = num("adgTypicalDays");
+            if (!(t > inp.weight)) { out.className = "tf-readout warn"; out.textContent = "The weight it reaches needs to be above its current weight (" + inp.weight + " kg)."; return; }
+            if (!(d >= 1)) { out.className = "tf-readout warn"; out.textContent = "Enter how many days it usually takes."; return; }
+            out.className = "tf-readout";
+            out.textContent = "That works out to " + inp.adg.toFixed(2) + " kg a head a day (" + Math.round(t - inp.weight) + " kg in " + Math.round(d) + " days)." +
+              (inp.view === "duration" ? " With the same days on feed, this mainly sets the mob's weight for the methane estimate." : "");
+            return;
+          }
+          if (!(inp.adg > 0)) { out.textContent = ""; return; }
+          out.className = "tf-readout";
+          if (inp.view === "duration" && inp.days >= 1)
+            out.textContent = "At this rate the mob reaches about " + Math.round(inp.weight + inp.adg * inp.days) + " kg after " + inp.days +
+              " days on its current feed. With the same days on feed, SeaFeed's value comes from the extra growth on top, so this figure mainly sets the mob's weight for the methane estimate.";
+          else if (inp.view === "weight" && inp.target > inp.weight)
+            out.textContent = "At this rate the mob takes about " + Math.round((inp.target - inp.weight) / inp.adg) + " days to reach " + inp.target + " kg on its current feed.";
+          else out.textContent = "";
+        }
+
         function readInputs() {
           var weight = num("currentWeight");
           var adg = adgMode === "direct" ? num("adgValue") : (num("adgTargetForDerive") - weight) / num("adgTypicalDays");
@@ -3080,8 +3141,13 @@
 
         function calc() {
           if (!P) return;
+          if (view === "weight" && adgMode === "derived") el("adgTargetForDerive").value = el("targetWeight").value;
           var inp = readInputs();
+          el("adgTargetWrap").style.display = view === "weight" ? "none" : "";
+          el("adgDaysLabel").innerHTML = "Days it usually takes" + (view === "weight" && num("targetWeight") > 0 ? " to reach " + Math.round(num("targetWeight")) + " kg" : "") + " <em>days</em>";
+          renderReadout(inp);
           var problem = LELCalc.checkInputs(inp);
+          if (problem && adgMode === "derived" && !(inp.adg > 0)) problem = "Check the growth figures: the weight it reaches needs to be above its current weight, in a positive number of days.";
           el("input-warning").style.display = problem ? "block" : "none";
           el("input-warning").textContent = problem || "";
           if (problem) {
@@ -3407,11 +3473,22 @@
         wireToggle("baseStandard", "baseNone", function () { base = "standard"; });
         wireToggle("baseNone", "baseStandard", function () { base = "none"; });
         wireToggle("adgDirect", "adgDerived", function () {
+          if (adgMode === "derived") {
+            var a = readInputs().adg;
+            if (isFinite(a) && a > 0) el("adgValue").value = a.toFixed(2);
+          }
           adgMode = "direct";
           el("adgDirectField").style.display = "";
           el("adgDerivedField").style.display = "none";
         });
         wireToggle("adgDerived", "adgDirect", function () {
+          if (adgMode === "direct") {
+            var a0 = num("adgValue"), w0 = num("currentWeight");
+            var t0 = view === "weight" ? num("targetWeight") : num("adgTargetForDerive");
+            if (!(t0 > w0)) t0 = Math.round(w0 + 100);
+            el("adgTargetForDerive").value = Math.round(t0);
+            if (a0 > 0) el("adgTypicalDays").value = Math.max(1, Math.round((t0 - w0) / a0));
+          }
           adgMode = "derived";
           el("adgDirectField").style.display = "none";
           el("adgDerivedField").style.display = "";
