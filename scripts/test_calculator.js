@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const assert = require("assert");
-const html = fs.readFileSync(path.join(__dirname, "..", "page-7-calculator.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "..", "page-7-calculator-v2-preview.html"), "utf8");
 const m = html.match(/\/\/ LEL-CALC-ENGINE-BEGIN([\s\S]*?)\/\/ LEL-CALC-ENGINE-END/);
 if (!m) throw new Error("engine markers not found");
 const LELCalc = new Function(m[1] + "; return LELCalc;")();
