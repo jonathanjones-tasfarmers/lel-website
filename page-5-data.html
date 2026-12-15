@@ -453,6 +453,16 @@
         color: var(--tf-warning);
         font-weight: 700;
       }
+      .dp-indicator-basis {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 12px 0 0;
+        line-height: 1.5;
+      }
+      .dp-indicator-basis.stale {
+        color: var(--tf-warning);
+        font-weight: 700;
+      }
       .dp-indicator-card--delta {
         background: var(--tf-mint-600);
         border-color: transparent;
@@ -1140,21 +1150,18 @@
              by weight gain and swings wildly over short windows or when a mob
              stalls. Methane is modelled, not measured. -->
         <div class="dp-chart-section dp-reveal">
-          <h3 class="dp-h3">Emissions intensity: KleenGrow vs Control</h3>
+          <h3 class="dp-h3">Emissions intensity: methane per kg of weight gained</h3>
           <p class="dp-chart-caption">
-            Modelled methane, in kg of CO<sub>2</sub>e, for every kg of
-            liveweight each group puts on. Lower is better: it falls when
-            cattle emit less methane or grow faster. Methane is modelled from
-            each animal&rsquo;s liveweight and KleenGrow block intake, not
-            measured directly. To keep the figure steady, a group of cattle is
-            only included once both its KleenGrow and Control mobs have at
-            least 28 days of weight data and are gaining at least 0.3&nbsp;kg a
-            day.
+            How much methane the cattle produce for every kg of liveweight they
+            put on, counted in kg of CO<sub>2</sub>e. Lower is better: the
+            figure falls when cattle produce less methane, or when they grow
+            faster. It is a common way to compare emissions between herds, and
+            here it is modelled, not measured directly.
           </p>
           <div class="dp-indicator-row">
             <div class="dp-indicator-card">
               <p class="dp-indicator-label" style="color: var(--tf-mint-600)">
-                KleenGrow: emissions intensity
+                KleenGrow
               </p>
               <div class="dp-indicator-value" id="ind-int-seafeed">
                 <span class="dp-skel" style="width: 96px; height: 30px"></span>
@@ -1165,7 +1172,7 @@
             </div>
             <div class="dp-indicator-card">
               <p class="dp-indicator-label" style="color: var(--text-muted)">
-                Control: emissions intensity
+                Control
               </p>
               <div class="dp-indicator-value" id="ind-int-control">
                 <span class="dp-skel" style="width: 96px; height: 30px"></span>
@@ -1190,6 +1197,41 @@
               </p>
             </div>
           </div>
+          <p class="dp-indicator-basis" id="ind-int-basis"></p>
+          <details class="dp-glossary">
+            <summary>How this figure is worked out</summary>
+            <p class="dp-methodology-text">
+              <b>Methane is modelled, not measured.</b> Each animal&rsquo;s
+              methane before any reduction comes from its liveweight
+              (Charmley&nbsp;et&nbsp;al. 2016). The KleenGrow reduction comes
+              from how much block each animal eats. Methane is converted to
+              CO<sub>2</sub>e with a 100-year warming factor of 28 (IPCC AR5).
+            </p>
+            <p class="dp-methodology-text">
+              <b>Weight gain</b> comes from OptiWeigh walk-over scales, over the
+              same days as the methane. Groups of cattle are combined as total
+              methane over total weight gained.
+            </p>
+            <p class="dp-methodology-text">
+              <b>Which cattle count.</b> A group is only included once both its
+              KleenGrow and Control mobs have at least 28 days of weight data and
+              are gaining at least 0.3&nbsp;kg a day. Over shorter periods, or
+              when a mob stops growing, the figure swings too much to be useful.
+            </p>
+            <p class="dp-methodology-text">
+              <b>Why the gap is not all from KleenGrow.</b> The two mobs can grow
+              at different rates for reasons other than the block, such as their
+              starting weight. The &ldquo;without the methane reduction&rdquo;
+              figure on the KleenGrow card shows how much of the gap comes from
+              the modelled methane reduction alone.
+            </p>
+            <p class="dp-methodology-text" style="margin-bottom: 0">
+              <b>What it covers.</b> Methane from digestion only, while the
+              cattle are in the Project. It is not a whole-of-life or
+              paddock-to-plate footprint, so it should not be compared directly
+              with lifecycle figures for beef.
+            </p>
+          </details>
         </div>
 
         <div class="dp-chart-section dp-reveal">
@@ -2104,7 +2146,7 @@
         async function latestIntensity() {
           const data = await q(ECON_URL, {
             where: `farm_name='${AGGREGATE_LABEL}' AND treatment IN ('seafeed','control') AND ${INT_NET} IS NOT NULL`,
-            outFields: `treatment,${INT_NET},${INT_BASE},calculation_date`,
+            outFields: `treatment,${INT_NET},${INT_BASE},ch4_intensity_cohorts,ch4_intensity_head,ch4_intensity_min_days,calculation_date`,
             orderByFields: "calculation_date DESC",
             resultRecordCount: "6",
             f: "json",
@@ -2133,8 +2175,8 @@
                   '<span style="font-size:13px;">Not enough data yet</span>';
                 el(id + "-meta").textContent = "";
               });
-              el("ind-int-seafeed-meta").textContent =
-                "Shown once a group of cattle has 28 days of steady weight gain";
+              el("ind-int-basis").textContent =
+                "Shown once a group of cattle has at least 28 days of steady weight gain in both mobs.";
               return;
             }
             const sf = r.seafeed[INT_NET];
@@ -2144,14 +2186,24 @@
             const asAt = "as at " + fmtDate(r.date) + (stale ? ": may be out of date" : "");
             el("ind-int-seafeed").innerHTML = intensityValue(sf);
             el("ind-int-seafeed-meta").textContent =
-              (sfBase != null && sfBase > sf
-                ? `${sfBase.toFixed(1)} before KleenGrow's modelled methane reduction, `
-                : "") + asAt;
+              sfBase != null && sfBase > sf
+                ? `would be ${sfBase.toFixed(1)} without the modelled methane reduction`
+                : "";
             el("ind-int-control").innerHTML = intensityValue(ct);
-            el("ind-int-control-meta").textContent = "standard block, " + asAt;
-            ["ind-int-seafeed-meta", "ind-int-control-meta"].forEach((id) =>
-              el(id).classList.toggle("stale", stale),
+            el("ind-int-control-meta").textContent = "standard block, no methane reduction";
+            // What the figure rests on (fields written by 04 from 2026-12-15).
+            const n = r.seafeed.ch4_intensity_cohorts;
+            const head = (r.seafeed.ch4_intensity_head || 0) + (r.control.ch4_intensity_head || 0);
+            const days = Math.min(
+              r.seafeed.ch4_intensity_min_days ?? Infinity,
+              r.control.ch4_intensity_min_days ?? Infinity,
             );
+            const basis = [];
+            if (n) basis.push(`Based on ${n} group${n === 1 ? "" : "s"} of cattle` + (head ? ` (${head.toLocaleString("en-AU")} head)` : ""));
+            if (Number.isFinite(days)) basis.push(`at least ${days} days of weight data`);
+            el("ind-int-basis").textContent =
+              (basis.length ? basis.join(", ") + ", " : "") + asAt + ".";
+            el("ind-int-basis").classList.toggle("stale", stale);
             const pct = ct > 0 ? ((sf - ct) / ct) * 100 : null;
             if (pct == null) {
               el("ind-int-delta").innerHTML =
@@ -2164,10 +2216,10 @@
               sign + Math.abs(pct).toFixed(0) + '<span class="unit">%</span>';
             el("ind-int-delta-meta").textContent =
               pct < 0
-                ? "less modelled methane per kg of liveweight gain"
+                ? "less methane per kg of weight gained (modelled)"
                 : pct > 0
-                  ? "more modelled methane per kg of liveweight gain"
-                  : "the same modelled methane per kg of liveweight gain";
+                  ? "more methane per kg of weight gained (modelled)"
+                  : "the same methane per kg of weight gained (modelled)";
           } catch (err) {
             console.error("Emissions intensity cards failed:", err);
             ids.forEach((id) => {
