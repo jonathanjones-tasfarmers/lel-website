@@ -512,90 +512,114 @@
         color: var(--tf-slate-200);
       }
 
-      /* Headline emissions intensity strip (2026-12-15), under the at-a-glance
-         figures. Filled by loadIntensity() with the same figures as the
-         section further down. */
-      .dp-int-strip {
-        margin-top: 22px;
+      /* Results headline (2026-12-15 redesign): three navy result cards in
+         the same colours as the old "Modelled abatement rate" card, then a
+         row of smaller supporting figures. */
+      .dp-results-eyebrow {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--tf-mint-600);
+        margin: 0 0 12px 0;
+      }
+      .dp-results-grid {
         display: grid;
-        grid-template-columns: 1.4fr 2fr auto;
-        gap: 22px;
-        align-items: center;
-        background: var(--surface-sunken);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-lg);
-        padding: 18px 22px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .dp-support-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 18px;
       }
       @media (max-width: 780px) {
-        .dp-int-strip {
+        .dp-results-grid,
+        .dp-support-grid {
           grid-template-columns: 1fr;
-          gap: 14px;
         }
       }
-      .dp-int-strip-title {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin: 0 0 4px 0;
+      .dp-result {
+        background: linear-gradient(
+          135deg,
+          rgba(4, 18, 33, 0.97) 0%,
+          rgba(4, 18, 33, 0.92) 60%,
+          rgba(20, 52, 66, 0.94) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 10px 28px rgba(4, 18, 33, 0.16);
+        border-radius: var(--radius-lg);
+        padding: 24px 26px;
+        display: flex;
+        flex-direction: column;
       }
-      .dp-int-strip-sub {
-        font-size: 11.5px;
-        color: var(--text-muted);
+      .dp-result p {
         margin: 0;
       }
-      .dp-int-strip-sub a {
-        color: var(--tf-mint-600);
+      .dp-result-label {
+        font-size: 13px;
+        color: var(--tf-slate-200);
+        margin-bottom: 12px !important;
+      }
+      .dp-result-value {
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: var(--tf-mint-400);
+        font-size: 40px;
+        line-height: 1;
+      }
+      .dp-result-value.negative {
+        color: #e8907f;
+      }
+      .dp-result-meta {
+        font-size: 12px;
+        color: var(--tf-slate-200);
+        margin-top: 12px !important;
+        line-height: 1.5;
+      }
+      .dp-result-sub {
+        font-size: 11.5px;
+        color: var(--tf-slate-300);
+        margin-top: auto !important;
+        padding-top: 12px;
+        line-height: 1.6;
+      }
+      .dp-result-sub span:not(:empty)::after {
+        content: " \00b7 ";
+      }
+      .dp-result-sub a {
+        color: var(--tf-mint-400);
         font-weight: 700;
         text-decoration: none;
       }
-      .dp-int-strip-pair {
-        display: flex;
-        gap: 28px;
-        flex-wrap: wrap;
+      .dp-support {
+        background: var(--surface-sunken);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 16px 20px;
       }
-      .dp-int-strip-pair p {
+      .dp-support p {
         margin: 0;
       }
-      .dp-int-strip-label {
-        font-size: 11.5px;
-        font-weight: 700;
-        font-family: var(--font-display);
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        margin-bottom: 4px !important;
-      }
-      .dp-int-strip-value {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 24px;
-        color: var(--text-heading);
-      }
-      .dp-int-strip-value .unit {
-        font-size: 12px;
-        font-weight: 400;
+      .dp-support-label {
+        font-size: 12.5px;
         color: var(--text-muted);
-        margin-left: 4px;
+        margin-bottom: 6px !important;
       }
-      .dp-int-strip-delta {
-        background: var(--tf-navy-900);
-        border-radius: var(--radius-md);
-        padding: 12px 18px;
-        text-align: center;
-        min-width: 150px;
-      }
-      .dp-int-strip-delta p {
-        margin: 0;
-      }
-      .dp-int-strip-delta .v {
+      .dp-support-value {
         font-family: var(--font-display);
         font-weight: 700;
-        font-size: 28px;
-        color: var(--tf-mint-400);
-        line-height: 1.1;
+        color: var(--text-heading);
+        font-size: 22px;
       }
-      .dp-int-strip-delta .m {
-        font-size: 11px;
-        color: var(--tf-slate-200);
-        margin-top: 4px;
+      .dp-support-meta {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 4px !important;
       }
 
       @keyframes dp-shimmer {
@@ -1064,68 +1088,58 @@
         <p class="dp-banner-status dp-reveal" id="banner-status">
           Loading live data&hellip;
         </p>
-        <div class="dp-stats-grid dp-reveal">
-          <div class="dp-stat-hero">
-            <p id="b-abatement-label">Modelled abatement rate</p>
-            <p class="dp-stat-value" id="b-abatement">
+        <!-- Results headline (redesign 2026-12-15, Jono): the three results
+             side by side, then the supporting figures in a smaller row. IDs
+             are unchanged, so the scripts below fill them as before. -->
+        <p class="dp-results-eyebrow dp-reveal">The results so far</p>
+        <div class="dp-results-grid dp-reveal">
+          <div class="dp-result">
+            <p class="dp-result-label" id="b-abatement-label">Modelled abatement rate</p>
+            <p class="dp-result-value" id="b-abatement">
               <span class="dp-skel-white" style="width: 110px; height: 34px"></span>
             </p>
-            <div class="dp-hero-substat">
-              <p class="dp-hero-substat-label" id="b-intake-label">Average KleenGrow consumption</p>
-              <p class="dp-hero-substat-sub">Per head/day</p>
-              <p class="dp-hero-substat-value" id="b-intake">
-                <span class="dp-skel-white" style="width: 64px; height: 24px"></span>
-              </p>
-            </div>
+            <p class="dp-result-meta">Less methane from KleenGrow cattle, modelled from block intake</p>
           </div>
-          <div class="dp-stack">
-            <div class="dp-stat-card outline">
-              <p>ADG difference</p>
-              <p class="dp-stat-value" id="b-adg">
-                <span class="dp-skel" style="width: 92px; height: 20px"></span>
-              </p>
-              <p class="dp-adg-meta" id="b-adg-meta">KleenGrow vs Control</p>
-            </div>
-            <div class="dp-stat-card sunken">
-              <p>Total CO2e abated</p>
-              <p class="dp-stat-value" id="b-co2e">
-                <span class="dp-skel" style="width: 76px; height: 20px"></span>
-              </p>
-            </div>
-          </div>
-          <div class="dp-stat-card sunken tall">
-            <p>Days of program data</p>
-            <p class="dp-stat-value" id="b-days">
-              <span class="dp-skel" style="width: 56px; height: 24px"></span>
+          <div class="dp-result">
+            <p class="dp-result-label">ADG difference</p>
+            <p class="dp-result-value" id="b-adg">
+              <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
             </p>
-            <p>Since first recorded liveweight</p>
+            <p class="dp-result-meta dp-adg-meta" id="b-adg-meta">KleenGrow vs Control</p>
+          </div>
+          <div class="dp-result" id="b-int-card">
+            <p class="dp-result-label">Emissions intensity</p>
+            <p class="dp-result-value" id="b-int-delta">
+              <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
+            </p>
+            <p class="dp-result-meta" id="b-int-delta-meta">Methane per kg of weight gained, KleenGrow vs Control</p>
+            <p class="dp-result-sub">
+              <span id="b-int-pair"></span>
+              <a href="#int-section">How it&rsquo;s worked out</a>
+            </p>
           </div>
         </div>
-        <div class="dp-int-strip dp-reveal" id="b-int-strip">
-          <div>
-            <p class="dp-int-strip-title">Emissions intensity</p>
-            <p class="dp-int-strip-sub">
-              Modelled methane per kg of liveweight gained, whole Project to
-              date. <a href="#int-section">How it&rsquo;s worked out</a>
+        <div class="dp-support-grid dp-reveal">
+          <div class="dp-support">
+            <p class="dp-support-label" id="b-intake-label">Average KleenGrow consumption</p>
+            <p class="dp-support-value" id="b-intake">
+              <span class="dp-skel" style="width: 64px; height: 20px"></span>
             </p>
+            <p class="dp-support-meta">Per head/day</p>
           </div>
-          <div class="dp-int-strip-pair">
-            <div>
-              <p class="dp-int-strip-label" style="color: var(--tf-mint-600)">KleenGrow</p>
-              <p class="dp-int-strip-value" id="b-int-sf">
-                <span class="dp-skel" style="width: 76px; height: 22px"></span>
-              </p>
-            </div>
-            <div>
-              <p class="dp-int-strip-label" style="color: var(--text-muted)">Control</p>
-              <p class="dp-int-strip-value" id="b-int-ct">
-                <span class="dp-skel" style="width: 76px; height: 22px"></span>
-              </p>
-            </div>
+          <div class="dp-support">
+            <p class="dp-support-label">Total CO2e abated</p>
+            <p class="dp-support-value" id="b-co2e">
+              <span class="dp-skel" style="width: 76px; height: 20px"></span>
+            </p>
+            <p class="dp-support-meta">Modelled, whole program to date</p>
           </div>
-          <div class="dp-int-strip-delta">
-            <p class="v" id="b-int-delta">&mdash;</p>
-            <p class="m" id="b-int-delta-meta">KleenGrow vs Control</p>
+          <div class="dp-support">
+            <p class="dp-support-label">Days of program data</p>
+            <p class="dp-support-value" id="b-days">
+              <span class="dp-skel" style="width: 56px; height: 20px"></span>
+            </p>
+            <p class="dp-support-meta">Since first recorded liveweight</p>
           </div>
         </div>
       </div>
@@ -2310,7 +2324,7 @@
           try {
             const r = await latestIntensity();
             if (!r) {
-              if (el("b-int-strip")) el("b-int-strip").style.display = "none";
+              if (el("b-int-delta")) { el("b-int-delta").textContent = "\u2014"; el("b-int-delta-meta").textContent = "Not enough data yet"; }
               ids.forEach((id) => {
                 el(id).innerHTML =
                   '<span style="font-size:13px;">Not enough data yet</span>';
@@ -2353,13 +2367,14 @@
               return;
             }
             const sign = pct > 0 ? "+" : pct < 0 ? "\u2212" : "";
-            // Headline strip under the at-a-glance figures (same numbers).
-            if (el("b-int-sf")) {
-              el("b-int-sf").innerHTML = intensityValue(sf);
-              el("b-int-ct").innerHTML = intensityValue(ct);
+            // Results headline card (same numbers as this section).
+            if (el("b-int-delta")) {
               el("b-int-delta").textContent = sign + Math.abs(pct).toFixed(0) + "%";
               el("b-int-delta-meta").textContent =
-                pct < 0 ? "lower with KleenGrow" : pct > 0 ? "higher with KleenGrow" : "no difference";
+                (pct < 0 ? "Lower" : pct > 0 ? "Higher" : "No different") +
+                " methane per kg of weight gained, KleenGrow vs Control";
+              el("b-int-pair").textContent =
+                `${sf.toFixed(1)} vs ${ct.toFixed(1)} kg CO\u2082e per kg gained`;
             }
             el("ind-int-delta").innerHTML =
               sign + Math.abs(pct).toFixed(0) + '<span class="unit">%</span>';
@@ -2370,7 +2385,7 @@
                   ? "more methane per kg of weight gained (modelled)"
                   : "the same methane per kg of weight gained (modelled)";
           } catch (err) {
-            if (el("b-int-strip")) el("b-int-strip").style.display = "none";
+            if (el("b-int-delta")) { el("b-int-delta").textContent = "\u2014"; el("b-int-delta-meta").textContent = "Not enough data yet"; }
             console.error("Emissions intensity cards failed:", err);
             ids.forEach((id) => {
               el(id).innerHTML = '<span style="font-size:13px;">Unavailable</span>';
