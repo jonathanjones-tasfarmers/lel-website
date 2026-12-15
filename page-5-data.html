@@ -1132,6 +1132,66 @@
           </div>
         </div>
 
+        <!-- Emissions intensity (added 2026-12-15): modelled kg CO2e per kg of
+             liveweight gain, program-wide, from the "All Farms" rows of
+             LEL_Economics_Data (04. Economics_Pipeline.py / lel_intensity.py).
+             The pipeline only pools cohorts where BOTH groups have 28+ days of
+             weight data and are gaining 0.3+ kg/day, because the figure divides
+             by weight gain and swings wildly over short windows or when a mob
+             stalls. Methane is modelled, not measured. -->
+        <div class="dp-chart-section dp-reveal">
+          <h3 class="dp-h3">Emissions intensity: KleenGrow vs Control</h3>
+          <p class="dp-chart-caption">
+            Modelled methane, in kg of CO<sub>2</sub>e, for every kg of
+            liveweight each group puts on. Lower is better: it falls when
+            cattle emit less methane or grow faster. Methane is modelled from
+            each animal&rsquo;s liveweight and KleenGrow block intake, not
+            measured directly. To keep the figure steady, a group of cattle is
+            only included once both its KleenGrow and Control mobs have at
+            least 28 days of weight data and are gaining at least 0.3&nbsp;kg a
+            day.
+          </p>
+          <div class="dp-indicator-row">
+            <div class="dp-indicator-card">
+              <p class="dp-indicator-label" style="color: var(--tf-mint-600)">
+                KleenGrow: emissions intensity
+              </p>
+              <div class="dp-indicator-value" id="ind-int-seafeed">
+                <span class="dp-skel" style="width: 96px; height: 30px"></span>
+              </div>
+              <p class="dp-indicator-meta" id="ind-int-seafeed-meta">
+                <span class="dp-skel" style="width: 170px; height: 12px"></span>
+              </p>
+            </div>
+            <div class="dp-indicator-card">
+              <p class="dp-indicator-label" style="color: var(--text-muted)">
+                Control: emissions intensity
+              </p>
+              <div class="dp-indicator-value" id="ind-int-control">
+                <span class="dp-skel" style="width: 96px; height: 30px"></span>
+              </div>
+              <p class="dp-indicator-meta" id="ind-int-control-meta">
+                <span class="dp-skel" style="width: 170px; height: 12px"></span>
+              </p>
+            </div>
+            <div class="dp-indicator-card dp-indicator-card--delta">
+              <p class="dp-indicator-label">KleenGrow vs Control</p>
+              <div class="dp-indicator-value" id="ind-int-delta">
+                <span
+                  class="dp-skel-white"
+                  style="width: 96px; height: 34px"
+                ></span>
+              </div>
+              <p class="dp-indicator-meta" id="ind-int-delta-meta">
+                <span
+                  class="dp-skel-white"
+                  style="width: 170px; height: 12px"
+                ></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div class="dp-chart-section dp-reveal">
           <h3 class="dp-h3">Cost of production: KleenGrow vs Control</h3>
           <p class="dp-chart-caption">
@@ -2035,6 +2095,88 @@
           }
         }
 
+        // Emissions intensity (2026-12-15): latest program-wide figure from the
+        // "All Farms" rows. Both treatments must come from the same pipeline
+        // run, so they describe the same cohorts. Empty until a cohort passes
+        // the pipeline's 28-day / 0.3 kg-a-day rule (see lel_intensity.py).
+        const INT_NET = "ch4_intensity_kg_co2e_per_kg_lwg";
+        const INT_BASE = "ch4_intensity_baseline_kg_co2e_per_kg_lwg";
+        async function latestIntensity() {
+          const data = await q(ECON_URL, {
+            where: `farm_name='${AGGREGATE_LABEL}' AND treatment IN ('seafeed','control') AND ${INT_NET} IS NOT NULL`,
+            outFields: `treatment,${INT_NET},${INT_BASE},calculation_date`,
+            orderByFields: "calculation_date DESC",
+            resultRecordCount: "6",
+            f: "json",
+          });
+          const rows = (data.features || []).map((f) => f.attributes);
+          const sf = rows.find((r) => r.treatment === "seafeed");
+          if (!sf) return null;
+          const ct = rows.find(
+            (r) => r.treatment === "control" && r.calculation_date === sf.calculation_date,
+          );
+          return ct ? { seafeed: sf, control: ct, date: sf.calculation_date } : null;
+        }
+
+        function intensityValue(v) {
+          return v.toFixed(1) + '<span class="unit">kg CO<sub>2</sub>e/kg gain</span>';
+        }
+
+        async function loadIntensity() {
+          const ids = ["ind-int-seafeed", "ind-int-control", "ind-int-delta"];
+          const el = (id) => document.getElementById(id);
+          try {
+            const r = await latestIntensity();
+            if (!r) {
+              ids.forEach((id) => {
+                el(id).innerHTML =
+                  '<span style="font-size:13px;">Not enough data yet</span>';
+                el(id + "-meta").textContent = "";
+              });
+              el("ind-int-seafeed-meta").textContent =
+                "Shown once a group of cattle has 28 days of steady weight gain";
+              return;
+            }
+            const sf = r.seafeed[INT_NET];
+            const sfBase = r.seafeed[INT_BASE];
+            const ct = r.control[INT_NET];
+            const stale = daysSinceEpoch(r.date) > STALE_AFTER_DAYS;
+            const asAt = "as at " + fmtDate(r.date) + (stale ? ": may be out of date" : "");
+            el("ind-int-seafeed").innerHTML = intensityValue(sf);
+            el("ind-int-seafeed-meta").textContent =
+              (sfBase != null && sfBase > sf
+                ? `${sfBase.toFixed(1)} before KleenGrow's modelled methane reduction, `
+                : "") + asAt;
+            el("ind-int-control").innerHTML = intensityValue(ct);
+            el("ind-int-control-meta").textContent = "standard block, " + asAt;
+            ["ind-int-seafeed-meta", "ind-int-control-meta"].forEach((id) =>
+              el(id).classList.toggle("stale", stale),
+            );
+            const pct = ct > 0 ? ((sf - ct) / ct) * 100 : null;
+            if (pct == null) {
+              el("ind-int-delta").innerHTML =
+                '<span style="font-size:13px; color:rgba(255,255,255,0.85);">Not enough data</span>';
+              el("ind-int-delta-meta").textContent = "";
+              return;
+            }
+            const sign = pct > 0 ? "+" : pct < 0 ? "\u2212" : "";
+            el("ind-int-delta").innerHTML =
+              sign + Math.abs(pct).toFixed(0) + '<span class="unit">%</span>';
+            el("ind-int-delta-meta").textContent =
+              pct < 0
+                ? "less modelled methane per kg of liveweight gain"
+                : pct > 0
+                  ? "more modelled methane per kg of liveweight gain"
+                  : "the same modelled methane per kg of liveweight gain";
+          } catch (err) {
+            console.error("Emissions intensity cards failed:", err);
+            ids.forEach((id) => {
+              el(id).innerHTML = '<span style="font-size:13px;">Unavailable</span>';
+              el(id + "-meta").textContent = "";
+            });
+          }
+        }
+
         async function loadCostOfProductionTrend() {
           try {
             // 2026-09-02 fix: scope both queries to the trial-wide aggregate
@@ -2118,10 +2260,11 @@
         async function loadAll() {
           const statusEl = document.getElementById("tf-status");
           try {
-            const [, , , , latest] = await Promise.all([
+            const [, , , , , latest] = await Promise.all([
               loadAbatement(),
               loadAdg(),
               loadCostOfProduction(),
+              loadIntensity(),
               loadCostOfProductionTrend(),
               q(WEIGHTS_URL, {
                 where: `farm_name='${AGGREGATE_LABEL}'`,
