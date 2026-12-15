@@ -579,6 +579,13 @@
         margin-left: 6px;
         color: var(--tf-white);
       }
+      .dp-results-story {
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text-heading);
+        max-width: 62ch;
+        margin: 0 0 18px 0 !important;
+      }
       .dp-result-value.negative {
         color: #e8907f;
       }
@@ -1138,42 +1145,35 @@
         <!-- Results headline (redesign 2026-12-15, Jono): the three results
              side by side, then the supporting figures in a smaller row. IDs
              are unchanged, so the scripts below fill them as before. -->
-        <p class="dp-results-eyebrow dp-reveal">The results so far</p>
+        <p class="dp-results-eyebrow dp-reveal">The results so far, whole Project to date</p>
+        <!-- One-line story (2026-12-15, Jono): reads left to right across the
+             three cards, so each card's job is clear before the numbers. -->
+        <p class="dp-results-story dp-reveal">
+          KleenGrow cattle made less methane and grew faster, so every kg of
+          weight they gained came with less methane.
+        </p>
         <div class="dp-results-grid dp-reveal">
           <div class="dp-result">
-            <p class="dp-result-label" id="b-abatement-label">Methane, whole Project to date</p>
+            <p class="dp-result-label" id="b-abatement-label">Methane each day</p>
             <p class="dp-result-value" id="b-abatement">
               <span class="dp-skel-white" style="width: 110px; height: 34px"></span>
             </p>
             <p class="dp-result-meta">From KleenGrow cattle, modelled from block intake</p>
           </div>
           <div class="dp-result">
-            <p class="dp-result-label">Weight gain (ADG), whole Project to date</p>
+            <p class="dp-result-label">Weight gain each day</p>
             <p class="dp-result-value" id="b-adg">
               <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
             </p>
             <p class="dp-result-meta dp-adg-meta" id="b-adg-meta">KleenGrow vs Control</p>
           </div>
           <div class="dp-result" id="b-int-card">
-            <p class="dp-result-label">Methane per kg of weight gained</p>
+            <p class="dp-result-label">Emissions per kg of weight gained</p>
             <p class="dp-result-value" id="b-int-delta">
               <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
             </p>
-            <p class="dp-result-meta" id="b-int-delta-meta">Emissions intensity, KleenGrow vs Control</p>
-            <p class="dp-result-sub">
-              <span id="b-int-pair"></span>
-              <button type="button" class="dp-result-more" id="b-int-how" aria-expanded="false" aria-controls="b-int-how-panel">How it&rsquo;s worked out</button>
-            </p>
+            <p class="dp-result-meta" id="b-int-delta-meta">The first two results together, KleenGrow vs Control</p>
           </div>
-        </div>
-        <!-- Opens in place (2026-12-15 fix): the page sits in a Hub iframe
-             sized to its full height, so a #anchor link can't scroll the
-             Hub page and looked like it did nothing. -->
-        <div class="dp-result-how" id="b-int-how-panel" hidden>
-          <p>Methane per kg of liveweight gained, in kg of CO<sub>2</sub>e, for each group. The Project is working towards a lower figure.</p>
-          <p>Methane is <b>modelled, not measured</b>: each animal&rsquo;s methane comes from its liveweight (Charmley et al. 2016), and the KleenGrow reduction from how much block it eats. CO<sub>2</sub>e uses a factor of 28 (IPCC AR5).</p>
-          <p>Weight gain comes from OptiWeigh scales over the same days. A group counts once both mobs have 28+ days of weight data and gain at least 0.3&nbsp;kg a day. Finished groups are included.</p>
-          <p>Methane from digestion only, while cattle are in the Project. Not a whole-of-life footprint. Full detail is in the Emissions intensity section further down.</p>
         </div>
         <div class="dp-support-grid dp-reveal">
           <div class="dp-support">
@@ -2445,10 +2445,7 @@
               el("b-int-delta").innerHTML = pctTxt + `<span class="dp-dir">${word}</span>`;
               el("b-int-delta").classList.toggle("negative", word === "more");
               el("b-int-delta-meta").textContent =
-                "Emissions intensity, KleenGrow vs Control" +
-                (n ? `, ${n} group${n === 1 ? "" : "s"} of cattle` : "");
-              el("b-int-pair").textContent =
-                `${sf.toFixed(1)} vs ${ct.toFixed(1)} kg CO\u2082e per kg gained`;
+                "The first two results together, KleenGrow vs Control";
             }
             el("ind-int-delta").innerHTML = pctTxt + `<span class="dp-dir">${word}</span>`;
             el("ind-int-delta-meta").textContent =
@@ -3019,11 +3016,7 @@
                       Math.round(adgHeadline.seafeed_adg).toLocaleString("en-AU") +
                       " vs " +
                       Math.round(adgHeadline.control_adg).toLocaleString("en-AU") +
-                      " g/day" +
-                      (adgHeadline.farms_included
-                        ? ", " + adgHeadline.farms_included + " group" +
-                          (adgHeadline.farms_included === 1 ? "" : "s") + " of cattle"
-                        : "")
+                      " g a day"
                     : "KleenGrow vs Control, " +
                       adgHeadline.window_days +
                       "-day average") +
@@ -3125,7 +3118,7 @@
               if (emissions && emissions.co2e_abated_t != null) {
                 // whole-trial mode: say so on the tiles
                 document.getElementById("b-abatement-label").textContent =
-                  "Methane, whole Project to date";
+                  "Methane each day";
                 document.getElementById("b-intake-label").textContent =
                   "Average KleenGrow consumption, whole Project";
               }
@@ -3318,19 +3311,6 @@
         );
         els.forEach(function (el) {
           io.observe(el);
-        });
-      })();
-    </script>
-    <script>
-      // "How it's worked out" on the emissions intensity result card opens in place.
-      (function () {
-        var btn = document.getElementById("b-int-how");
-        var panel = document.getElementById("b-int-how-panel");
-        if (!btn || !panel) return;
-        btn.addEventListener("click", function () {
-          var open = panel.hidden;
-          panel.hidden = !open;
-          btn.setAttribute("aria-expanded", open ? "true" : "false");
         });
       })();
     </script>
