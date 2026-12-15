@@ -579,6 +579,41 @@
         margin-left: 6px;
         color: var(--tf-white);
       }
+      /* 16 Dec 2026 (Jono): the results heading and the live-data note
+         looked alike, so the heading is now a proper heading and the note
+         a small sentence-case line with a live dot. */
+      .dp-results-heading {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--text-heading);
+        margin: 0 0 16px 0;
+        line-height: 1.3;
+      }
+      .dp-results-heading span {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-left: 8px;
+      }
+      #banner-status {
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0;
+        text-transform: none;
+        margin: 0 0 10px 0;
+      }
+      #banner-status::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        margin-right: 7px;
+        vertical-align: 1px;
+      }
       .dp-results-story {
         font-size: 16px;
         line-height: 1.5;
@@ -1145,13 +1180,7 @@
         <!-- Results headline (redesign 2026-12-15, Jono): the three results
              side by side, then the supporting figures in a smaller row. IDs
              are unchanged, so the scripts below fill them as before. -->
-        <p class="dp-results-eyebrow dp-reveal">The results so far, whole Project to date</p>
-        <!-- One-line story (2026-12-15, Jono): reads left to right across the
-             three cards, so each card's job is clear before the numbers. -->
-        <p class="dp-results-story dp-reveal">
-          KleenGrow cattle made less methane and grew faster, so every kg of
-          weight they gained came with less methane.
-        </p>
+        <h2 class="dp-results-heading dp-reveal">The results so far <span>whole Project to date</span></h2>
         <div class="dp-results-grid dp-reveal">
           <div class="dp-result">
             <p class="dp-result-label" id="b-abatement-label">Methane each day</p>
