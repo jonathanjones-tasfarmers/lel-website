@@ -2118,36 +2118,8 @@
               const cap = sect && sect.querySelector(".dp-chart-caption");
               if (cap)
                 cap.textContent =
-                  "The whole-Project average daily gain (ADG) of the KleenGrow group compared to the control group, as a percentage advantage, from the start of the Project to each date. Both groups are compared over the same dates within each group, and groups are combined by animal-days. The line starts once a group has 30 matched days. The first four weeks are greyed out: they rest on a few weeks of data from one group and move a lot. A step can reflect a group joining or finishing rather than a change in the effect.";
-              // Settling-in weeks (2026-12-15 design review): the first 28
-              // days of the line rest on a few weeks of one group's weights
-              // and swing hard (about -70% at the start). Grey them out and
-              // label them so they don't read as the result.
-              const SETTLE_DAYS = 28;
-              const settleEndMs = wtAdg[0].record_date + SETTLE_DAYS * 86400000;
-              let settleIdx = wtAdg.findIndex((r) => r.record_date >= settleEndMs);
-              if (settleIdx < 0) settleIdx = 0;
+                  "The whole-Project average daily gain (ADG) of the KleenGrow group compared to the control group, as a percentage advantage, from the start of the Project to each date. Both groups are compared over the same dates within each group, and groups are combined by animal-days. The line starts once a group has 30 matched days, and early points move a lot because they rest on a few weeks of data from one group. A step can reflect a group joining or finishing rather than a change in the effect.";
               const adgLabels = wtAdg.map((r) => fmtDate(r.record_date));
-              const settleAnn =
-                settleIdx > 0
-                  ? {
-                      settleBox: {
-                        type: "box",
-                        xMin: adgLabels[0],
-                        xMax: adgLabels[settleIdx],
-                        backgroundColor: "rgba(115,129,140,0.10)",
-                        borderWidth: 0,
-                        label: {
-                          display: true,
-                          content: ["Settling in:", "few weeks of data"],
-                          position: { x: "center", y: "start" },
-                          color: "#73818c",
-                          font: { family: "Verdana,Tahoma,sans-serif", size: 11 },
-                        },
-                      },
-                    }
-                  : {};
-              const inSettle = (ctx) => settleIdx > 0 && ctx.p1DataIndex <= settleIdx;
               renderLineChart(
                 "chart-adg",
                 "chart-adg-empty",
@@ -2163,22 +2135,18 @@
                     spanGaps: true,
                     pointRadius: 0,
                     segment: {
-                      borderColor: (ctx) =>
-                        inSettle(ctx) ? "#a9b8c4" : segmentColorBySign(ctx, MINT, RED),
+                      borderColor: (ctx) => segmentColorBySign(ctx, MINT, RED),
                       backgroundColor: (ctx) =>
-                        inSettle(ctx)
-                          ? "rgba(169,184,196,0.12)"
-                          : segmentColorBySign(
-                              ctx,
-                              "rgba(58,169,137,0.12)",
-                              "rgba(192,57,43,0.12)",
-                            ),
+                        segmentColorBySign(
+                          ctx,
+                          "rgba(58,169,137,0.12)",
+                          "rgba(192,57,43,0.12)",
+                        ),
                     },
                   },
                 ],
-                "KleenGrow growth advantage",
+                "ADG advantage",
                 pctAxis(),
-                settleAnn,
               );
               return;
             }
@@ -2460,7 +2428,6 @@
             );
             const basis = [];
             if (n) basis.push(`Based on ${n} group${n === 1 ? "" : "s"} of cattle` + (head ? ` (${head.toLocaleString("en-AU")} head)` : ""));
-            if (Number.isFinite(days)) basis.push(`at least ${days} days of weight data`);
             el("ind-int-basis").textContent =
               (basis.length ? basis.join(", ") + ", " : "") + asAt + ".";
             el("ind-int-basis").classList.toggle("stale", stale);
