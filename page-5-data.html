@@ -481,6 +481,34 @@
         color: rgba(255, 255, 255, 0.85);
       }
 
+      /* Glass delta card (2026-12-15, Jono): frosted mint tint on the light
+         page instead of the solid mint block. Emissions intensity card only. */
+      .dp-indicator-card--glass {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(94, 201, 168, 0.24) 0%,
+          rgba(94, 201, 168, 0.1) 55%,
+          rgba(255, 255, 255, 0.55) 100%
+        );
+        border: 1px solid rgba(94, 201, 168, 0.45);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        backdrop-filter: blur(14px) saturate(140%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.8),
+          0 8px 24px rgba(4, 18, 33, 0.08);
+      }
+      .dp-indicator-card--glass .dp-indicator-label {
+        color: var(--tf-mint-600);
+      }
+      .dp-indicator-card--glass .dp-indicator-value {
+        color: var(--text-heading);
+        font-size: 34px;
+      }
+      .dp-indicator-card--glass .dp-indicator-meta {
+        color: var(--text-body);
+      }
+
       @keyframes dp-shimmer {
         0% {
           background-position: 150% 0;
@@ -1181,19 +1209,13 @@
                 <span class="dp-skel" style="width: 170px; height: 12px"></span>
               </p>
             </div>
-            <div class="dp-indicator-card dp-indicator-card--delta">
+            <div class="dp-indicator-card dp-indicator-card--glass">
               <p class="dp-indicator-label">KleenGrow vs Control</p>
               <div class="dp-indicator-value" id="ind-int-delta">
-                <span
-                  class="dp-skel-white"
-                  style="width: 96px; height: 34px"
-                ></span>
+                <span class="dp-skel" style="width: 96px; height: 34px"></span>
               </div>
               <p class="dp-indicator-meta" id="ind-int-delta-meta">
-                <span
-                  class="dp-skel-white"
-                  style="width: 170px; height: 12px"
-                ></span>
+                <span class="dp-skel" style="width: 170px; height: 12px"></span>
               </p>
             </div>
           </div>
@@ -2207,7 +2229,7 @@
             const pct = ct > 0 ? ((sf - ct) / ct) * 100 : null;
             if (pct == null) {
               el("ind-int-delta").innerHTML =
-                '<span style="font-size:13px; color:rgba(255,255,255,0.85);">Not enough data</span>';
+                '<span style="font-size:13px; color:var(--text-muted);">Not enough data</span>';
               el("ind-int-delta-meta").textContent = "";
               return;
             }
