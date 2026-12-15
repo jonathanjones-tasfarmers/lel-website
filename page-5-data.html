@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Program Data &amp; Results | Low Emissions Livestock Tasmania</title>
+    <title>Project Data &amp; Results | Low Emissions Livestock Tasmania</title>
     <!-- SEO head block added 2026-08-26 — see page-1-home.html's copy of this comment for why the <title>/description differ from the on-page H1. -->
-    <meta name="description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock program." />
+    <meta name="description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock Project." />
     <link rel="canonical" href="https://lel-indie520d1a051c0.hub.arcgis.com/pages/0d8b2d4ff259453aabba9b606427cd12" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Low Emissions Livestock Project" />
-    <meta property="og:title" content="Program Data &amp; Results | Low Emissions Livestock Tasmania" />
-    <meta property="og:description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock program." />
+    <meta property="og:title" content="Project Data &amp; Results | Low Emissions Livestock Tasmania" />
+    <meta property="og:description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock Project." />
     <meta property="og:url" content="https://lel-indie520d1a051c0.hub.arcgis.com/pages/0d8b2d4ff259453aabba9b606427cd12" />
     <meta property="og:image" content="https://jonathanjones-tasfarmers.github.io/lel-website/AGP_3851.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Program Data &amp; Results | Low Emissions Livestock Tasmania" />
-    <meta name="twitter:description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock program." />
+    <meta name="twitter:title" content="Project Data &amp; Results | Low Emissions Livestock Tasmania" />
+    <meta name="twitter:description" content="Methane abatement and daily gain trends, cost-of-production data and a herd calculator from Tasmania's Low Emissions Livestock Project." />
     <meta name="twitter:image" content="https://jonathanjones-tasfarmers.github.io/lel-website/AGP_3851.webp" />
     <script type="application/ld+json">
     {
@@ -424,10 +424,8 @@
       }
       .dp-indicator-label {
         font-family: var(--font-display);
-        font-size: 11.5px;
+        font-size: 13px;
         font-weight: 700;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
         margin: 0 0 10px 0;
       }
       .dp-indicator-value {
@@ -502,10 +500,11 @@
         color: var(--tf-slate-200);
       }
       .dp-indicator-card--glass .dp-indicator-value {
-        color: var(--tf-mint-400);
+        color: var(--tf-white);
         font-size: 34px;
       }
-      .dp-indicator-card--glass .dp-indicator-value .unit {
+      .dp-indicator-card--glass .dp-indicator-value .unit,
+      .dp-indicator-card--glass .dp-dir {
         color: var(--tf-slate-200);
       }
       .dp-indicator-card--glass .dp-indicator-meta {
@@ -571,6 +570,14 @@
         color: var(--tf-mint-400);
         font-size: 40px;
         line-height: 1;
+      }
+      /* Direction word after a result (2026-12-15 design review): every
+         result reads in plain words ("10% less"), no plus or minus signs. */
+      .dp-dir {
+        font-size: 0.5em;
+        font-weight: 700;
+        margin-left: 6px;
+        color: var(--tf-white);
       }
       .dp-result-value.negative {
         color: #e8907f;
@@ -866,10 +873,8 @@
       }
       .dp-methodology-label {
         font-family: var(--font-display);
-        font-size: 10.5px;
+        font-size: 12px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
         color: var(--text-muted);
         margin: 0 0 4px 0;
       }
@@ -1112,11 +1117,11 @@
       <div class="dp-hero-inner">
         <p class="dp-eyebrow on-dark">The evidence in full</p>
         <h1 class="dp-h1">
-          Every program reading <span class="accent">tracked over time</span>.
+          The results so far, and <span class="accent">every reading behind them</span>.
         </h1>
         <p class="dp-lede">
-          Not a single headline figure, but the full trend as it has been
-          recorded, so you can assess the evidence for yourself.
+          The headline results come first. Below them is the full trend as it
+          was recorded, so you can check the evidence for yourself.
         </p>
       </div>
     </div>
@@ -1136,25 +1141,25 @@
         <p class="dp-results-eyebrow dp-reveal">The results so far</p>
         <div class="dp-results-grid dp-reveal">
           <div class="dp-result">
-            <p class="dp-result-label" id="b-abatement-label">Modelled abatement rate</p>
+            <p class="dp-result-label" id="b-abatement-label">Methane, whole Project to date</p>
             <p class="dp-result-value" id="b-abatement">
               <span class="dp-skel-white" style="width: 110px; height: 34px"></span>
             </p>
-            <p class="dp-result-meta">Less methane from KleenGrow cattle, modelled from block intake</p>
+            <p class="dp-result-meta">From KleenGrow cattle, modelled from block intake</p>
           </div>
           <div class="dp-result">
-            <p class="dp-result-label">ADG difference</p>
+            <p class="dp-result-label">Weight gain (ADG), whole Project to date</p>
             <p class="dp-result-value" id="b-adg">
               <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
             </p>
             <p class="dp-result-meta dp-adg-meta" id="b-adg-meta">KleenGrow vs Control</p>
           </div>
           <div class="dp-result" id="b-int-card">
-            <p class="dp-result-label">Emissions intensity</p>
+            <p class="dp-result-label">Methane per kg of weight gained</p>
             <p class="dp-result-value" id="b-int-delta">
               <span class="dp-skel-white" style="width: 92px; height: 34px"></span>
             </p>
-            <p class="dp-result-meta" id="b-int-delta-meta">Methane per kg of weight gained, KleenGrow vs Control</p>
+            <p class="dp-result-meta" id="b-int-delta-meta">Emissions intensity, KleenGrow vs Control</p>
             <p class="dp-result-sub">
               <span id="b-int-pair"></span>
               <button type="button" class="dp-result-more" id="b-int-how" aria-expanded="false" aria-controls="b-int-how-panel">How it&rsquo;s worked out</button>
@@ -1183,10 +1188,10 @@
             <p class="dp-support-value" id="b-co2e">
               <span class="dp-skel" style="width: 76px; height: 20px"></span>
             </p>
-            <p class="dp-support-meta">Modelled, whole program to date</p>
+            <p class="dp-support-meta">Modelled, whole Project to date</p>
           </div>
           <div class="dp-support">
-            <p class="dp-support-label">Days of program data</p>
+            <p class="dp-support-label">Days of Project data</p>
             <p class="dp-support-value" id="b-days">
               <span class="dp-skel" style="width: 56px; height: 20px"></span>
             </p>
@@ -1206,16 +1211,11 @@
           The findings, <span class="accent">over time</span>
         </h2>
         <p class="dp-section-intro dp-reveal">
-          Every chart below is built from the same live program data used across
+          Every chart below is built from the same live Project data used across
           the rest of this website, and is updated as new readings are recorded.
           As more data becomes available, this live page will change, and
           earlier figures may be refined.
         </p>
-        <div class="dp-status-row dp-reveal">
-          <span class="dp-status" id="tf-status"
-            >Loading live data&hellip;</span
-          >
-        </div>
 
         <div class="dp-methodology-card dp-reveal" style="margin: 0 0 32px 0">
           <p class="dp-methodology-label" style="margin-bottom: 10px">
@@ -1223,27 +1223,28 @@
           </p>
           <div class="dp-methodology-grid" style="border-top: 0; padding-top: 0">
             <div>
-              <p class="dp-methodology-label">KleenGrow animals</p>
+              <p class="dp-methodology-label">KleenGrow animals, all groups</p>
               <p class="dp-methodology-value" id="htr-sf">&mdash;</p>
             </div>
             <div>
-              <p class="dp-methodology-label">Control animals</p>
+              <p class="dp-methodology-label">Control animals, all groups</p>
               <p class="dp-methodology-value" id="htr-ct">&mdash;</p>
             </div>
-            <div>
-              <p class="dp-methodology-label">Days of program data</p>
-              <p class="dp-methodology-value" id="htr-days">&mdash;</p>
-            </div>
           </div>
+          <p class="dp-methodology-text">
+            These are every animal in every group to date. A result only uses
+            the groups that have enough weight data for it, so each result
+            says how many groups of cattle it rests on.
+          </p>
           <details class="dp-glossary">
             <summary>What do these terms mean?</summary>
             <p class="dp-methodology-text">
             <b>ADG difference</b> is how much faster (+) or slower (&minus;) KleenGrow
             cattle gained weight than Control cattle, as a percentage of the Control gain.
-            ADG is average daily gain. This is the whole program to date, not a recent
-            window: each group&rsquo;s weight gain across every cohort so far,
-            with both groups compared over the same dates within each cohort,
-            using OptiWeigh weights, and combined across cohorts by the number
+            ADG is average daily gain. This is the whole Project to date, not a recent
+            window: each group&rsquo;s weight gain across every group so far,
+            with both groups compared over the same dates within each group,
+            using OptiWeigh weights, and combined across groups by the number
             of animal-days behind each.
           </p>
           <p class="dp-methodology-text">
@@ -1267,7 +1268,7 @@
           <h3 class="dp-h3">Methane abatement over time</h3>
           <p class="dp-chart-caption">
             The modelled abatement rate for the KleenGrow group over the entire
-            program to date, as it stood on each day. It settles as evidence
+            Project to date, as it stood on each day. It settles as evidence
             builds rather than following the latest intake day to day.
           </p>
           <div class="dp-chart-box">
@@ -1288,7 +1289,7 @@
           <div class="dp-methodology-card dp-reveal">
             <p class="dp-methodology-text" id="methodology-text">
               We estimate each animal's baseline methane output, before any
-              SeaFeed effect is applied, using the equation now adopted for
+              KleenGrow effect is applied, using the equation now adopted for
               Australia's national greenhouse gas inventory: dry matter
               intake &times; a fixed methane-yield coefficient, derived
               from over a thousand respiration-chamber measurements on
@@ -1470,7 +1471,7 @@
                 <span class="dp-skel" style="width: 170px; height: 12px"></span>
               </p>
             </div>
-            <div class="dp-indicator-card dp-indicator-card--delta">
+            <div class="dp-indicator-card dp-indicator-card--glass">
               <p class="dp-indicator-label">KleenGrow vs Control</p>
               <div class="dp-indicator-value" id="ind-cop-delta">
                 <span
@@ -1542,9 +1543,9 @@
             directly.
           </p>
           <p class="body">
-            Participating farms may run successive cohorts of animals. When a cohort
-            ends or a new one joins, the program-wide figures are recalculated
-            from the cohorts then reporting, and the trend charts mark the
+            Participating farms may run successive groups of animals. When a group
+            ends or a new one joins, the Project-wide figures are recalculated
+            from the groups then reporting, and the trend charts mark the
             date, so a step in a line can reflect a change in which animals are
             counted rather than a change in the treatment effect.
           </p>
@@ -1567,7 +1568,7 @@
           What the abatement to date <span class="accent">could be worth</span>
         </h2>
         <p class="dp-section-intro dp-reveal">
-          This provides a rough sense of scale, not a revenue figure. This project
+          This provides a rough sense of scale, not a revenue figure. This Project
           has not generated or sold any carbon credits. The modelled abatement
           is shown here against a current market reference price to give the
           percentage reduction a practical context, with a calculator below
@@ -1589,19 +1590,19 @@
           <div class="dp-disclosure-details" id="disclosure-details">
             <p class="dp-disclosure-text">
               No carbon credits (ACCUs or otherwise) have been issued, held, or
-              sold in connection with this project. Generating real, tradeable
+              sold in connection with this Project. Generating real, tradeable
               credits requires formal project registration, an approved
               methodology, and independent third-party verification under a
-              scheme such as Australia's ACCU Scheme, none of which this project
+              scheme such as Australia's ACCU Scheme, none of which this Project
               has undertaken.
             </p>
             <p class="dp-disclosure-text">
               The figure below is a purely illustrative calculation: this
-              program's own modelled CO2&#8209;e abatement estimate, multiplied by
+              Project's own modelled CO2&#8209;e abatement estimate, multiplied by
               a current market reference price, to show roughly what scale of
               value comparable verified abatement might represent if it were
               ever formally registered. It is not income, revenue, or an asset
-              this project holds.
+              this Project holds.
             </p>
           </div>
         </div>
@@ -1648,7 +1649,7 @@
               target="_blank"
               rel="noopener"
               >Tasmania's official greenhouse gas reporting</a
-            >. Whether this project's methodology would qualify for a registered
+            >. Whether this Project's methodology would qualify for a registered
             ACCU method has not been assessed.
           </p>
         </div>
@@ -1656,10 +1657,10 @@
         <div class="dp-calc-box dp-reveal">
           <p class="dp-calc-title">Estimate it for your own herd</p>
           <p class="dp-calc-intro">
-            This calculator applies the program's methane abatement results
-            (the average per head per day since the program began) to a
+            This calculator applies the Project's methane abatement results
+            (the average per head per day since the Project began) to a
             herd of your selected size, assuming that KleenGrow is being
-            consumed at the program's average intake rate. This is not a guarantee, your actual
+            consumed at the Project's average intake rate. This is not a guarantee, your actual
             result will depend on your animals, feeding conditions and
             KleenGrow intake.
           </p>
@@ -1699,7 +1700,7 @@
           >
           <div class="dp-footnote-wrap" id="calc-info-wrap">
             <p class="dp-calc-note" id="calc-note">
-              Loading live program data&hellip;
+              Loading live Project data&hellip;
             </p>
           </div>
         </div>
@@ -1818,13 +1819,13 @@
           {
             farm: "Northern Tasmania farm",
             date: "2026-10-28",
-            text: ["A participating farm's first cohort ended", "Figures now reflect cohorts still reporting"],
+            text: ["A participating farm's first group ended", "Figures now reflect groups still reporting"],
             xAdjust: -110, // keeps the hover label inside the chart, as this date sits near the right edge
           },
           {
             farm: "Northern Tasmania farm",
             date: "2026-11-11",
-            text: ["A new cohort joins the program-wide figures"],
+            text: ["A new group joins the Project-wide figures"],
           },
         ];
 
@@ -1855,7 +1856,7 @@
               borderDash: [4, 4],
               label: {
                 display: !!m.persist,
-                content: m.text ? [...m.text, label] : [m.farm + " added to program-wide figures", label],
+                content: m.text ? [...m.text, label] : [m.farm + " added to Project-wide figures", label],
                 xAdjust: m.xAdjust || 0,
                 yAdjust: m.yAdjust || 0,
                 backgroundColor: "#041221",
@@ -1929,6 +1930,19 @@
             padding: { top: 8 },
           };
         }
+        // Percentage axis (2026-12-15 design review): % on every tick.
+        function pctAxis(extra) {
+          return Object.assign(
+            {
+              ticks: {
+                font: { family: "Verdana,Tahoma,sans-serif", size: 11 },
+                color: "#73818c",
+                callback: (v) => v + "%",
+              },
+            },
+            extra || {},
+          );
+        }
         function baseLineOptions(yAxisLabel, yAxisOverrides) {
           return {
             responsive: true,
@@ -1981,6 +1995,7 @@
           datasets,
           yAxisLabel,
           yAxisOverrides,
+          extraAnnotations,
         ) {
           hideChartSkeleton(canvasId);
           if (!labels.length) {
@@ -2001,7 +2016,10 @@
             ),
           );
           const options = baseLineOptions(yAxisLabel, yAxisOverrides);
-          const joinAnnotations = buildJoinAnnotations(labels);
+          const joinAnnotations = Object.assign(
+            buildJoinAnnotations(labels),
+            extraAnnotations || {},
+          );
           if (Object.keys(joinAnnotations).length) {
             options.plugins.annotation = { annotations: joinAnnotations };
           }
@@ -2022,7 +2040,7 @@
                 wt.map((r) => fmtDate(r.record_date)),
                 [
                   {
-                    label: "Whole program to date (%)",
+                    label: "Whole Project to date (%)",
                     data: wt.map((r) => r.abatement_rate_pct),
                     borderColor: MINT,
                     backgroundColor: "rgba(58,169,137,0.12)",
@@ -2032,7 +2050,9 @@
                     pointRadius: 0,
                   },
                 ],
-                "Modelled abatement, whole program to date (%)",
+                "Modelled abatement",
+                // Starts at zero so the line's ups and downs aren't exaggerated.
+                pctAxis({ min: 0 }),
               );
               return;
             }
@@ -2062,7 +2082,8 @@
                   pointRadius: 2,
                 },
               ],
-              "Abatement rate (%)",
+              "Abatement rate",
+              pctAxis({ min: 0 }),
             );
           } catch (err) {
             console.error("Abatement chart failed:", err);
@@ -2097,14 +2118,15 @@
               const cap = sect && sect.querySelector(".dp-chart-caption");
               if (cap)
                 cap.textContent =
-                  "The whole-program average daily gain (ADG) of the KleenGrow group compared to the control group, as a percentage advantage, from the start of the program to each date. Both groups are compared over the same dates within each cohort, and cohorts are combined by animal-days. The line starts once a cohort has 30 matched days, and early points move a lot because they rest on a few weeks of data from one cohort. A step can reflect a cohort joining or finishing rather than a change in the effect.";
+                  "The whole-Project average daily gain (ADG) of the KleenGrow group compared to the control group, as a percentage advantage, from the start of the Project to each date. Both groups are compared over the same dates within each group, and groups are combined by animal-days. The line starts once a group has 30 matched days, and early points move a lot because they rest on a few weeks of data from one group. A step can reflect a group joining or finishing rather than a change in the effect.";
+              const adgLabels = wtAdg.map((r) => fmtDate(r.record_date));
               renderLineChart(
                 "chart-adg",
                 "chart-adg-empty",
-                wtAdg.map((r) => fmtDate(r.record_date)),
+                adgLabels,
                 [
                   {
-                    label: "KleenGrow vs Control (whole-program ADG advantage, %)",
+                    label: "KleenGrow vs Control (whole-Project ADG advantage, %)",
                     data: wtAdg.map((r) => r.adg_diff_pct),
                     borderColor: MINT,
                     backgroundColor: "rgba(58,169,137,0.12)",
@@ -2123,7 +2145,8 @@
                     },
                   },
                 ],
-                "Whole-program ADG advantage (%)",
+                "ADG advantage",
+                pctAxis(),
               );
               return;
             }
@@ -2313,12 +2336,11 @@
             return;
           }
           const diff = seafeed.costPerKgGain - control.costPerKgGain;
-          const sign = diff >= 0 ? "+" : "";
-          valueEl.innerHTML = `${sign}$${diff.toFixed(2)}<span class="unit">/kg gain</span>`;
+          const word = diff > 0.005 ? "more" : diff < -0.005 ? "less" : "no different";
+          valueEl.innerHTML = `$${Math.abs(diff).toFixed(2)}<span class="dp-dir">${word}</span>`;
           metaEl.textContent =
-            seafeed.date !== control.date
-              ? "(readings from different calculation runs)"
-              : "";
+            "per kg of weight gained, KleenGrow vs Control" +
+            (seafeed.date !== control.date ? " (readings from different calculation runs)" : "");
         }
 
         async function loadCostOfProduction() {
@@ -2406,7 +2428,6 @@
             );
             const basis = [];
             if (n) basis.push(`Based on ${n} group${n === 1 ? "" : "s"} of cattle` + (head ? ` (${head.toLocaleString("en-AU")} head)` : ""));
-            if (Number.isFinite(days)) basis.push(`at least ${days} days of weight data`);
             el("ind-int-basis").textContent =
               (basis.length ? basis.join(", ") + ", " : "") + asAt + ".";
             el("ind-int-basis").classList.toggle("stale", stale);
@@ -2417,24 +2438,21 @@
               el("ind-int-delta-meta").textContent = "";
               return;
             }
-            const sign = pct > 0 ? "+" : pct < 0 ? "\u2212" : "";
+            const word = Math.round(pct) < 0 ? "less" : Math.round(pct) > 0 ? "more" : "no different";
+            const pctTxt = Math.abs(pct).toFixed(0) + "%";
             // Results headline card (same numbers as this section).
             if (el("b-int-delta")) {
-              el("b-int-delta").textContent = sign + Math.abs(pct).toFixed(0) + "%";
+              el("b-int-delta").innerHTML = pctTxt + `<span class="dp-dir">${word}</span>`;
+              el("b-int-delta").classList.toggle("negative", word === "more");
               el("b-int-delta-meta").textContent =
-                (pct < 0 ? "Lower" : pct > 0 ? "Higher" : "No different") +
-                " methane per kg of weight gained, KleenGrow vs Control";
+                "Emissions intensity, KleenGrow vs Control" +
+                (n ? `, ${n} group${n === 1 ? "" : "s"} of cattle` : "");
               el("b-int-pair").textContent =
                 `${sf.toFixed(1)} vs ${ct.toFixed(1)} kg CO\u2082e per kg gained`;
             }
-            el("ind-int-delta").innerHTML =
-              sign + Math.abs(pct).toFixed(0) + '<span class="unit">%</span>';
+            el("ind-int-delta").innerHTML = pctTxt + `<span class="dp-dir">${word}</span>`;
             el("ind-int-delta-meta").textContent =
-              pct < 0
-                ? "less methane per kg of weight gained (modelled)"
-                : pct > 0
-                  ? "more methane per kg of weight gained (modelled)"
-                  : "the same methane per kg of weight gained (modelled)";
+              "methane per kg of weight gained, KleenGrow vs Control (modelled)";
           } catch (err) {
             if (el("b-int-delta")) { el("b-int-delta").textContent = "\u2014"; el("b-int-delta-meta").textContent = "Not enough data yet"; }
             console.error("Emissions intensity cards failed:", err);
@@ -2526,7 +2544,9 @@
         }
 
         async function loadAll() {
-          const statusEl = document.getElementById("tf-status");
+          // The charts' own "Live data" line was removed 2026-12-15 (design
+          // review): the results headline already shows it once.
+          const statusEl = document.getElementById("tf-status") || { style: {} };
           try {
             const [, , , , , latest] = await Promise.all([
               loadAbatement(),
@@ -2693,7 +2713,7 @@
             calcRateSub.textContent = "";
             calcValueOut.textContent = "—";
             calcNote.textContent =
-              "Live program data unavailable right now, try again shortly.";
+              "Live Project data unavailable right now, try again shortly.";
             calcNote.style.color = "#c98a2e";
             return;
           }
@@ -2715,7 +2735,7 @@
                 " kg";
           calcRateSub.textContent =
             abatementRate != null
-              ? "At the whole-program " +
+              ? "At the whole-Project " +
                 abatementRate.toFixed(1) +
                 "% modelled abatement rate"
               : "";
@@ -2729,7 +2749,7 @@
               ? " (average intake " + intakeGPerHdDay.toFixed(0) + " g KleenGrow/head/day)"
               : "";
           calcNote.textContent =
-            "Based on the whole-program average methane abatement per head per day" +
+            "Based on the whole-Project average methane abatement per head per day" +
             intakeNote +
             ". Illustrative only, see disclosure above.";
           calcNote.style.color = "#6b7c8a";
@@ -2767,9 +2787,9 @@
               });
             co2eOut.textContent =
               totalTonnesCo2e >= 1
-                ? totalTonnesCo2e.toFixed(2) + " t"
+                ? totalTonnesCo2e.toFixed(1) + " t"
                 : Math.round(totalKgCo2e).toLocaleString() + " kg";
-            priceOut.textContent = "$" + REFERENCE_PRICE_AUD_PER_TONNE + "/t";
+            priceOut.textContent = "$" + REFERENCE_PRICE_AUD_PER_TONNE.toFixed(2) + "/t";
             // Elapsed trial days, first abatement day to latest day, inclusive.
             // Falls back to Economics' days_of_data if the first date can't be read.
             daysOut.textContent =
@@ -2954,6 +2974,14 @@
           return (Date.now() - ms) / 86400000;
         }
 
+        // A result in plain words, in its direction (2026-12-15 design
+        // review): "10% less", "13% faster". Whole percentages.
+        function dirResult(pct, upWord, downWord) {
+          var n = Math.round(Math.abs(pct));
+          if (n === 0) return "0%" + '<span class="dp-dir">no different</span>';
+          return n + "%" + '<span class="dp-dir">' + (pct > 0 ? upWord : downWord) + "</span>";
+        }
+
         function loadBanner() {
           var statusEl = document.getElementById("banner-status");
           Promise.all([
@@ -2973,7 +3001,7 @@
 
               var abatement =
                 emissions && emissions.abatement_rate != null
-                  ? emissions.abatement_rate.toFixed(1) + "%"
+                  ? dirResult(emissions.abatement_rate, "less", "more")
                   : "—";
 
               var adgMetaEl = document.getElementById("b-adg-meta");
@@ -2982,21 +3010,19 @@
                 controlEcon = econ["control"];
               if (adgHeadline) {
                 // OptiWeigh's own 90-day (or 30-day) trial-wide figure.
-                adg =
-                  (adgHeadline.diff_pct >= 0 ? "+" : "") +
-                  adgHeadline.diff_pct.toFixed(1) +
-                  "%";
+                adg = dirResult(adgHeadline.diff_pct, "faster", "slower");
                 var headlineStale =
                   daysSinceEpochMs(adgHeadline.comparison_date) > STALE_AFTER_DAYS;
                 adgMetaEl.textContent =
                   (adgHeadline.window_days === 9999
-                    ? "KleenGrow vs Control, whole program to date: " +
+                    ? "KleenGrow vs Control: " +
                       Math.round(adgHeadline.seafeed_adg).toLocaleString("en-AU") +
                       " vs " +
                       Math.round(adgHeadline.control_adg).toLocaleString("en-AU") +
                       " g/day" +
-                      (adgHeadline.farms_included > 1
-                        ? " (" + adgHeadline.farms_included + " cohorts)"
+                      (adgHeadline.farms_included
+                        ? ", " + adgHeadline.farms_included + " group" +
+                          (adgHeadline.farms_included === 1 ? "" : "s") + " of cattle"
                         : "")
                     : "KleenGrow vs Control, " +
                       adgHeadline.window_days +
@@ -3033,8 +3059,7 @@
                 // negative, since dividing by that would be misleading.
                 if (controlGramsPerDay > 0) {
                   var pctAdvantage = (diffGramsPerDay / controlGramsPerDay) * 100;
-                  adg =
-                    (pctAdvantage >= 0 ? "+" : "") + pctAdvantage.toFixed(1) + "%";
+                  adg = dirResult(pctAdvantage, "faster", "slower");
                 } else {
                   adg = gDayStr;
                 }
@@ -3056,7 +3081,7 @@
               if (emissions && emissions.co2e_abated_t != null) {
                 co2e =
                   emissions.co2e_abated_t >= 1
-                    ? emissions.co2e_abated_t.toFixed(2) + " t"
+                    ? emissions.co2e_abated_t.toFixed(1) + " t"
                     : Math.round(emissions.co2e_abated_t * 1000).toLocaleString() + " kg";
               } else if (
                 seafeedEcon &&
@@ -3069,7 +3094,7 @@
                 var totalTonnesCo2e = (totalKgCh4 * GWP) / 1000;
                 co2e =
                   totalTonnesCo2e >= 1
-                    ? totalTonnesCo2e.toFixed(2) + " t"
+                    ? totalTonnesCo2e.toFixed(1) + " t"
                     : Math.round(totalTonnesCo2e * 1000).toLocaleString() + " kg";
               }
               var allDates = seafeedProd
@@ -3080,9 +3105,15 @@
                 .filter(function (d) {
                   return d != null;
                 });
+              // First to latest reading, counting both days (2026-12-15): the
+              // same count as "Days of abatement data" lower down, and it no
+              // longer changes with the time of day the page is opened.
               var days = allDates.length
-                ? Math.round(
-                    (Date.now() - Math.min.apply(null, allDates)) / 86400000,
+                ? (
+                    Math.round(
+                      (Math.max.apply(null, allDates) - Math.min.apply(null, allDates)) /
+                        86400000,
+                    ) + 1
                   ).toLocaleString()
                 : "—";
 
@@ -3094,15 +3125,15 @@
               if (emissions && emissions.co2e_abated_t != null) {
                 // whole-trial mode: say so on the tiles
                 document.getElementById("b-abatement-label").textContent =
-                  "Modelled abatement, whole program to date";
+                  "Methane, whole Project to date";
                 document.getElementById("b-intake-label").textContent =
-                  "Average KleenGrow consumption, whole program";
+                  "Average KleenGrow consumption, whole Project";
               }
-              document.getElementById("b-abatement").textContent = abatement;
+              document.getElementById("b-abatement").innerHTML = abatement;
               var adgValEl = document.getElementById("b-adg");
-              adgValEl.textContent = adg;
-              // Negative = KleenGrow gained more slowly than Control: don't show it in the positive green.
-              adgValEl.classList.toggle("negative", adg.charAt(0) === "-");
+              adgValEl.innerHTML = adg;
+              // Slower = KleenGrow gained more slowly than Control: don't show it in the positive green.
+              adgValEl.classList.toggle("negative", adg.indexOf(">slower<") !== -1 || adg.charAt(0) === "-");
               document.getElementById("b-co2e").textContent = co2e;
               document.getElementById("b-days").textContent = days;
               document.getElementById("b-intake").textContent = intake;
