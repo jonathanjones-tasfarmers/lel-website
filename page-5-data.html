@@ -481,32 +481,121 @@
         color: rgba(255, 255, 255, 0.85);
       }
 
-      /* Glass delta card (2026-12-15, Jono): frosted mint tint on the light
-         page instead of the solid mint block. Emissions intensity card only. */
+      /* Difference card (2026-12-15, Jono): navy glass, matching the
+         "Modelled abatement rate" hero card's colours (navy, mint figure). */
       .dp-indicator-card--glass {
         position: relative;
         background: linear-gradient(
           135deg,
-          rgba(94, 201, 168, 0.24) 0%,
-          rgba(94, 201, 168, 0.1) 55%,
-          rgba(255, 255, 255, 0.55) 100%
+          rgba(4, 18, 33, 0.97) 0%,
+          rgba(4, 18, 33, 0.9) 60%,
+          rgba(20, 52, 66, 0.92) 100%
         );
-        border: 1px solid rgba(94, 201, 168, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         -webkit-backdrop-filter: blur(14px) saturate(140%);
         backdrop-filter: blur(14px) saturate(140%);
         box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.8),
-          0 8px 24px rgba(4, 18, 33, 0.08);
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 10px 28px rgba(4, 18, 33, 0.18);
       }
       .dp-indicator-card--glass .dp-indicator-label {
-        color: var(--tf-mint-600);
+        color: var(--tf-slate-200);
       }
       .dp-indicator-card--glass .dp-indicator-value {
-        color: var(--text-heading);
+        color: var(--tf-mint-400);
         font-size: 34px;
       }
+      .dp-indicator-card--glass .dp-indicator-value .unit {
+        color: var(--tf-slate-200);
+      }
       .dp-indicator-card--glass .dp-indicator-meta {
-        color: var(--text-body);
+        color: var(--tf-slate-200);
+      }
+
+      /* Headline emissions intensity strip (2026-12-15), under the at-a-glance
+         figures. Filled by loadIntensity() with the same figures as the
+         section further down. */
+      .dp-int-strip {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 1.4fr 2fr auto;
+        gap: 22px;
+        align-items: center;
+        background: var(--surface-sunken);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 18px 22px;
+      }
+      @media (max-width: 780px) {
+        .dp-int-strip {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+      }
+      .dp-int-strip-title {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin: 0 0 4px 0;
+      }
+      .dp-int-strip-sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin: 0;
+      }
+      .dp-int-strip-sub a {
+        color: var(--tf-mint-600);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .dp-int-strip-pair {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .dp-int-strip-pair p {
+        margin: 0;
+      }
+      .dp-int-strip-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        font-family: var(--font-display);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        margin-bottom: 4px !important;
+      }
+      .dp-int-strip-value {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--text-heading);
+      }
+      .dp-int-strip-value .unit {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-left: 4px;
+      }
+      .dp-int-strip-delta {
+        background: var(--tf-navy-900);
+        border-radius: var(--radius-md);
+        padding: 12px 18px;
+        text-align: center;
+        min-width: 150px;
+      }
+      .dp-int-strip-delta p {
+        margin: 0;
+      }
+      .dp-int-strip-delta .v {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--tf-mint-400);
+        line-height: 1.1;
+      }
+      .dp-int-strip-delta .m {
+        font-size: 11px;
+        color: var(--tf-slate-200);
+        margin-top: 4px;
       }
 
       @keyframes dp-shimmer {
@@ -1012,6 +1101,33 @@
             <p>Since first recorded liveweight</p>
           </div>
         </div>
+        <div class="dp-int-strip dp-reveal" id="b-int-strip">
+          <div>
+            <p class="dp-int-strip-title">Emissions intensity</p>
+            <p class="dp-int-strip-sub">
+              Modelled methane per kg of liveweight gained, whole Project to
+              date. <a href="#int-section">How it&rsquo;s worked out</a>
+            </p>
+          </div>
+          <div class="dp-int-strip-pair">
+            <div>
+              <p class="dp-int-strip-label" style="color: var(--tf-mint-600)">KleenGrow</p>
+              <p class="dp-int-strip-value" id="b-int-sf">
+                <span class="dp-skel" style="width: 76px; height: 22px"></span>
+              </p>
+            </div>
+            <div>
+              <p class="dp-int-strip-label" style="color: var(--text-muted)">Control</p>
+              <p class="dp-int-strip-value" id="b-int-ct">
+                <span class="dp-skel" style="width: 76px; height: 22px"></span>
+              </p>
+            </div>
+          </div>
+          <div class="dp-int-strip-delta">
+            <p class="v" id="b-int-delta">&mdash;</p>
+            <p class="m" id="b-int-delta-meta">KleenGrow vs Control</p>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1178,13 +1294,15 @@
              by weight gain and swings wildly over short windows or when a mob
              stalls. Methane is modelled, not measured. -->
         <div class="dp-chart-section dp-reveal">
-          <h3 class="dp-h3">Emissions intensity: methane per kg of weight gained</h3>
+          <h3 class="dp-h3" id="int-section">Emissions intensity: methane per kg of weight gained</h3>
           <p class="dp-chart-caption">
             How much methane the cattle produce for every kg of liveweight they
             put on, counted in kg of CO<sub>2</sub>e. The Project is
             working towards a lower figure, which comes from cattle producing
-            less methane, growing faster, or both. It is a common way to compare emissions between herds, and
-            here it is modelled, not measured directly.
+            less methane, growing faster, or both. It covers the whole Project
+            to date, including groups of cattle that have finished. It is a
+            common way to compare emissions between herds, and here it is
+            modelled, not measured directly.
           </p>
           <div class="dp-indicator-row">
             <div class="dp-indicator-card">
@@ -2192,6 +2310,7 @@
           try {
             const r = await latestIntensity();
             if (!r) {
+              if (el("b-int-strip")) el("b-int-strip").style.display = "none";
               ids.forEach((id) => {
                 el(id).innerHTML =
                   '<span style="font-size:13px;">Not enough data yet</span>';
@@ -2234,6 +2353,14 @@
               return;
             }
             const sign = pct > 0 ? "+" : pct < 0 ? "\u2212" : "";
+            // Headline strip under the at-a-glance figures (same numbers).
+            if (el("b-int-sf")) {
+              el("b-int-sf").innerHTML = intensityValue(sf);
+              el("b-int-ct").innerHTML = intensityValue(ct);
+              el("b-int-delta").textContent = sign + Math.abs(pct).toFixed(0) + "%";
+              el("b-int-delta-meta").textContent =
+                pct < 0 ? "lower with KleenGrow" : pct > 0 ? "higher with KleenGrow" : "no difference";
+            }
             el("ind-int-delta").innerHTML =
               sign + Math.abs(pct).toFixed(0) + '<span class="unit">%</span>';
             el("ind-int-delta-meta").textContent =
@@ -2243,6 +2370,7 @@
                   ? "more methane per kg of weight gained (modelled)"
                   : "the same methane per kg of weight gained (modelled)";
           } catch (err) {
+            if (el("b-int-strip")) el("b-int-strip").style.display = "none";
             console.error("Emissions intensity cards failed:", err);
             ids.forEach((id) => {
               el(id).innerHTML = '<span style="font-size:13px;">Unavailable</span>';
