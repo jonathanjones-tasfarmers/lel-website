@@ -2456,7 +2456,11 @@
               r.control.ch4_intensity_min_days ?? Infinity,
             );
             const basis = [];
-            if (n) basis.push(`Based on ${n} group${n === 1 ? "" : "s"} of cattle` + (head ? ` (${head.toLocaleString("en-AU")} head)` : ""));
+            // Head split by mob (16 Dec 2026, Jono): a single total (915) read as a clash with the
+            // "KleenGrow animals" count above, which is one mob across every group.
+            const sfHead = r.seafeed.ch4_intensity_head, ctHead = r.control.ch4_intensity_head;
+            if (n) basis.push(`Based on ${n} group${n === 1 ? "" : "s"} of cattle` +
+              (sfHead && ctHead ? ` (${sfHead.toLocaleString("en-AU")} KleenGrow and ${ctHead.toLocaleString("en-AU")} Control head)` : head ? ` (${head.toLocaleString("en-AU")} head)` : ""));
             el("ind-int-basis").textContent =
               (basis.length ? basis.join(", ") + ", " : "") + asAt + ".";
             el("ind-int-basis").classList.toggle("stale", stale);
